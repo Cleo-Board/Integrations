@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://localhost:8080"
+      "url": "https://api.staging.cleoboard.com"
     }
   ],
   "paths": {
@@ -4031,11 +4031,11 @@
       },
       "oauth": {
         "type": "oauth2",
-        "description": "For an app other people connect. Send resource=https://localhost:8080/api/public with the authorization request. PKCE is required.",
+        "description": "For an app other people connect. Send resource=https://api.staging.cleoboard.com/api/public with the authorization request. PKCE is required.",
         "flows": {
           "authorizationCode": {
-            "authorizationUrl": "https://localhost:8080/oauth/authorize",
-            "tokenUrl": "https://localhost:8080/oauth/token",
+            "authorizationUrl": "https://api.staging.cleoboard.com/oauth/authorize",
+            "tokenUrl": "https://api.staging.cleoboard.com/oauth/token",
             "scopes": {
               "pmt.read": "Read what whoever the token acts as can read.",
               "pmt.write": "Create and change things.",

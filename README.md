@@ -9,8 +9,9 @@ public API.
 | `make/` | Make | Custom app definitions (IML JSON) | `cd make && npm test` |
 | `n8n/` | n8n | Community node package (`n8n-nodes-cleoboard`) | `cd n8n && npm test` |
 
-What each app offers, and why, is in [docs/design.md](docs/design.md). `contract/` holds the copies of the public API
-document and the webhook event catalog the apps are checked against (`node scripts/refresh-contract.mjs --check`).
+What each app offers, and why, is in [docs/design.md](docs/design.md). `contract/` holds the public API document and the
+webhook event catalog the apps are checked against, fetched signed out from the Cleo Board server named in
+`contract/source.json` (`node scripts/refresh-contract.mjs`, and `--check` to compare).
 
 People connect with Sign in with Cleo Board (OAuth), or on Make and n8n also with a personal access token made on
 Connected AI apps in Cleo Board, holding the Read, Write and Webhooks scopes. Both ask for the public API address, which
@@ -26,23 +27,36 @@ is not the address people open Cleo Board at. The OAuth clients are built into e
 | Zapier | `npm ci`, the contract copy check, `npm test`, `npm run validate` |
 | Make | `npm ci`, `npm run generate:check`, `npm test` |
 | n8n | `npm ci`, `npm run events:check`, `npm run lint`, `npm test`, `npm run build` |
-| Contract matches Cleoboard App | `node scripts/refresh-contract.mjs --check` against Cleoboard-App's `main`, or the ref given when it is run by hand |
+| Contract matches the public API | `node scripts/refresh-contract.mjs --check` against the server in `contract/source.json`, or the address given when it is run by hand |
 
-The contract job is what notices a public API or webhook event change in Cleoboard App, so it fails until somebody runs
-`node scripts/refresh-contract.mjs` here, updates the apps and pushes. It reads Cleoboard-App with the
-`CLEOBOARD_APP_READ_TOKEN` secret, because the Cleo-Board organisation has deploy keys switched off. When the token
-expires the job fails with "Repository not found". To make a new one:
+The contract job is what notices a deploy that changed the public API or the webhook events, so it fails until somebody
+runs `node scripts/refresh-contract.mjs` here, updates the apps and pushes. It reads
+`/api/public/v1/openapi.json` and `/api/public/v1/webhook-events.json` signed out, as any tool does, so it needs no
+secret and never reads the Cleoboard App repo.
 
-1. Open [new fine-grained token](https://github.com/settings/personal-access-tokens/new). Name it
-   `Integrations contract check`, set the resource owner to Cleo-Board and the expiry to a year at most.
-2. Under Repository access choose Only select repositories, and pick Cleoboard-App.
-3. Under Permissions, Repository permissions, set Contents to Read-only, then generate it. An organisation owner
-   approves it if the organisation asks for approval.
-4. Paste it into [the CLEOBOARD_APP_READ_TOKEN secret](https://github.com/Cleo-Board/Integrations/settings/secrets/actions),
-   or run `gh secret set CLEOBOARD_APP_READ_TOKEN -R Cleo-Board/Integrations` in a terminal and paste it there.
-5. Run the Checks workflow by hand from the Actions tab.
+### Which server the contract comes from
+
+`contract/source.json` names it:
+
+```json
+{
+  "publicApiAddress": "https://api.staging.cleoboard.com"
+}
+```
+
+It is staging until production is up. Then change it to production's public API address, run
+`node scripts/refresh-contract.mjs`, and push both. To check against another server once without changing the file,
+run `node scripts/refresh-contract.mjs --check --from <address>`, or run the Checks workflow by hand from the Actions tab
+with its public API address filled in. A local API in memory mode works too, such as `--from http://localhost:8081` (`Api.Local.Memory`'s plain http address).
 
 ## Setup guides
 
 Setup guides for the people who connect each app: [Zapier](docs/zapier-setup.html), [Make](docs/make-setup.html) and
 [n8n](docs/n8n-setup.html). Each page is one standalone HTML file with no scripts.
+
+## Licence
+
+The n8n package in `n8n/` is under the [MIT licence](n8n/LICENSE), which n8n asks of a community node. Make's editor
+schemas in `make/test/schemas/` are Make's, under [their own MIT licence](make/test/schemas/LICENSE.md). Everything else
+here is public to read, with all rights reserved by Cleo Board: no licence is given to copy, change or share it beyond
+what GitHub's terms allow.

@@ -1,8 +1,8 @@
 // Writes the Make app's repetitive definitions into src/ from the contract, so they cannot drift from it:
 //
 // - the 13 webhooks and their instant triggers, with each family's webhook events read from contract/events.json
-//   (leaving out those with publicApi: false) and each trigger's output interface built from the bodies in
-//   contract/event-catalog.md,
+//   (leaving out those with publicApi: false) and each trigger's output interface built from the samples and the body
+//   schema in contract/webhook-events.json,
 // - the output interfaces and samples of the ticket and comment modules, from contract/openapi-v1.json,
 // - modules/groups.json and makecomapp.json, keeping the origins already in makecomapp.json.
 //
@@ -14,11 +14,10 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { openApi, publicApiEvents } from '../../scripts/contract.mjs';
+import { eventSamples, openApi, publicApiEvents, webhookEvents } from '../../scripts/contract.mjs';
 
 const makeDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const appDir = join(makeDir, 'src');
-const catalogFile = join(makeDir, '..', 'contract', 'event-catalog.md');
 
 // How webhook parameters name an RPC. Make documents rpc://name. Apps exported from Make show the app's id and major
 // version here instead (rpc://app%23<app id>@1/listTeams): if the Team and Project lists stay empty in the webhook
@@ -224,12 +223,7 @@ const WEBHOOK_RECEIVE = { condition: "{{body.type !== 'ping'}}", output: '{{body
 // Output interfaces of the instant triggers, from the sample bodies in the event catalog.
 
 export function catalogSamples() {
-  const md = readFileSync(catalogFile, 'utf8');
-  const samples = {};
-  for (const m of md.matchAll(/<summary><code>([^<]+)<\/code> sample<\/summary>\s*```json\n([\s\S]*?)\n```/g)) {
-    samples[m[1]] = JSON.parse(m[2]);
-  }
-  return samples;
+  return eventSamples();
 }
 
 const ISO_DATE_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
@@ -369,20 +363,18 @@ function primitiveType(shape) {
   }
 }
 
-// The body schema at the end of the event catalog types every member. A trigger's interface holds the envelope and
+// The event catalog's body schema types every member. A trigger's interface holds the envelope and
 // the members of data its webhook events carry, as the schema types them. data.changes is open in the schema, so its
 // fields come from the samples, with each change's old and new (or added and removed) typed alike.
 export function catalogSchema() {
-  const md = readFileSync(catalogFile, 'utf8');
-  const json = md.slice(md.indexOf('## Schema')).match(/```json\n([\s\S]*?)\n```/);
-  if (!json) throw new Error('contract/event-catalog.md has no body schema.');
-  return JSON.parse(json[1]);
+  if (!webhookEvents.bodySchema) throw new Error('contract/webhook-events.json has no body schema.');
+  return webhookEvents.bodySchema;
 }
 
 function triggerInterface(trigger, samples, schema) {
   const family = trigger.family ?? publicApiEvents().find(e => e.name === trigger.events[0]).family;
   const bodies = triggerEvents(trigger).map(name => {
-    if (!samples[name]) throw new Error(`contract/event-catalog.md has no sample of ${name}.`);
+    if (!samples[name]) throw new Error(`contract/webhook-events.json has no sample of ${name}.`);
     return samples[name];
   });
   const carried = new Set(bodies.flatMap(b => Object.keys(b.data)));

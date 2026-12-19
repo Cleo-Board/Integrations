@@ -1,7 +1,7 @@
 // Copies what the Zapier app needs from contract/ into lib/contract/, because a pushed app cannot read outside its own
 // folder:
 //   lib/contract/events.json   contract/events.json as it is
-//   lib/contract/samples.json  each webhook event's sample body, read from contract/event-catalog.md
+//   lib/contract/samples.json  each webhook event's sample body, from contract/webhook-events.json
 // Run it after node scripts/refresh-contract.mjs changes the contract:
 //   node scripts/copy-contract.mjs            copy
 //   node scripts/copy-contract.mjs --check    fail when the copies are out of date (zapier-platform push runs this)
@@ -13,20 +13,15 @@ const app = join(dirname(fileURLToPath(import.meta.url)), '..');
 const contract = join(app, '..', 'contract');
 export const copyDir = join(app, 'lib', 'contract');
 
-/** The sample body of each webhook event, by name, from the event catalog's "sample" blocks. */
+/** The sample body of each webhook event, by name, from the catalog the server publishes. */
 export function samplesFrom(catalog) {
-  const samples = {};
-  const block = /<summary><code>([a-z_]+\.[a-z_]+)<\/code> sample<\/summary>\s*```json\n([\s\S]*?)\n```/g;
-  for (const [, name, json] of catalog.replace(/\r\n/g, '\n').matchAll(block)) {
-    samples[name] = JSON.parse(json);
-  }
-  return samples;
+  return Object.fromEntries(catalog.events.map(e => [e.type, e.sample]));
 }
 
 /** What each file in lib/contract/ should hold, from contract/ as it is now. */
 export function wantedCopies() {
   const events = readFileSync(join(contract, 'events.json'), 'utf8').replace(/\r\n/g, '\n');
-  const catalog = readFileSync(join(contract, 'event-catalog.md'), 'utf8');
+  const catalog = JSON.parse(readFileSync(join(contract, 'webhook-events.json'), 'utf8'));
   return {
     'events.json': events,
     'samples.json': JSON.stringify(samplesFrom(catalog), null, 2) + '\n',

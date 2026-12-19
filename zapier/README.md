@@ -121,7 +121,7 @@ make a webhook for the company and delete it again, which needs Manage webhooks.
 ### The contract copies
 
 A pushed app cannot read outside its folder, so `lib/contract/` holds a copy of `contract/events.json` and the sample
-body of each webhook event from `contract/event-catalog.md`. After `node scripts/refresh-contract.mjs` changes the
+body of each webhook event from `contract/webhook-events.json`. After `node scripts/refresh-contract.mjs` changes the
 contract, run `npm run copy-contract`, then `npm test`. `zapier-platform push` and `validate` refuse to go on while the
 copies are out of date (the `_zapier-build` script).
 
