@@ -14,5 +14,8 @@ the MCP server or a database.
   sub-type, assignee, discussion section, personal access token, webhook event, scope. Sentence case, no long dashes,
   no semicolons in visible text. Each platform's own words (Zap, scenario, workflow, trigger, action, module, node) stay
   as the platform uses them.
+- `.github/workflows/checks.yml` runs every app's checks and the contract check on each push, each pull request and
+  daily. A new check in an app's `package.json` goes into its job there too. The contract job reads Cleoboard-App with
+  the `CLEOBOARD_APP_READ_TOKEN` secret (README.md, Checks).
 - Files are LF. Each app is its own package with its own `npm test`, and runs on Node 22 or later.
 - Publishing needs the Cleo Board accounts on each platform, so it is done by a person: see each app's README.

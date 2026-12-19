@@ -1,0 +1,178 @@
+# Runs every app's checks on each push to main and each pull request, and once a day. A change that breaks an app fails
+# its job, and the contract job fails when the copies in contract/ no longer match Cleoboard App's public API document
+# or webhook event catalog, which the daily run catches after a change lands in Cleoboard App.
+#
+# The contract job reads those two files from Cleo-Board/Cleoboard-App with a fine-grained personal access token that
+# reads only that repo's contents, kept as this repo's CLEOBOARD_APP_READ_TOKEN secret. Tokens expire: README.md, Checks,
+# says how to make a new one. A failed scheduled run notifies whoever last changed its cron line.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Off the top of the hour, when GitHub delays or drops scheduled runs under load.
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+    inputs:
+      cleoboard_app_ref:
+        description: 'Cleoboard-App branch, tag or commit to check the contract against'
+        required: false
+        default: 'main'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+
+  zapier:
+    name: Zapier
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: zapier
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      with:
+        persist-credentials: false
+
+    - name: Setup Node
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      with:
+        node-version: '22'
+        cache: npm
+        cache-dependency-path: zapier/package-lock.json
+
+    - name: Install
+      run: npm ci
+
+    - name: Contract copy is current
+      run: node scripts/copy-contract.mjs --check
+
+    - name: Test
+      run: npm test
+
+    - name: Validate
+      run: npm run validate
+
+  make:
+    name: Make
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: make
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      with:
+        persist-credentials: false
+
+    - name: Setup Node
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      with:
+        node-version: '22'
+        cache: npm
+        cache-dependency-path: make/package-lock.json
+
+    - name: Install
+      run: npm ci
+
+    - name: Generated definitions are current
+      run: npm run generate:check
+
+    - name: Test
+      run: npm test
+
+  n8n:
+    name: n8n
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: n8n
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      with:
+        persist-credentials: false
+
+    - name: Setup Node
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      with:
+        node-version: '22'
+        cache: npm
+        cache-dependency-path: n8n/package-lock.json
+
+    - name: Install
+      run: npm ci
+
+    - name: Webhook event copy is current
+      run: npm run events:check
+
+    - name: Lint
+      run: npm run lint
+
+    - name: Test
+      run: npm test
+
+    - name: Build
+      run: npm run build
+
+  contract:
+    name: Contract matches Cleoboard App
+    # A pull request from a fork is given no secrets, so it cannot read Cleoboard-App.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      with:
+        persist-credentials: false
+
+    - name: Check the read token is set
+      env:
+        READ_TOKEN: ${{ secrets.CLEOBOARD_APP_READ_TOKEN }}
+      run: |
+        if [ -z "$READ_TOKEN" ]; then
+          echo "::error::The CLEOBOARD_APP_READ_TOKEN secret is not set, so Cleoboard-App cannot be read. README.md, Checks, says how to make one."
+          exit 1
+        fi
+
+    # A refused token reads as a missing repo here, which usually means it expired or was revoked: README.md, Checks.
+
+    - name: Checkout the public API document and the webhook event catalog
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      with:
+        repository: Cleo-Board/Cleoboard-App
+        ref: ${{ inputs.cleoboard_app_ref || 'main' }}
+        path: cleoboard-app
+        token: ${{ secrets.CLEOBOARD_APP_READ_TOKEN }}
+        persist-credentials: false
+        sparse-checkout: |
+          /Docs/Public API/openapi-v1.json
+          /Docs/Webhooks/event-catalog.md
+        sparse-checkout-cone-mode: false
+
+    - name: Setup Node
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      with:
+        node-version: '22'
+
+    # The script imports nothing outside Node, so no install is needed.
+    - name: Contract is current
+      env:
+        CLEOBOARD_APP_DIR: ${{ github.workspace }}/cleoboard-app
+      run: node scripts/refresh-contract.mjs --check
