@@ -1,0 +1,4 @@
+{
+	"condition": "{{body.type !== 'ping'}}",
+	"output": "{{body}}"
+}

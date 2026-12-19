@@ -1,0 +1,13 @@
+{
+	"url": "/tickets/{{parameters.ticket}}/move",
+	"method": "POST",
+	"body": {
+		"workflowStatus": "{{parameters.workflowStatus}}",
+		"customStatus": "{{parameters.customStatus}}",
+		"discardReason": "{{parameters.discardReason}}",
+		"discardNote": "{{parameters.discardNote}}"
+	},
+	"response": {
+		"output": "{{body}}"
+	}
+}

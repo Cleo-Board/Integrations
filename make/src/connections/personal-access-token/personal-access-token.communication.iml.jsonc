@@ -1,0 +1,30 @@
+{
+	// A trailing slash and a trailing /api/public/v1 are dropped, so the address the Information Center shows can be
+	// pasted as it is.
+	"url": "{{replace(parameters.address, '/(/api/public/v1)?/*$/', emptystring)}}/api/public/v1/me",
+	"method": "GET",
+	"headers": {
+		"Authorization": "Bearer {{parameters.token}}"
+	},
+	"response": {
+		// An address that is not the public API, such as the one people open Cleo Board at, answers with a page instead.
+		"valid": {
+			"condition": "{{body.companyId}}",
+			"message": "This address did not answer as Cleo Board's public API. Use the public API address the Information Center shows under Public API, such as https://api.staging.cleoboard.com."
+		},
+		"metadata": {
+			"type": "text",
+			"value": "{{body.name}} at {{body.companyName}}"
+		},
+		"error": {
+			"message": "{{ifempty(body.message, 'Cleo Board refused the call with HTTP ' + statusCode + '.')}}",
+			"401": {
+				"message": "Cleo Board did not accept the token. It may be wrong, revoked or expired.",
+				"type": "InvalidAccessTokenError"
+			}
+		}
+	},
+	"log": {
+		"sanitize": ["request.headers.authorization"]
+	}
+}

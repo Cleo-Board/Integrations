@@ -1,0 +1,143 @@
+[
+	{
+		"name": "events",
+		"type": "select",
+		"label": "Webhook events",
+		"help": "The webhook events that start the scenario.",
+		"multiple": true,
+		"required": true,
+		"default": [
+			"ticket.created",
+			"ticket.status_changed",
+			"ticket.assignees_changed",
+			"ticket.updated",
+			"ticket.blocked",
+			"ticket.unblocked",
+			"ticket.transferred",
+			"ticket.rag_posted",
+			"ticket.pull_request_linked",
+			"ticket.deleted"
+		],
+		"validate": {
+			"minItems": 1
+		},
+		"options": [
+			{
+				"label": "Ticket created",
+				"value": "ticket.created",
+				"description": "A ticket was raised on a team's board."
+			},
+			{
+				"label": "Status changed",
+				"value": "ticket.status_changed",
+				"description": "A ticket moved to another workflow status."
+			},
+			{
+				"label": "Assignees changed",
+				"value": "ticket.assignees_changed",
+				"description": "Someone was added to or removed from a ticket."
+			},
+			{
+				"label": "Ticket edited",
+				"value": "ticket.updated",
+				"description": "A ticket's title, summary, description, ticket type, plan, dates, strictness, projects, tags, product components or custom fields changed, an agent gave it an agent rank, or agent ranks moved it in the backlog."
+			},
+			{
+				"label": "Ticket blocked",
+				"value": "ticket.blocked",
+				"description": "A ticket started waiting on something unresolved."
+			},
+			{
+				"label": "Ticket unblocked",
+				"value": "ticket.unblocked",
+				"description": "Everything a ticket waited on was resolved."
+			},
+			{
+				"label": "Ticket transferred",
+				"value": "ticket.transferred",
+				"description": "A ticket moved to another team. Sent to webhooks on either team."
+			},
+			{
+				"label": "Rag status posted",
+				"value": "ticket.rag_posted",
+				"description": "Someone posted a red, amber or green status on a ticket."
+			},
+			{
+				"label": "Pull request linked",
+				"value": "ticket.pull_request_linked",
+				"description": "A connected repository attached a pull request to a ticket."
+			},
+			{
+				"label": "Ticket deleted",
+				"value": "ticket.deleted",
+				"description": "A ticket was deleted."
+			}
+		]
+	},
+	{
+		"name": "belongsTo",
+		"type": "select",
+		"label": "Belongs to",
+		"help": "Choose Company for webhook events about the whole company. Making one for the company needs Manage webhooks in Cleo Board, and one for a team, project or org unit needs the right to edit it.",
+		"default": "company",
+		"options": [
+			{
+				"label": "Company",
+				"value": "company"
+			},
+			{
+				"label": "Team",
+				"value": "team",
+				"nested": [
+					{
+						"name": "team",
+						"type": "select",
+						"label": "Team",
+						"required": true,
+						"options": "rpc://listTeams"
+					}
+				]
+			},
+			{
+				"label": "Project",
+				"value": "project",
+				"nested": [
+					{
+						"name": "project",
+						"type": "select",
+						"label": "Project",
+						"required": true,
+						"options": "rpc://listProjects"
+					}
+				]
+			},
+			{
+				"label": "Org unit",
+				"value": "orgUnit",
+				"nested": [
+					{
+						"name": "orgUnit",
+						"type": "text",
+						"label": "Org unit",
+						"required": true,
+						"help": "The org unit's slug, such as `payments`."
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "includeDescription",
+		"type": "boolean",
+		"label": "Include ticket descriptions",
+		"help": "Send a ticket's description in webhook events too.",
+		"default": false
+	},
+	{
+		"name": "includeCommentText",
+		"type": "boolean",
+		"label": "Include comment text",
+		"help": "Send a comment's text in webhook events too.",
+		"default": false
+	}
+]

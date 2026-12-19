@@ -1,0 +1,48 @@
+[
+	{
+		"name": "ticket",
+		"type": "text",
+		"label": "Ticket key",
+		"help": "The ticket key, such as `eng-142`, or the ticket's id.",
+		"required": true
+	},
+	{
+		"name": "workflowStatus",
+		"type": "select",
+		"label": "Workflow status",
+		"help": "The workflow status to move the ticket to.",
+		"required": true,
+		"options": [
+			{ "label": "Cold Storage", "value": "ColdStorage" },
+			{ "label": "Triage", "value": "Triage" },
+			{ "label": "Backlog", "value": "Backlog" },
+			{ "label": "Selected", "value": "Selected" },
+			{ "label": "In Progress", "value": "InProgress" },
+			{ "label": "Completed", "value": "Completed" },
+			{ "label": "Discarded", "value": "Discarded" }
+		]
+	},
+	{
+		"name": "customStatus",
+		"type": "text",
+		"label": "Custom status",
+		"help": "One of the team's own columns inside that workflow status, by its label. Leave it empty for the first one."
+	},
+	{
+		"name": "discardReason",
+		"type": "select",
+		"label": "Discard reason",
+		"help": "Why the work will not happen. Required when the workflow status is Discarded.",
+		"options": [
+			{ "label": "Won't do", "value": "WontDo" },
+			{ "label": "Duplicate", "value": "Duplicate" }
+		]
+	},
+	{
+		"name": "discardNote",
+		"type": "text",
+		"label": "Discard note",
+		"help": "More about why the ticket is discarded, as plain text.",
+		"multiline": true
+	}
+]

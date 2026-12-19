@@ -1,0 +1,24 @@
+{
+  "name": "cleo-board-zapier",
+  "version": "1.0.0",
+  "description": "The Cleo Board app for Zapier: start Zaps from Cleo Board webhook events and change tickets through the public API.",
+  "main": "index.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "copy-contract": "node scripts/copy-contract.mjs",
+    "_zapier-build": "node scripts/copy-contract.mjs --check",
+    "test": "node --test \"test/**/*.test.js\"",
+    "validate": "zapier-platform validate --without-style"
+  },
+  "dependencies": {
+    "zapier-platform-core": "19.4.0"
+  },
+  "devDependencies": {
+    "nock": "15.0.7",
+    "zapier-platform-cli": "19.4.0"
+  }
+}

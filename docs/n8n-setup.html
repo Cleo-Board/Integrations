@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Connect Cleo Board to n8n</title>
+<style>
+  :root {
+    --page: #ffffff;
+    --panel: #f5f5f9;
+    --text: #1c1b2e;
+    --muted: #5d5b73;
+    --heading: #2b1476;
+    --line: #dddde8;
+    --accent: #5748c7;
+    --code: #f5f5f9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0d0d2b;
+      --panel: #1a1a3e;
+      --text: #ffffff;
+      --muted: #b8b8d4;
+      --heading: #ffffff;
+      --line: #33335f;
+      --accent: #a78bfa;
+      --code: #252552;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  code {
+    padding: 1px 5px;
+    background: var(--code);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font: 0.88em/1.4 ui-monospace, Consolas, "Cascadia Mono", Menlo, monospace;
+    overflow-wrap: anywhere;
+  }
+  header {
+    background: #0d0d2b;
+    color: #ffffff;
+    padding: 36px 20px 32px;
+    border-bottom: 6px solid transparent;
+    border-image: linear-gradient(107deg, #646fe5 0%, #5748c7 50%, #532ba5 100%) 1;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; font-weight: 700; font-size: 18px; }
+  .brand svg { width: 40px; height: 40px; flex: none; }
+  header h1 { margin: 0 0 10px; font-size: 34px; line-height: 1.2; }
+  header p { margin: 0; color: #b8b8d4; font-size: 17px; }
+  main { padding: 12px 20px 72px; }
+  nav { margin-top: 28px; padding: 16px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  nav h2 { margin: 0 0 6px; font-size: 15px; color: var(--muted); }
+  nav ol { margin: 0; padding-left: 22px; columns: 2 220px; column-gap: 32px; }
+  nav li { margin: 2px 0; }
+  section { margin-top: 48px; scroll-margin-top: 16px; }
+  h2 { margin: 0 0 12px; font-size: 25px; line-height: 1.25; color: var(--heading); }
+  h3 { margin: 28px 0 8px; font-size: 19px; line-height: 1.3; color: var(--heading); }
+  p, ul, ol { margin: 0 0 14px; }
+  li { margin: 6px 0; }
+  li > ul { margin: 6px 0 0; }
+  .muted { color: var(--muted); }
+  .note {
+    margin: 18px 0;
+    padding: 14px 18px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+  }
+  .note p:last-child, .note ul:last-child { margin-bottom: 0; }
+  .note-title { display: block; margin-bottom: 4px; }
+  .steps > li { padding-left: 4px; }
+  .table-wrap { margin: 16px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  th { background: var(--panel); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { min-width: 180px; }
+  .tag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--page);
+    font-size: 13px;
+    font-weight: 600;
+    vertical-align: 2px;
+  }
+  footer { padding: 24px 20px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  @media print {
+    header { background: none; color: #1c1b2e; border-bottom: 2px solid #5748c7; }
+    header p { color: #5d5b73; }
+    nav { display: none; }
+    a { color: #1c1b2e; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><defs><linearGradient id="cb-icon-fill" gradientUnits="userSpaceOnUse" x1="0" y1="350" x2="1000" y2="650"><stop offset="0" stop-color="#646fe5"/><stop offset="0.5" stop-color="#5748c7"/><stop offset="1" stop-color="#532ba5"/></linearGradient></defs><g id="cleo-board-icon"><rect id="icon-background" width="1000" height="1000" fill="url(#cb-icon-fill)" rx="181"/><path id="cat-head" fill="#ffffff" d="M146 478.7C139 478.7 137 473.5 141 469.5L168.6 436C161 372 164 305 172 250C181 178 196 141 222 143.9C270 150 345 228 396.4 296.1C425 288 460 283.7 500 283.7C540 283.7 575 288 603.6 296.1C655 228 730 150 778 143.9C804 141 819 178 828 250C836 305 839 372 831.4 436L859 469.5C863 473.5 861 478.7 854 478.7Z"/><path id="cat-column-left" fill="#ffffff" d="M119.2 518.1L343 518.1C354 518.1 361.9 526 361.9 537L361.9 829C361.9 839 354 845 345 843C250 820 165 752 125 670C105 628 100 575 119.2 518.1Z"/><path id="cat-column-middle" fill="#ffffff" d="M420 518.1L580 518.1C591 518.1 599.5 526 599.5 537L599.5 844C599.5 849 596 852 590 853C530 866 470 866 410 853C404 852 400.5 849 400.5 844L400.5 537C400.5 526 409 518.1 420 518.1Z"/><path id="cat-column-right" fill="#ffffff" d="M880.8 518.1L657 518.1C646 518.1 638.1 526 638.1 537L638.1 829C638.1 839 646 845 655 843C750 820 835 752 875 670C895 628 900 575 880.8 518.1Z"/></g></svg>
+      <span>Cleo Board</span>
+    </div>
+    <h1>Connect Cleo Board to n8n</h1>
+    <p>Start an n8n workflow when something happens in Cleo Board, and create, update, move, comment on and find tickets from any workflow.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav aria-labelledby="contents">
+      <h2 id="contents">On this page</h2>
+      <ol>
+        <li><a href="#before">Before you start</a></li>
+        <li><a href="#install">Add the Cleo Board app</a></li>
+        <li><a href="#connect">Connect your account</a></li>
+        <li><a href="#first-workflow">Your first workflow</a></li>
+        <li><a href="#reference">Triggers and actions</a></li>
+        <li><a href="#in-cleo-board">What you will see in Cleo Board</a></li>
+        <li><a href="#turn-off">Turn it off or disconnect</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+        <li><a href="#limits">Limits</a></li>
+        <li><a href="#help">Help</a></li>
+      </ol>
+    </nav>
+
+    <section id="before">
+      <h2>Before you start</h2>
+      <ul>
+        <li><strong>The public API must be on.</strong> Every company has it, and it starts on. A company owner switches it off and on for the whole company, in Cleo Board under Connected apps, Public API. While it is off, Cleo Board refuses every call from n8n.</li>
+        <li><strong>n8n acts as you.</strong> The connection works in one company, with your own permissions in it and no more. If you cannot do something in Cleo Board, a workflow using your connection cannot do it either. Changes it makes are recorded as yours.</li>
+        <li><strong>Find your public API address.</strong> Open Cleo Board's Information Center and go to Public API. The address is shown there, such as <code>https://api.staging.cleoboard.com/api/public/v1</code>, and you can paste it into n8n as it is. It is not the address you open Cleo Board at.</li>
+        <li><strong>For a trigger, n8n must be reachable over https.</strong> Cleo Board sends each webhook event to n8n, so n8n needs a public <code>https://</code> address. n8n Cloud has one. A self-hosted n8n on your own machine needs a tunnel or a server with a certificate.</li>
+        <li><strong>If your company keeps an IP allow list,</strong> the address n8n calls from has to be on it. Ask a company owner to add it.</li>
+      </ul>
+    </section>
+
+    <section id="install">
+      <h2>Add the Cleo Board app</h2>
+      <p>The Cleo Board app for n8n is the community node package <code>n8n-nodes-cleoboard</code>. It adds two nodes: the Cleo Board Trigger, which starts a workflow, and the Cleo Board node, which works on tickets. Only an owner or admin of the n8n instance can install it, and everybody on the instance can then use it.</p>
+
+      <h3>n8n Cloud</h3>
+      <p>n8n Cloud offers only community nodes that n8n has verified.</p>
+      <ol class="steps">
+        <li>Open a workflow and open the nodes panel, with <strong>+</strong> or the <strong>N</strong> key.</li>
+        <li>Search for <strong>Cleo Board</strong>. It is listed under <strong>More from the community</strong>.</li>
+        <li>Select it, then select <strong>Install</strong>.</li>
+      </ol>
+
+      <h3>Self-hosted n8n</h3>
+      <ol class="steps">
+        <li>In n8n, open <strong>Settings</strong>, then <strong>Community nodes</strong>, and select <strong>Install</strong>.</li>
+        <li>Enter <code>n8n-nodes-cleoboard</code> as the npm package name.</li>
+        <li>Tick <strong>I understand the risks of installing unverified code from a public source</strong>, then select <strong>Install</strong>.</li>
+      </ol>
+      <div class="note">
+        <strong class="note-title">Notes for self-hosted n8n</strong>
+        <ul>
+          <li>n8n offers to install a package it has not verified only when <code>N8N_UNVERIFIED_PACKAGES_ENABLED</code> is <code>true</code>, and community nodes need <code>N8N_COMMUNITY_PACKAGES_ENABLED</code>, which is <code>true</code> unless somebody changed it.</li>
+          <li>To install by hand, such as in Docker, open a shell in the container (<code>docker exec -it n8n sh</code>), create <code>~/.n8n/nodes</code> if it is not there, run <code>npm i n8n-nodes-cleoboard</code> in it, then restart n8n.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="connect">
+      <h2>Connect your account</h2>
+      <p>There are two ways to connect. Both start with the public API address, and both work with every trigger and action. Each node has an <strong>Authentication</strong> choice: <strong>OAuth2</strong> to sign in with Cleo Board, or <strong>Personal Access Token</strong>.</p>
+
+      <h3>Sign in with Cleo Board <span class="tag">Recommended</span></h3>
+      <p>There is nothing to copy, the connection renews itself, and you can see and revoke it in Cleo Board.</p>
+      <ol class="steps">
+        <li>Add a Cleo Board node or the Cleo Board Trigger to a workflow, and leave <strong>Authentication</strong> on <strong>OAuth2</strong>.</li>
+        <li>Under <strong>Credential to connect with</strong>, select <strong>Create new credential</strong>. n8n opens a <strong>Cleo Board OAuth2 API</strong> credential.</li>
+        <li>Paste your public API address into <strong>Public API Address</strong>.</li>
+        <li>Select <strong>Connect my account</strong>. Cleo Board opens in a new window. Sign in if it asks you to.</li>
+        <li>On Cleo Board's <strong>Connect an app</strong> page, pick the <strong>Company</strong>. If it asks how the app should act, choose <strong>As me</strong>.</li>
+        <li>Under <strong>Access to grant</strong>, keep <strong>Write</strong> and <strong>Webhooks</strong> ticked. Read is always granted. A trigger needs Webhooks, and the Cleo Board node needs Write to change tickets.</li>
+        <li>Select <strong>Approve</strong>. The window closes and n8n says your account is connected. Save the credential.</li>
+      </ol>
+      <div class="note">
+        <strong class="note-title">Self-hosted n8n and the redirect address</strong>
+        <p>The credential shows an <strong>OAuth Redirect URL</strong>. Cleo Board takes any <code>https://</code> address whose path ends <code>/oauth2-credential/callback</code>, so n8n under a path of its own, or with its REST path renamed, signs in too, such as <code>https://n8n.example.com/api/oauth2-credential/callback</code>. Plain <code>http://</code> works only on your own machine: <code>localhost</code>, <code>127.0.0.1</code> or <code>::1</code>, on any port. If yours is plain <code>http://</code> on another host, Cleo Board refuses to sign in. Put n8n behind https, or use a personal access token.</p>
+      </div>
+
+      <h3>Use a personal access token instead</h3>
+      <p>For when signing in is not possible, or you want a credential that does not depend on a browser.</p>
+      <ol class="steps">
+        <li>In Cleo Board, with the company open, go to <strong>My account</strong>, <strong>Connected AI apps</strong>. A token works only in the company it is made in.</li>
+        <li>Under <strong>Personal access tokens</strong>, press <strong>New token</strong>. Name it after what will use it, such as <em>n8n</em>, because a ticket's history shows the name beside yours.</li>
+        <li>Tick <strong>Read</strong>, <strong>Write</strong> and <strong>Webhooks</strong>. A scope can be taken away later but never added.</li>
+        <li>Copy the token. It starts with <code>pmt_pat_</code> and is shown once.</li>
+        <li>In n8n, set the node's <strong>Authentication</strong> to <strong>Personal Access Token</strong>, then under <strong>Credential to connect with</strong> select <strong>Create new credential</strong>.</li>
+        <li>Paste the public API address and the token, and save. n8n tests the credential by asking Cleo Board who it belongs to.</li>
+      </ol>
+      <p class="muted">A token lasts 90 days unless you chose otherwise when you made it. Make the next one before it ends, then paste it into the same credential.</p>
+    </section>
+
+    <section id="first-workflow">
+      <h2>Your first workflow</h2>
+      <p>This workflow thanks the person who raised a ticket on one team, by adding a comment to every new ticket.</p>
+      <ol class="steps">
+        <li>Create a workflow and add the <strong>Cleo Board Trigger</strong>. Choose your credential.</li>
+        <li>Set <strong>Trigger On</strong> to <strong>New Ticket</strong>.</li>
+        <li>Set <strong>Belongs To</strong> to <strong>Team</strong>, and pick the team under <strong>Team Name or ID</strong>.</li>
+        <li>Add a <strong>Cleo Board</strong> node after the trigger, with the same credential. Set <strong>Resource</strong> to <strong>Ticket</strong> and <strong>Operation</strong> to <strong>Add Comment</strong>.</li>
+        <li>In <strong>Ticket Key</strong>, enter the expression <code>{{ $json.data.ticket.key }}</code>, the key of the ticket that started the workflow, such as <code>eng-142</code>.</li>
+        <li>In <strong>Comment</strong>, write the comment, such as <code>&lt;p&gt;Thanks, we have this.&lt;/p&gt;</code>. It is HTML.</li>
+        <li>Select <strong>Execute workflow</strong>, then create a ticket on that team in Cleo Board within two minutes. The workflow runs once and the comment appears on the ticket.</li>
+        <li>Publish the workflow (activate it, on older n8n). From now on it runs for every new ticket on the team.</li>
+      </ol>
+    </section>
+
+    <section id="reference">
+      <h2>Triggers and actions</h2>
+      <h3>Cleo Board Trigger</h3>
+      <p><strong>Trigger On</strong> picks what starts the workflow. <strong>Belongs To</strong> narrows it to the company, a team, a project or an org unit. A trigger for the whole company needs Manage webhooks in Cleo Board. One for a team, project or org unit needs the right to edit it, and the company has to let the people who run it create webhooks.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Trigger On</th><th>Starts the workflow when</th></tr></thead>
+          <tbody>
+            <tr><td>New Ticket</td><td>A ticket is created on a team's board.</td></tr>
+            <tr><td>Ticket Workflow Status Changed</td><td>A ticket moves to another workflow status.</td></tr>
+            <tr><td>New Comment</td><td>Somebody comments on a ticket, project or decision.</td></tr>
+            <tr><td>Ticket Webhook Event</td><td>Any webhook event about tickets that you pick, such as ticket blocked or assignees changed.</td></tr>
+            <tr><td>Comment, Project, Portfolio, Release, Decision, Approval, Work Exchange, Dependency or Product Webhook Event</td><td>Any webhook event of that family that you pick. Every one of the family is picked to start with.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Under <strong>Options</strong>, <strong>Include Ticket Descriptions</strong> and <strong>Include Comment Text</strong> add the description and the comment's words to each webhook event. Both start off.</p>
+
+      <h3>Cleo Board node</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Operation</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>Create</td><td>Creates a ticket on a team, with its title, ticket type and sub-type, and if you want a summary, description, assignees and custom fields.</td></tr>
+            <tr><td>Update</td><td>Changes a ticket's title, summary, description, ticket type, sub-type, assignees or custom fields. Assignees replaces everybody assigned.</td></tr>
+            <tr><td>Move</td><td>Moves a ticket to a workflow status, and a custom status inside it. Moving to Discarded needs a discard reason.</td></tr>
+            <tr><td>Add Comment</td><td>Adds a comment to a ticket, in the General discussion section unless you name another, or as a reply to a comment.</td></tr>
+            <tr><td>Find</td><td>Gives back the ticket with a ticket key, or nothing when there is none.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="in-cleo-board">
+      <h2>What you will see in Cleo Board</h2>
+      <ul>
+        <li><strong>A webhook for each published trigger.</strong> It is named after the trigger, such as <em>n8n: New ticket</em>, and listed on the company's Webhooks page under Connected apps, and on the Webhooks tab of the team's, project's or org unit's settings when it belongs to one. Its row reads <em>Made through the public API with n8n</em>, or with your token's name. It can be turned off or deleted there, but not changed, because n8n keeps its settings and secret.</li>
+        <li><strong>Your connection on Connected AI apps.</strong> Signing in with Cleo Board lists n8n under My account, Connected AI apps, as a personal access token is listed there too. Revoking it there stops n8n at once and deletes every webhook it made.</li>
+        <li><strong>History that says "via".</strong> A change a workflow makes is recorded as yours, with the connection after it, such as <em>Ada via n8n</em>, or your token's name.</li>
+      </ul>
+    </section>
+
+    <section id="turn-off">
+      <h2>Turn it off or disconnect</h2>
+      <ul>
+        <li><strong>Stop one trigger.</strong> Unpublish the workflow (deactivate it, on older n8n), or delete it. n8n deletes its webhook in Cleo Board.</li>
+        <li><strong>Disconnect n8n.</strong> In Cleo Board, go to My account, Connected AI apps, and revoke the n8n connection or the token. Every webhook made through it is deleted, and workflows using it stop until you connect again. Deleting the credential in n8n alone leaves the connection listed in Cleo Board, so revoke it there too.</li>
+        <li><strong>Leaving the company</strong> ends your connection and deletes its webhooks, just as revoking does.</li>
+        <li><strong>Remove the app from n8n.</strong> On self-hosted n8n, open Settings, Community nodes, and uninstall <code>n8n-nodes-cleoboard</code>.</li>
+        <li><strong>For the whole company,</strong> a company owner can switch the public API off under Connected apps, Public API. Cleo Board then refuses every call, and webhooks send nothing until it is switched back on. Connections and tokens are kept.</li>
+      </ul>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>Troubleshooting</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Message</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Cleo Board did not accept the connection. It may have been revoked or expired.</td>
+              <td>The sign-in was revoked, or you left the company. Open the credential and select <strong>Connect my account</strong> again.</td>
+            </tr>
+            <tr>
+              <td>Cleo Board did not accept the token. It may be wrong, revoked or expired.</td>
+              <td>Check the token was pasted whole. If it was revoked or ran out, make a new one with Read, Write and Webhooks, and paste it into the credential.</td>
+            </tr>
+            <tr>
+              <td>Cleo Board ended this connection. Connect again.</td>
+              <td>The sign-in was not used for 30 days, or it was revoked. Open the credential and select <strong>Connect my account</strong> again.</td>
+            </tr>
+            <tr>
+              <td>Cleo Board refused access. The company may have switched the public API off on its Public API page under Connected apps.</td>
+              <td>Ask a company owner to switch the public API on, under Connected apps, Public API. If it is on, the company's IP allow list may leave out the address n8n calls from.</td>
+            </tr>
+            <tr>
+              <td>A 403 when the workflow is published, saying the Webhooks scope is missing</td>
+              <td>The trigger needs Webhooks. Signed in: select <strong>Connect my account</strong> again and keep Webhooks ticked. With a token: scopes cannot be added, so make a new token with Read, Write and Webhooks.</td>
+            </tr>
+            <tr>
+              <td>A 403 when the workflow is published, saying you may not make webhooks</td>
+              <td>Pick something you may edit under <strong>Belongs To</strong>. A trigger for the whole company needs Manage webhooks, and one for a team, project or org unit needs the company to let the people who run it create webhooks.</td>
+            </tr>
+            <tr>
+              <td>A 429, too many calls</td>
+              <td>The node waits as long as Cleo Board asks, up to a minute, and tries once more. If it still fails, slow the workflow down, such as with n8n's Loop Over Items and Wait nodes, or split the work over more time.</td>
+            </tr>
+            <tr>
+              <td>Cleo Board refuses the trigger's webhook address</td>
+              <td>Cleo Board sends only to a public <code>https://</code> address. n8n Cloud has one. On self-hosted n8n, set <code>N8N_WEBHOOK_URL</code> (<code>WEBHOOK_URL</code> before n8n 2.30) to the https address n8n is reached at, then publish the workflow again. A <code>localhost</code> address never works.</td>
+            </tr>
+            <tr>
+              <td>The public API address must start with https://, such as https://api.staging.cleoboard.com.</td>
+              <td>Copy the address from the Information Center, under Public API, into the credential.</td>
+            </tr>
+            <tr>
+              <td>Every call fails with "Nothing in the public API is at", or a 404</td>
+              <td>The credential may hold the address you open Cleo Board at. Use the public API address from the Information Center instead.</td>
+            </tr>
+            <tr>
+              <td>Cleo Board will not sign in from a self-hosted n8n</td>
+              <td>Check the credential's OAuth Redirect URL, as set out under <a href="#connect">Connect your account</a>. If it is plain <code>http://</code> on a host other than your own machine, put n8n behind https, or use a personal access token.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Any other refusal shows Cleo Board's own message as the node's error, with an error code under it when there is one. For a 503 or another error on Cleo Board's side, switch on the node's <strong>Retry On Fail</strong> setting.</p>
+    </section>
+
+    <section id="limits">
+      <h2>Limits</h2>
+      <ul>
+        <li><strong>A webhook event can arrive twice.</strong> Each has the same <code>id</code> every time it is sent. To act on each once, put n8n's Remove Duplicates node after the trigger, set to Remove Items Processed in Previous Executions, Value Is New, on <code>{{ $json.id }}</code>.</li>
+        <li><strong>No sample data.</strong> The trigger cannot fetch an example webhook event while you build. Select <strong>Listen for test event</strong> and make a real change in Cleo Board. Cleo Board's Send test button sends a ping, which the trigger ignores.</li>
+        <li><strong>No ticket filter.</strong> A trigger can be narrowed to a team, project or org unit, but not by Find conditions. Use n8n's Filter or If node after it. For the same reason, the ticket entered filter and ticket left filter webhook events are not offered.</li>
+        <li><strong>An org unit is typed,</strong> as its slug, under Belongs To.</li>
+        <li><strong>Custom fields are a list of custom field and value,</strong> each value written as text: a number as <code>12.5</code>, a checkbox as <code>true</code> or <code>false</code>, a date as <code>2026-12-15</code>, a date and time in UTC as <code>2026-12-15T08:00:00Z</code>, and a choice as one of its options. Each custom field says how in the list.</li>
+        <li><strong>A 429 is tried once more,</strong> after at most 60 seconds.</li>
+        <li><strong>Calls:</strong> 120 a minute for one person's connection or token, and 600 a minute for n8n across everybody in a company.</li>
+        <li><strong>Webhooks:</strong> 25 for each connection or token, and 200 made through the public API in a company.</li>
+        <li><strong>Signing in over plain http works only on your own machine.</strong> A self-hosted n8n reached over <code>http://</code> on a host other than <code>localhost</code>, <code>127.0.0.1</code> or <code>::1</code>, such as <code>http://192.168.1.20:5678</code>, cannot sign in with Cleo Board. Put it behind https, or use a personal access token.</li>
+      </ul>
+    </section>
+
+    <section id="help">
+      <h2>Help</h2>
+      <p>Write to <a href="mailto:support@cleoboard.com">support@cleoboard.com</a>. Say which n8n you use (n8n Cloud or self-hosted, and its version), which node and operation failed, and the message n8n showed. Never send your token or a webhook's signing secret.</p>
+      <p>Cleo Board's Information Center has more under Public API: every call, the scopes, the limits and what each error means. The node's source is at <a href="https://github.com/Cleo-Board/Integrations">github.com/Cleo-Board/Integrations</a>.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Cleo Board for n8n, the community node package n8n-nodes-cleoboard.</div>
+</footer>
+</body>
+</html>

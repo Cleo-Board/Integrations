@@ -1,0 +1,95 @@
+[
+	{
+		"name": "events",
+		"type": "select",
+		"label": "Webhook events",
+		"help": "The webhook events that start the scenario.",
+		"multiple": true,
+		"required": true,
+		"default": [
+			"dependency.added",
+			"dependency.resolved"
+		],
+		"validate": {
+			"minItems": 1
+		},
+		"options": [
+			{
+				"label": "Dependency added",
+				"value": "dependency.added",
+				"description": "A ticket was recorded as waiting on another."
+			},
+			{
+				"label": "Dependency resolved",
+				"value": "dependency.resolved",
+				"description": "The work a ticket waited on was completed."
+			}
+		]
+	},
+	{
+		"name": "belongsTo",
+		"type": "select",
+		"label": "Belongs to",
+		"help": "Choose Company for webhook events about the whole company. Making one for the company needs Manage webhooks in Cleo Board, and one for a team, project or org unit needs the right to edit it.",
+		"default": "company",
+		"options": [
+			{
+				"label": "Company",
+				"value": "company"
+			},
+			{
+				"label": "Team",
+				"value": "team",
+				"nested": [
+					{
+						"name": "team",
+						"type": "select",
+						"label": "Team",
+						"required": true,
+						"options": "rpc://listTeams"
+					}
+				]
+			},
+			{
+				"label": "Project",
+				"value": "project",
+				"nested": [
+					{
+						"name": "project",
+						"type": "select",
+						"label": "Project",
+						"required": true,
+						"options": "rpc://listProjects"
+					}
+				]
+			},
+			{
+				"label": "Org unit",
+				"value": "orgUnit",
+				"nested": [
+					{
+						"name": "orgUnit",
+						"type": "text",
+						"label": "Org unit",
+						"required": true,
+						"help": "The org unit's slug, such as `payments`."
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "includeDescription",
+		"type": "boolean",
+		"label": "Include ticket descriptions",
+		"help": "Send a ticket's description in webhook events too.",
+		"default": false
+	},
+	{
+		"name": "includeCommentText",
+		"type": "boolean",
+		"label": "Include comment text",
+		"help": "Send a comment's text in webhook events too.",
+		"default": false
+	}
+]

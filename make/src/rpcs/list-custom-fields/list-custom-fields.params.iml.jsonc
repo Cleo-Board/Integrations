@@ -1,0 +1,22 @@
+[
+	{
+		"name": "team",
+		"type": "text",
+		"label": "Team",
+		"help": "The team's key, such as `eng`, or its id.",
+		"required": true
+	},
+	{
+		"name": "ticketType",
+		"type": "text",
+		"label": "Ticket type",
+		"help": "Such as `Feature`.",
+		"required": true
+	},
+	{
+		"name": "subType",
+		"type": "text",
+		"label": "Sub-type",
+		"help": "Such as `MVP`. Required for Product quality, Feature and Technical."
+	}
+]

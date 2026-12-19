@@ -1,0 +1,25 @@
+{
+	"url": "/webhooks",
+	"method": "POST",
+	"body": {
+		"url": "{{webhook.url}}",
+		"events": "{{parameters.events}}",
+		"name": "Make: Decision webhook event",
+		"team": "{{if(parameters.belongsTo === 'team', parameters.team, undefined)}}",
+		"project": "{{if(parameters.belongsTo === 'project', parameters.project, undefined)}}",
+		"orgUnit": "{{if(parameters.belongsTo === 'orgUnit', parameters.orgUnit, undefined)}}",
+		"includeDescription": "{{parameters.includeDescription}}",
+		"includeCommentText": "{{parameters.includeCommentText}}"
+	},
+	"response": {
+		"data": {
+			"externalHookId": "{{body.id}}"
+		}
+	},
+	"log": {
+		"sanitize": [
+			"request.headers.authorization",
+			"response.body.signingSecret"
+		]
+	}
+}

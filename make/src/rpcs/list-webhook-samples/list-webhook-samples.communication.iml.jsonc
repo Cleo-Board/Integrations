@@ -1,0 +1,26 @@
+{
+	"url": "/webhooks/samples",
+	"method": "GET",
+	"qs": {
+		"eventType": "{{ifempty(first(webhook.events), parameters.eventType)}}"
+	},
+	"response": {
+		"limit": 1,
+		"iterate": "{{body.items}}",
+		"output": "{{item}}",
+		"error": {
+			"message": "{{ifempty(body.message, 'Cleo Board refused the call with HTTP ' + statusCode + '.')}}",
+			"401": {
+				"message": "Cleo Board did not accept the connection. It may have been revoked or expired.",
+				"type": "InvalidAccessTokenError"
+			},
+			"403": {
+				"message": "This connection lacks the Webhooks scope, which triggers need. Connect again with Webhooks ticked, or with a personal access token that has the Read, Write and Webhooks scopes."
+			},
+			"429": {
+				"message": "{{ifempty(body.message, 'Cleo Board is getting too many calls. Make tries again later.')}}",
+				"type": "RateLimitError"
+			}
+		}
+	}
+}

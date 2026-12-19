@@ -1,0 +1,21 @@
+{
+	"url": "/teams",
+	"method": "GET",
+	"qs": {
+		"limit": 100
+	},
+	"response": {
+		"limit": 500,
+		"iterate": "{{body.items}}",
+		"output": {
+			"label": "{{item.name}}{{if(item.key, ' (' + item.key + ')', emptystring)}}",
+			"value": "{{ifempty(item.key, item.id)}}"
+		}
+	},
+	"pagination": {
+		"qs": {
+			"cursor": "{{body.nextCursor}}"
+		},
+		"condition": "{{body.nextCursor}}"
+	}
+}

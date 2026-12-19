@@ -1,0 +1,52 @@
+[
+	{
+		"name": "id",
+		"label": "Comment ID",
+		"type": "text"
+	},
+	{
+		"name": "ticketId",
+		"label": "Ticket ID",
+		"type": "text"
+	},
+	{
+		"name": "section",
+		"label": "Discussion section",
+		"type": "text"
+	},
+	{
+		"name": "contentHtml",
+		"label": "Comment",
+		"type": "text"
+	},
+	{
+		"name": "replyToCommentId",
+		"label": "Reply to comment ID",
+		"type": "text"
+	},
+	{
+		"name": "createdById",
+		"label": "Written by ID",
+		"type": "text"
+	},
+	{
+		"name": "via",
+		"label": "Via",
+		"type": "text"
+	},
+	{
+		"name": "createdAt",
+		"label": "Written at",
+		"type": "date"
+	},
+	{
+		"name": "editedAt",
+		"label": "Edited at",
+		"type": "date"
+	},
+	{
+		"name": "isRemoved",
+		"label": "Removed",
+		"type": "boolean"
+	}
+]

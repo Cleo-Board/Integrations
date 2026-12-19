@@ -1,0 +1,111 @@
+[
+	{
+		"name": "team",
+		"type": "select",
+		"label": "Team",
+		"help": "The team that will own the ticket. Map a team's key, such as `eng`, or its id.",
+		"required": true,
+		"options": "rpc://listTeams"
+	},
+	{
+		"name": "title",
+		"type": "text",
+		"label": "Title",
+		"help": "What the ticket delivers, in a few words.",
+		"required": true
+	},
+	{
+		"name": "ticketType",
+		"type": "select",
+		"label": "Ticket type",
+		"help": "Why the ticket exists.",
+		"required": true,
+		"options": [
+			{ "label": "Investigation", "value": "Investigation" },
+			{ "label": "Product quality", "value": "ProductQuality" },
+			{ "label": "Feature", "value": "Feature" },
+			{ "label": "Technical", "value": "Technical" },
+			{ "label": "Action item", "value": "ActionItem" },
+			{ "label": "Support", "value": "Support" }
+		]
+	},
+	{
+		"name": "subType",
+		"type": "select",
+		"label": "Sub-type",
+		"help": "Required when the ticket type is Product quality, Feature or Technical. Leave it empty for the others.",
+		"grouped": true,
+		"options": [
+			{
+				"label": "Product quality",
+				"options": [
+					{ "label": "Defect", "value": "Defect" },
+					{ "label": "Change request", "value": "ChangeRequest" }
+				]
+			},
+			{
+				"label": "Feature",
+				"options": [
+					{ "label": "POC", "value": "POC" },
+					{ "label": "MVP", "value": "MVP" },
+					{ "label": "Improvement", "value": "Improvement" }
+				]
+			},
+			{
+				"label": "Technical",
+				"options": [
+					{ "label": "Tech other", "value": "TechOther" },
+					{ "label": "Tech foundations", "value": "TechFoundations" },
+					{ "label": "Tech debt", "value": "TechDebt" },
+					{ "label": "Tech investment", "value": "TechInvestment" }
+				]
+			}
+		]
+	},
+	{
+		"name": "summary",
+		"type": "text",
+		"label": "Summary",
+		"help": "A line or two of plain text saying what the ticket is about."
+	},
+	{
+		"name": "descriptionHtml",
+		"type": "text",
+		"label": "Description",
+		"help": "The description as HTML. Anything unsafe is taken out.",
+		"multiline": true
+	},
+	{
+		"name": "assigneeIds",
+		"type": "select",
+		"label": "Assignees",
+		"help": "The people to assign the ticket to.",
+		"multiple": true,
+		"options": "rpc://listPeople"
+	},
+	{
+		"name": "customFields",
+		"type": "array",
+		"label": "Custom fields",
+		"help": "Values for the custom fields a new ticket of this team and ticket type carries. Every Required one needs a value. Choose the team and ticket type first.",
+		"labels": {
+			"add": "Add custom field"
+		},
+		"spec": [
+			{
+				"name": "fieldId",
+				"type": "select",
+				"label": "Custom field",
+				"required": true,
+				"options": "rpc://listCustomFields"
+			},
+			{
+				"name": "value",
+				"type": "text",
+				"label": "Value",
+				"help": "Written as text the way its field type is: Number as `12.5`, Checkbox as `true` or `false`, Date as `2026-12-15`, DateTime as `2026-12-15T08:00:00Z`, RadioButtons and DropDown as one of the options, Html as HTML.",
+				"required": true
+			}
+		]
+	}
+]

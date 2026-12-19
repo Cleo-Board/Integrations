@@ -1,0 +1,107 @@
+[
+	{
+		"name": "ticket",
+		"type": "text",
+		"label": "Ticket key",
+		"help": "The ticket key, such as `eng-142`, or the ticket's id.",
+		"required": true
+	},
+	{
+		"name": "title",
+		"type": "text",
+		"label": "Title",
+		"help": "What the ticket delivers, in a few words. Leave it empty to keep it as it is."
+	},
+	{
+		"name": "summary",
+		"type": "text",
+		"label": "Summary",
+		"help": "Plain text. Leave it empty to keep it as it is."
+	},
+	{
+		"name": "descriptionHtml",
+		"type": "text",
+		"label": "Description",
+		"help": "HTML. Anything unsafe is taken out. Leave it empty to keep it as it is.",
+		"multiline": true
+	},
+	{
+		"name": "ticketType",
+		"type": "select",
+		"label": "Ticket type",
+		"help": "Changing it to Product quality, Feature or Technical needs a sub-type too.",
+		"options": [
+			{ "label": "Investigation", "value": "Investigation" },
+			{ "label": "Product quality", "value": "ProductQuality" },
+			{ "label": "Feature", "value": "Feature" },
+			{ "label": "Technical", "value": "Technical" },
+			{ "label": "Action item", "value": "ActionItem" },
+			{ "label": "Support", "value": "Support" }
+		]
+	},
+	{
+		"name": "subType",
+		"type": "select",
+		"label": "Sub-type",
+		"help": "The kind within the ticket type.",
+		"grouped": true,
+		"options": [
+			{
+				"label": "Product quality",
+				"options": [
+					{ "label": "Defect", "value": "Defect" },
+					{ "label": "Change request", "value": "ChangeRequest" }
+				]
+			},
+			{
+				"label": "Feature",
+				"options": [
+					{ "label": "POC", "value": "POC" },
+					{ "label": "MVP", "value": "MVP" },
+					{ "label": "Improvement", "value": "Improvement" }
+				]
+			},
+			{
+				"label": "Technical",
+				"options": [
+					{ "label": "Tech other", "value": "TechOther" },
+					{ "label": "Tech foundations", "value": "TechFoundations" },
+					{ "label": "Tech debt", "value": "TechDebt" },
+					{ "label": "Tech investment", "value": "TechInvestment" }
+				]
+			}
+		]
+	},
+	{
+		"name": "assigneeIds",
+		"type": "select",
+		"label": "Assignees",
+		"help": "Everybody the ticket is assigned to from now on. People left out are unassigned. Leave it empty to keep the assignees as they are.",
+		"multiple": true,
+		"options": "rpc://listPeople"
+	},
+	{
+		"name": "customFields",
+		"type": "array",
+		"label": "Custom fields",
+		"help": "The custom fields to change. A custom field left out stays as it is, and an empty value clears one. Fill in the ticket key first.",
+		"labels": {
+			"add": "Add custom field"
+		},
+		"spec": [
+			{
+				"name": "fieldId",
+				"type": "select",
+				"label": "Custom field",
+				"required": true,
+				"options": "rpc://listTicketCustomFields"
+			},
+			{
+				"name": "value",
+				"type": "text",
+				"label": "Value",
+				"help": "Written as text the way its field type is: Number as `12.5`, Checkbox as `true` or `false`, Date as `2026-12-15`, DateTime as `2026-12-15T08:00:00Z`, RadioButtons and DropDown as one of the options, Html as HTML."
+			}
+		]
+	}
+]

@@ -1,0 +1,12 @@
+{
+	"url": "/tickets/{{parameters.ticket}}/comments",
+	"method": "POST",
+	"body": {
+		"contentHtml": "{{parameters.contentHtml}}",
+		"section": "{{parameters.section}}",
+		"replyToCommentId": "{{parameters.replyToCommentId}}"
+	},
+	"response": {
+		"output": "{{body}}"
+	}
+}

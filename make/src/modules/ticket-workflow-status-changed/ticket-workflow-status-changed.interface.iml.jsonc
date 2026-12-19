@@ -1,0 +1,245 @@
+[
+	{
+		"name": "id",
+		"label": "Webhook event ID",
+		"type": "text"
+	},
+	{
+		"name": "type",
+		"label": "Webhook event",
+		"type": "text"
+	},
+	{
+		"name": "schemaVersion",
+		"label": "Schema version",
+		"type": "number"
+	},
+	{
+		"name": "timestamp",
+		"label": "Happened at",
+		"type": "date"
+	},
+	{
+		"name": "companyId",
+		"label": "Company ID",
+		"type": "text"
+	},
+	{
+		"name": "sample",
+		"label": "Sample",
+		"type": "boolean"
+	},
+	{
+		"name": "data",
+		"label": "Data",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "actor",
+				"label": "Actor",
+				"type": "collection",
+				"spec": [
+					{
+						"name": "type",
+						"label": "Actor type",
+						"type": "text"
+					},
+					{
+						"name": "id",
+						"label": "ID",
+						"type": "text"
+					},
+					{
+						"name": "name",
+						"label": "Name",
+						"type": "text"
+					},
+					{
+						"name": "via",
+						"label": "Via",
+						"type": "text"
+					}
+				]
+			},
+			{
+				"name": "subject",
+				"label": "Subject",
+				"type": "collection",
+				"spec": [
+					{
+						"name": "type",
+						"label": "Subject type",
+						"type": "text"
+					},
+					{
+						"name": "id",
+						"label": "ID",
+						"type": "text"
+					},
+					{
+						"name": "key",
+						"label": "Ticket key or slug",
+						"type": "text"
+					},
+					{
+						"name": "name",
+						"label": "Name",
+						"type": "text"
+					},
+					{
+						"name": "url",
+						"label": "URL",
+						"type": "text"
+					}
+				]
+			},
+			{
+				"name": "ticket",
+				"label": "Ticket",
+				"type": "collection",
+				"spec": [
+					{
+						"name": "id",
+						"label": "ID",
+						"type": "text"
+					},
+					{
+						"name": "key",
+						"label": "Ticket key",
+						"type": "text"
+					},
+					{
+						"name": "title",
+						"label": "Title",
+						"type": "text"
+					},
+					{
+						"name": "summary",
+						"label": "Summary",
+						"type": "text"
+					},
+					{
+						"name": "description",
+						"label": "Description",
+						"type": "text"
+					},
+					{
+						"name": "status",
+						"label": "Workflow status",
+						"type": "text"
+					},
+					{
+						"name": "customStatus",
+						"label": "Custom status",
+						"type": "text"
+					},
+					{
+						"name": "ticketType",
+						"label": "Ticket type",
+						"type": "text"
+					},
+					{
+						"name": "team",
+						"label": "Owning team",
+						"type": "collection",
+						"spec": [
+							{
+								"name": "id",
+								"label": "ID",
+								"type": "text"
+							},
+							{
+								"name": "name",
+								"label": "Name",
+								"type": "text"
+							}
+						]
+					},
+					{
+						"name": "board",
+						"label": "Main or operations board",
+						"type": "text"
+					},
+					{
+						"name": "assignees",
+						"label": "Assignees",
+						"type": "array",
+						"spec": [
+							{
+								"name": "id",
+								"label": "ID",
+								"type": "text"
+							},
+							{
+								"name": "name",
+								"label": "Name",
+								"type": "text"
+							}
+						]
+					},
+					{
+						"name": "closedBy",
+						"label": "Closed by",
+						"type": "collection",
+						"spec": [
+							{
+								"name": "type",
+								"label": "Kind",
+								"type": "text"
+							},
+							{
+								"name": "id",
+								"label": "ID",
+								"type": "text"
+							},
+							{
+								"name": "name",
+								"label": "Name",
+								"type": "text"
+							}
+						]
+					},
+					{
+						"name": "closedAt",
+						"label": "Closed at",
+						"type": "date"
+					},
+					{
+						"name": "url",
+						"label": "URL",
+						"type": "text"
+					},
+					{
+						"name": "deleted",
+						"label": "Deleted",
+						"type": "boolean"
+					}
+				]
+			},
+			{
+				"name": "changes",
+				"label": "Changes",
+				"type": "collection",
+				"spec": [
+					{
+						"name": "status",
+						"label": "Workflow status",
+						"type": "collection",
+						"spec": [
+							{
+								"name": "old",
+								"label": "Old value",
+								"type": "text"
+							},
+							{
+								"name": "new",
+								"label": "New value",
+								"type": "text"
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+]

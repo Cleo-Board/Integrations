@@ -1,0 +1,16 @@
+{
+	"url": "/tickets/{{parameters.ticket}}",
+	"method": "PATCH",
+	"body": {
+		"title": "{{parameters.title}}",
+		"summary": "{{parameters.summary}}",
+		"descriptionHtml": "{{parameters.descriptionHtml}}",
+		"ticketType": "{{parameters.ticketType}}",
+		"subType": "{{parameters.subType}}",
+		"assigneeIds": "{{parameters.assigneeIds}}",
+		"customFields": "{{parameters.customFields}}"
+	},
+	"response": {
+		"output": "{{body}}"
+	}
+}

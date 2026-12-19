@@ -1,0 +1,4074 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "Cleo Board public API",
+    "description": "Read and change your company's tickets from scripts and no-code tools. Every call acts as the person or agent its token belongs to, with that person's or agent's own permissions, and change history names the token or app it came through.",
+    "version": "1"
+  },
+  "servers": [
+    {
+      "url": "https://localhost:8080"
+    }
+  ],
+  "paths": {
+    "/api/public/v1/me": {
+      "get": {
+        "tags": [
+          "Directory"
+        ],
+        "summary": "Get who the token acts as",
+        "description": "The quickest way to check a token works, which company it is for and which scopes it holds.",
+        "operationId": "getMe",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Caller"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/v1/teams": {
+      "get": {
+        "tags": [
+          "Directory"
+        ],
+        "summary": "List teams",
+        "description": "Archived teams are left out.",
+        "operationId": "listTeams",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "nextCursor from the page before. Leave it out for the first page.",
+            "schema": {
+              "type": "string",
+              "description": "nextCursor from the page before. Leave it out for the first page."
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "How many to return, from 1 to 100. 50 when left out.",
+            "schema": {
+              "type": "integer",
+              "description": "How many to return, from 1 to 100. 50 when left out.",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/v1/projects": {
+      "get": {
+        "tags": [
+          "Directory"
+        ],
+        "summary": "List projects",
+        "description": "Each with its phases, whose ids are what a ticket names as a parent. Archived projects are left out.",
+        "operationId": "listProjects",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "nextCursor from the page before. Leave it out for the first page.",
+            "schema": {
+              "type": "string",
+              "description": "nextCursor from the page before. Leave it out for the first page."
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "How many to return, from 1 to 100. 50 when left out.",
+            "schema": {
+              "type": "integer",
+              "description": "How many to return, from 1 to 100. 50 when left out.",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/v1/objectives": {
+      "get": {
+        "tags": [
+          "Directory"
+        ],
+        "summary": "List objectives",
+        "description": "Their ids are what a ticket names as a parent. Achieved and cancelled objectives are left out.",
+        "operationId": "listObjectives",
+        "parameters": [
+          {
+            "name": "team",
+            "in": "query",
+            "description": "Only this team's objectives: the team's key or id.",
+            "schema": {
+              "type": "string",
+              "description": "Only this team's objectives: the team's key or id."
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "nextCursor from the page before. Leave it out for the first page.",
+            "schema": {
+              "type": "string",
+              "description": "nextCursor from the page before. Leave it out for the first page."
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "How many to return, from 1 to 100. 50 when left out.",
+            "schema": {
+              "type": "integer",
+              "description": "How many to return, from 1 to 100. 50 when left out.",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectivePage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/v1/releases": {
+      "get": {
+        "tags": [
+          "Directory"
+        ],
+        "summary": "List releases",
+        "description": "Their ids are what a ticket names as a parent. Released and cancelled releases are left out.",
+        "operationId": "listReleases",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "nextCursor from the page before. Leave it out for the first page.",
+            "schema": {
+              "type": "string",
+              "description": "nextCursor from the page before. Leave it out for the first page."
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "How many to return, from 1 to 100. 50 when left out.",
+            "schema": {
+              "type": "integer",
+              "description": "How many to return, from 1 to 100. 50 when left out.",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleasePage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/v1/people": {
+      "get": {
+        "tags": [
+          "Directory"
+        ],
+        "summary": "List people",
+        "description": "Everybody in the company. Their ids are what a ticket's assignees are named by.",
+        "operationId": "listPeople",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "nextCursor from the page before. Leave it out for the first page.",
+            "schema": {
+              "type": "string",
+              "description": "nextCursor from the page before. Leave it out for the first page."
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "How many to return, from 1 to 100. 50 when left out.",
+            "schema": {
+              "type": "integer",
+              "description": "How many to return, from 1 to 100. 50 when left out.",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/v1/tickets": {
+      "get": {
+        "tags": [
+          "Tickets"
+        ],
+        "summary": "List tickets",
+        "description": "Tickets in the order they last changed, oldest change first. To keep a copy in step, remember when your last run started, and next time ask for updatedSince a minute before that: a ticket changed while you were reading can be listed twice, and none is missed.",
+        "operationId": "listTickets",
+        "parameters": [
+          {
+            "name": "team",
+            "in": "query",
+            "description": "Only this team's tickets: the team's key or id.",
+            "schema": {
+              "type": "string",
+              "description": "Only this team's tickets: the team's key or id."
+            }
+          },
+          {
+            "name": "workflowStatus",
+            "in": "query",
+            "description": "Only tickets in this workflow status. Repeat it for more than one.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/WorkflowStatus"
+              },
+              "description": "Only tickets in this workflow status. Repeat it for more than one."
+            }
+          },
+          {
+            "name": "updatedSince",
+            "in": "query",
+            "description": "Only tickets changed at this time or later, such as 2026-12-15T08:00:00Z. Without an offset it is read as UTC.",
+            "schema": {
+              "type": "string",
+              "description": "Only tickets changed at this time or later, such as 2026-12-15T08:00:00Z. Without an offset it is read as UTC.",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "nextCursor from the page before. Leave it out for the first page.",
+            "schema": {
+              "type": "string",
+              "description": "nextCursor from the page before. Leave it out for the first page."
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "How many to return, from 1 to 100. 50 when left out.",
+            "schema": {
+              "type": "integer",
+              "description": "How many to return, from 1 to 100. 50 when left out.",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Tickets"
+        ],
+        "summary": "Create a ticket",
+        "description": "The ticket lands in the team's Triage. To put it on the Backlog, move it next.",
+        "operationId": "createTicket",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TicketCreate"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ticket"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Somebody else changed it at the same moment, or it is in use. Read it again before you try once more.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/v1/teams/{team}/custom-fields": {
+      "get": {
+        "tags": [
+          "Tickets"
+        ],
+        "summary": "List a new ticket's custom fields",
+        "description": "The custom fields a ticket will carry once it is created on this team with this ticket type. A ticket is not created while a Required one has no value.",
+        "operationId": "listCustomFields",
+        "parameters": [
+          {
+            "name": "team",
+            "in": "path",
+            "description": "The team's key, such as eng, or its id.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The team's key, such as eng, or its id."
+            }
+          },
+          {
+            "name": "ticketType",
+            "in": "query",
+            "description": "The ticket type the ticket will have. Required.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/TicketType"
+                }
+              ],
+              "description": "The ticket type the ticket will have. Required."
+            }
+          },
+          {
+            "name": "subType",
+            "in": "query",
+            "description": "The sub-type the ticket will have. Required for ProductQuality, Feature and Technical, as it is when creating one.",
+            "schema": {
+              "type": "string",
+              "description": "The sub-type the ticket will have. Required for ProductQuality, Feature and Technical, as it is when creating one."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomFieldPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing in the company has that key or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/v1/tickets/{ticket}": {
+      "get": {
+        "tags": [
+          "Tickets"
+        ],
+        "summary": "Get a ticket",
+        "operationId": "getTicket",
+        "parameters": [
+          {
+            "name": "ticket",
+            "in": "path",
+            "description": "The ticket's key, such as eng-142, or its id.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The ticket's key, such as eng-142, or its id."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ticket"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing in the company has that key or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Tickets"
+        ],
+        "summary": "Update a ticket",
+        "description": "Changes only the fields you send. Moving it to another workflow status is a call of its own.",
+        "operationId": "updateTicket",
+        "parameters": [
+          {
+            "name": "ticket",
+            "in": "path",
+            "description": "The ticket's key, such as eng-142, or its id.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The ticket's key, such as eng-142, or its id."
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TicketUpdate"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ticket"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing in the company has that key or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Somebody else changed it at the same moment, or it is in use. Read it again before you try once more.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/v1/tickets/{ticket}/move": {
+      "post": {
+        "tags": [
+          "Tickets"
+        ],
+        "summary": "Move a ticket",
+        "description": "Moves the ticket to another workflow status, under the same rules as a move on the board: a blocked ticket, a full column or an open sub ticket can refuse it. It goes to the bottom of the column when it moves forward and to the top when it moves back.",
+        "operationId": "moveTicket",
+        "parameters": [
+          {
+            "name": "ticket",
+            "in": "path",
+            "description": "The ticket's key, such as eng-142, or its id.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The ticket's key, such as eng-142, or its id."
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TicketMove"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ticket"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing in the company has that key or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Somebody else changed it at the same moment, or it is in use. Read it again before you try once more.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/v1/tickets/{ticket}/comments": {
+      "get": {
+        "tags": [
+          "Tickets"
+        ],
+        "summary": "List a ticket's comments",
+        "description": "Newest first.",
+        "operationId": "listComments",
+        "parameters": [
+          {
+            "name": "ticket",
+            "in": "path",
+            "description": "The ticket's key, such as eng-142, or its id.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The ticket's key, such as eng-142, or its id."
+            }
+          },
+          {
+            "name": "section",
+            "in": "query",
+            "description": "Only comments in this discussion section, such as General.",
+            "schema": {
+              "type": "string",
+              "description": "Only comments in this discussion section, such as General."
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "nextCursor from the page before. Leave it out for the first page.",
+            "schema": {
+              "type": "string",
+              "description": "nextCursor from the page before. Leave it out for the first page."
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "How many to return, from 1 to 100. 50 when left out.",
+            "schema": {
+              "type": "integer",
+              "description": "How many to return, from 1 to 100. 50 when left out.",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommentPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing in the company has that key or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Tickets"
+        ],
+        "summary": "Comment on a ticket",
+        "operationId": "addComment",
+        "parameters": [
+          {
+            "name": "ticket",
+            "in": "path",
+            "description": "The ticket's key, such as eng-142, or its id.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The ticket's key, such as eng-142, or its id."
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CommentCreate"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Comment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing in the company has that key or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Somebody else changed it at the same moment, or it is in use. Read it again before you try once more.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/v1/tickets/{ticket}/sub-tickets": {
+      "get": {
+        "tags": [
+          "Tickets"
+        ],
+        "summary": "List a ticket's sub tickets",
+        "description": "All of them, in the order the ticket's page lists them.",
+        "operationId": "listSubTickets",
+        "parameters": [
+          {
+            "name": "ticket",
+            "in": "path",
+            "description": "The ticket's key, such as eng-142, or its id.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The ticket's key, such as eng-142, or its id."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubTicketPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing in the company has that key or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Tickets"
+        ],
+        "summary": "Add a sub ticket",
+        "description": "It goes to the end of the ticket's list.",
+        "operationId": "createSubTicket",
+        "parameters": [
+          {
+            "name": "ticket",
+            "in": "path",
+            "description": "The ticket's key, such as eng-142, or its id.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The ticket's key, such as eng-142, or its id."
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/SubTicketCreate"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubTicket"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing in the company has that key or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Somebody else changed it at the same moment, or it is in use. Read it again before you try once more.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/v1/tickets/{ticket}/sub-tickets/{subTicketId}": {
+      "patch": {
+        "tags": [
+          "Tickets"
+        ],
+        "summary": "Update a sub ticket",
+        "description": "Changes only the fields you send, the workflow status among them.",
+        "operationId": "updateSubTicket",
+        "parameters": [
+          {
+            "name": "ticket",
+            "in": "path",
+            "description": "The ticket's key, such as eng-142, or its id.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The ticket's key, such as eng-142, or its id."
+            }
+          },
+          {
+            "name": "subTicketId",
+            "in": "path",
+            "description": "The sub ticket's id.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The sub ticket's id.",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/SubTicketUpdate"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubTicket"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing in the company has that key or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Somebody else changed it at the same moment, or it is in use. Read it again before you try once more.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/v1/webhooks": {
+      "post": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "Make a webhook",
+        "description": "Sends the webhook events you name to your address from now on, signed the Standard Webhooks way with the secret in the answer, which is shown this once. Name a team, project or org unit to be sent only what is about it, which needs the right to change its settings; leave all three out for every event in the company, which needs Manage webhooks. People in the company see it on their webhook pages, made through the public API with this token's name, and can turn it off or delete it. Answering a delivery with 410 Gone deletes it, and so do revoking the token and taking pmt.webhooks off it.",
+        "operationId": "createWebhook",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/WebhookCreate"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookCreated"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Somebody else changed it at the same moment, or it is in use. Read it again before you try once more.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "accessToken": []
+          },
+          {
+            "oauth": [
+              "pmt.webhooks"
+            ]
+          }
+        ]
+      },
+      "get": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "List webhooks",
+        "description": "Every webhook this token or app made and still has, oldest first. Webhooks made in the app or by another token are never listed.",
+        "operationId": "listWebhooks",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "accessToken": []
+          },
+          {
+            "oauth": [
+              "pmt.webhooks"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/public/v1/webhooks/samples": {
+      "get": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "List samples of a webhook event",
+        "description": "What a webhook is sent for one event, for a tool to show while somebody sets it up, such as Zapier's performList. Up to three bodies this token's own webhooks were sent, newest first, else one invented body marked sample: true.",
+        "operationId": "listSamples",
+        "parameters": [
+          {
+            "name": "eventType",
+            "in": "query",
+            "description": "The webhook event, such as ticket.created. Required.",
+            "schema": {
+              "type": "string",
+              "description": "The webhook event, such as ticket.created. Required."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookSamplePage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "accessToken": []
+          },
+          {
+            "oauth": [
+              "pmt.webhooks"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/public/v1/webhooks/{webhookId}": {
+      "get": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "Get a webhook",
+        "description": "One webhook this token or app made. isEnabled is false when somebody in the company turned it off.",
+        "operationId": "getWebhook",
+        "parameters": [
+          {
+            "name": "webhookId",
+            "in": "path",
+            "description": "The webhook's id, as Make a webhook answered it.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The webhook's id, as Make a webhook answered it.",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Webhook"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing in the company has that key or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "accessToken": []
+          },
+          {
+            "oauth": [
+              "pmt.webhooks"
+            ]
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "Delete a webhook",
+        "description": "Stops it at once, with every delivery still owed. 404 when this token made no webhook with that id, such as one already deleted because its receiver answered 410 Gone or somebody in the company deleted it.",
+        "operationId": "deleteWebhook",
+        "parameters": [
+          {
+            "name": "webhookId",
+            "in": "path",
+            "description": "The webhook's id, as Make a webhook answered it.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The webhook's id, as Make a webhook answered it.",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing in the company has that key or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Somebody else changed it at the same moment, or it is in use. Read it again before you try once more.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "accessToken": []
+          },
+          {
+            "oauth": [
+              "pmt.webhooks"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Caller": {
+        "required": [
+          "companyId",
+          "companyName",
+          "personId",
+          "agentId",
+          "name",
+          "via",
+          "scopes"
+        ],
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string",
+            "description": "The company the token is for. A token reaches one company only.",
+            "format": "uuid"
+          },
+          "companyName": {
+            "type": "string",
+            "description": "The company's name."
+          },
+          "personId": {
+            "type": "string",
+            "description": "The person the token acts as, or null when it acts as an agent.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "agentId": {
+            "type": "string",
+            "description": "The agent the token acts as, or null when it acts as a person.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "The person's or agent's name."
+          },
+          "via": {
+            "type": "string",
+            "description": "The name of the personal access token or app. Change history shows it as the name after via."
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The scopes the token holds now: pmt.read to read, pmt.write to create and change."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Who the token acts as, and what it may do."
+      },
+      "Comment": {
+        "required": [
+          "id",
+          "ticketId",
+          "section",
+          "contentHtml",
+          "replyToCommentId",
+          "createdById",
+          "via",
+          "createdAt",
+          "editedAt",
+          "isRemoved"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Send this as replyToCommentId to reply to the comment.",
+            "format": "uuid"
+          },
+          "ticketId": {
+            "type": "string",
+            "description": "The id of the ticket the comment is on.",
+            "format": "uuid"
+          },
+          "section": {
+            "type": "string",
+            "description": "The discussion section the comment is in, such as General."
+          },
+          "contentHtml": {
+            "type": "string",
+            "description": "The comment as HTML. Empty once the comment was removed."
+          },
+          "replyToCommentId": {
+            "type": "string",
+            "description": "The comment this one replies to, or null.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "createdById": {
+            "type": "string",
+            "description": "The person or agent that wrote the comment.",
+            "format": "uuid"
+          },
+          "via": {
+            "type": "string",
+            "description": "The personal access token or app the comment came through, or null when it was written in Cleo Board.",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "When the comment was written, in UTC.",
+            "format": "date-time"
+          },
+          "editedAt": {
+            "type": "string",
+            "description": "When the comment was last edited, in UTC, or null.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "isRemoved": {
+            "type": "boolean",
+            "description": "True when the comment's words were taken out and only its place in the thread is left."
+          }
+        },
+        "additionalProperties": false,
+        "description": "A comment on a ticket."
+      },
+      "CommentCreate": {
+        "required": [
+          "contentHtml"
+        ],
+        "type": "object",
+        "properties": {
+          "contentHtml": {
+            "type": "string",
+            "description": "The comment as HTML. Anything unsafe is taken out."
+          },
+          "section": {
+            "type": "string",
+            "description": "The discussion section to comment in. General when left out.",
+            "nullable": true
+          },
+          "replyToCommentId": {
+            "type": "string",
+            "description": "The comment to reply to, or null for a new thread.",
+            "format": "uuid",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A new comment."
+      },
+      "CommentPage": {
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Comment"
+            },
+            "description": "The items on this page."
+          },
+          "nextCursor": {
+            "type": "string",
+            "description": "Send this as cursor to read the next page. Null on the last page.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "One page of comments, newest first."
+      },
+      "CustomField": {
+        "required": [
+          "id",
+          "name",
+          "description",
+          "fieldType",
+          "options",
+          "isRequired"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Send this as fieldId.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "What the custom field is called."
+          },
+          "description": {
+            "type": "string",
+            "description": "What the custom field is for. Empty when nobody wrote it."
+          },
+          "fieldType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FieldType"
+              }
+            ],
+            "description": "How its value is written, always as text: Number as 12.5, Checkbox as true or false, Date as 2026-12-15, DateTime as 2026-12-15T08:00:00Z, RadioButtons and DropDown as one of the options, Html as HTML, Text and AreaText as they are."
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What a RadioButtons or DropDown value can be. Empty for the other field types."
+          },
+          "isRequired": {
+            "type": "boolean",
+            "description": "True when a ticket is not created without a value."
+          }
+        },
+        "additionalProperties": false,
+        "description": "A custom field the company defined."
+      },
+      "CustomFieldPage": {
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomField"
+            },
+            "description": "The items on this page."
+          },
+          "nextCursor": {
+            "type": "string",
+            "description": "Send this as cursor to read the next page. Null on the last page.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "The custom fields a new ticket will carry. All of them come on one page."
+      },
+      "CustomFieldValue": {
+        "required": [
+          "fieldId",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "fieldId": {
+            "type": "string",
+            "description": "The custom field's id. The custom fields of a new ticket are listed under its team.",
+            "format": "uuid"
+          },
+          "value": {
+            "type": "string",
+            "description": "The value as text, written the way its field type is."
+          }
+        },
+        "additionalProperties": false,
+        "description": "A value for one of the company's custom fields."
+      },
+      "DiscardReasonType": {
+        "enum": [
+          "WontDo",
+          "Duplicate"
+        ],
+        "type": "string"
+      },
+      "Error": {
+        "required": [
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "What went wrong, as a sentence to show or log."
+          },
+          "errorCode": {
+            "type": "string",
+            "description": "A code to act on, when the refusal has one. Left out otherwise.",
+            "nullable": true
+          },
+          "details": {
+            "description": "The facts behind the refusal, when it has any. Left out otherwise."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Why a call was refused."
+      },
+      "FieldType": {
+        "enum": [
+          "Text",
+          "AreaText",
+          "Number",
+          "Checkbox",
+          "Date",
+          "DateTime",
+          "RadioButtons",
+          "DropDown",
+          "Html"
+        ],
+        "type": "string"
+      },
+      "Objective": {
+        "required": [
+          "id",
+          "title",
+          "status",
+          "teamId",
+          "startDate",
+          "endDate"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Send this as a ticket parent of type Objective.",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "description": "What the team means to achieve."
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ObjectiveStatus"
+              }
+            ],
+            "description": "Where the objective stands. One that is Achieved or Cancelled is not listed."
+          },
+          "teamId": {
+            "type": "string",
+            "description": "The team the objective belongs to. Tickets of any team can serve it.",
+            "format": "uuid"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "The first day of the objective's date range.",
+            "format": "date"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "The last day of the objective's date range.",
+            "format": "date"
+          }
+        },
+        "additionalProperties": false,
+        "description": "An outcome a team commits to over a date range."
+      },
+      "ObjectivePage": {
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Objective"
+            },
+            "description": "The items on this page."
+          },
+          "nextCursor": {
+            "type": "string",
+            "description": "Send this as cursor to read the next page. Null on the last page.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "One page of objectives."
+      },
+      "ObjectiveStatus": {
+        "enum": [
+          "Draft",
+          "Active",
+          "AtRisk",
+          "Achieved",
+          "Cancelled"
+        ],
+        "type": "string"
+      },
+      "ParentType": {
+        "enum": [
+          "ProjectPhase",
+          "Objective",
+          "Release"
+        ],
+        "type": "string"
+      },
+      "Person": {
+        "required": [
+          "id",
+          "alias",
+          "name",
+          "role"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Send this as an assignee.",
+            "format": "uuid"
+          },
+          "alias": {
+            "type": "string",
+            "description": "The person's alias, the short handle used in mentions."
+          },
+          "name": {
+            "type": "string",
+            "description": "The person's name."
+          },
+          "role": {
+            "type": "string",
+            "description": "The person's role, such as Engineer. Empty when none is set."
+          }
+        },
+        "additionalProperties": false,
+        "description": "A person in the company."
+      },
+      "PersonPage": {
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Person"
+            },
+            "description": "The items on this page."
+          },
+          "nextCursor": {
+            "type": "string",
+            "description": "Send this as cursor to read the next page. Null on the last page.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "One page of people."
+      },
+      "Project": {
+        "required": [
+          "id",
+          "key",
+          "name",
+          "summary",
+          "startDate",
+          "endDate",
+          "phases"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The project's id. It never changes.",
+            "format": "uuid"
+          },
+          "key": {
+            "type": "string",
+            "description": "The project's key, as its page address shows it."
+          },
+          "name": {
+            "type": "string",
+            "description": "The project's name."
+          },
+          "summary": {
+            "type": "string",
+            "description": "What the project is for. Empty when nobody wrote it."
+          },
+          "startDate": {
+            "type": "string",
+            "description": "When the project starts, as its plan works it out, or null.",
+            "format": "date",
+            "nullable": true
+          },
+          "endDate": {
+            "type": "string",
+            "description": "When the project ends, as its plan works it out, or null.",
+            "format": "date",
+            "nullable": true
+          },
+          "phases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectPhase"
+            },
+            "description": "The project's phases, in order. A ticket joins a project through a phase."
+          }
+        },
+        "additionalProperties": false,
+        "description": "A project."
+      },
+      "ProjectPage": {
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Project"
+            },
+            "description": "The items on this page."
+          },
+          "nextCursor": {
+            "type": "string",
+            "description": "Send this as cursor to read the next page. Null on the last page.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "One page of projects."
+      },
+      "ProjectPhase": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Send this as a ticket parent of type ProjectPhase.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "The phase's name."
+          }
+        },
+        "additionalProperties": false,
+        "description": "A phase of a project."
+      },
+      "Release": {
+        "required": [
+          "id",
+          "key",
+          "name",
+          "mode",
+          "status",
+          "launchDay",
+          "ownerTeamId",
+          "teamIds"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Send this as a ticket parent of type Release. A ticket ships in one release at most.",
+            "format": "uuid"
+          },
+          "key": {
+            "type": "string",
+            "description": "The release's key, as its page address shows it."
+          },
+          "name": {
+            "type": "string",
+            "description": "The release's name."
+          },
+          "mode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReleaseMode"
+              }
+            ],
+            "description": "DateDriven when the launch day holds and the scope gives way, ScopeDriven when the scope holds and the day moves."
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReleaseStatus"
+              }
+            ],
+            "description": "Where the release is on its way to launch. While it is Planning, any team on it can put tickets in. After that only the people who run it can. One that is Released or Cancelled is not listed."
+          },
+          "launchDay": {
+            "type": "string",
+            "description": "The launch day, or null when none is set yet.",
+            "format": "date",
+            "nullable": true
+          },
+          "ownerTeamId": {
+            "type": "string",
+            "description": "The team that runs the release, or null for a company release train.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "teamIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The teams on the release."
+          }
+        },
+        "additionalProperties": false,
+        "description": "A named set of work that ships together on a launch day."
+      },
+      "ReleaseMode": {
+        "enum": [
+          "DateDriven",
+          "ScopeDriven"
+        ],
+        "type": "string"
+      },
+      "ReleasePage": {
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Release"
+            },
+            "description": "The items on this page."
+          },
+          "nextCursor": {
+            "type": "string",
+            "description": "Send this as cursor to read the next page. Null on the last page.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "One page of releases."
+      },
+      "ReleaseStatus": {
+        "enum": [
+          "Planning",
+          "ScopeLocked",
+          "Releasing",
+          "Released",
+          "Cancelled"
+        ],
+        "type": "string"
+      },
+      "Strictness": {
+        "enum": [
+          "Soft",
+          "Impacting",
+          "Critical"
+        ],
+        "type": "string"
+      },
+      "SubTicket": {
+        "required": [
+          "id",
+          "ticketId",
+          "title",
+          "description",
+          "subTicketType",
+          "workflowStatus",
+          "assigneeIds",
+          "createdById",
+          "createdAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The sub ticket's id. A sub ticket has no key.",
+            "format": "uuid"
+          },
+          "ticketId": {
+            "type": "string",
+            "description": "The id of the ticket it is a step of.",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "description": "What the step is, in a few words."
+          },
+          "description": {
+            "type": "string",
+            "description": "More about the step."
+          },
+          "subTicketType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SubTicketType"
+              }
+            ],
+            "description": "What kind of small work it is."
+          },
+          "workflowStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WorkflowStatus"
+              }
+            ],
+            "description": "Where the sub ticket is in the flow."
+          },
+          "assigneeIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The people the sub ticket is assigned to."
+          },
+          "createdById": {
+            "type": "string",
+            "description": "The person or agent that created the sub ticket.",
+            "format": "uuid"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "When the sub ticket was created, in UTC.",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A sub ticket: an internal step of a ticket."
+      },
+      "SubTicketCreate": {
+        "required": [
+          "title"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "What the step is, in a few words."
+          },
+          "description": {
+            "type": "string",
+            "description": "More about the step.",
+            "nullable": true
+          },
+          "subTicketType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SubTicketType"
+              }
+            ],
+            "description": "What kind of small work it is. Task when left out. Suggestion is made by agents only.",
+            "nullable": true
+          },
+          "assigneeIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The people to assign the sub ticket to.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A new sub ticket. It starts Selected, at the end of the ticket's list."
+      },
+      "SubTicketPage": {
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubTicket"
+            },
+            "description": "The items on this page."
+          },
+          "nextCursor": {
+            "type": "string",
+            "description": "Send this as cursor to read the next page. Null on the last page.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A ticket's sub tickets, in the order its page lists them. All of them come on one page."
+      },
+      "SubTicketType": {
+        "enum": [
+          "Task",
+          "Bug",
+          "Development",
+          "Testing",
+          "SolutionDesign",
+          "Documentation",
+          "Collaboration",
+          "Investigation",
+          "Review",
+          "Suggestion"
+        ],
+        "type": "string"
+      },
+      "SubTicketUpdate": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "What the step is, in a few words.",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "description": "An empty string clears it.",
+            "nullable": true
+          },
+          "subTicketType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SubTicketType"
+              }
+            ],
+            "description": "What kind of small work it is.",
+            "nullable": true
+          },
+          "workflowStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WorkflowStatus"
+              }
+            ],
+            "description": "The workflow status to move the sub ticket to.",
+            "nullable": true
+          },
+          "assigneeIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Everybody the sub ticket is assigned to from now on. People left out are unassigned, and an empty list unassigns everybody.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "The fields to change. A field left out, or null, stays as it is."
+      },
+      "Team": {
+        "required": [
+          "id",
+          "key",
+          "name",
+          "summary",
+          "isProjectTeam"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The team's id. It never changes.",
+            "format": "uuid"
+          },
+          "key": {
+            "type": "string",
+            "description": "The team's key, such as eng, which starts every key of its tickets. Null for a project's own team, which has none: name it by its id. Its tickets' keys start with the project's key.",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "The team's name."
+          },
+          "summary": {
+            "type": "string",
+            "description": "What the team does. Empty when nobody wrote it."
+          },
+          "isProjectTeam": {
+            "type": "boolean",
+            "description": "True for a team that stands in for a project and holds the project's own tickets."
+          }
+        },
+        "additionalProperties": false,
+        "description": "A team."
+      },
+      "TeamPage": {
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Team"
+            },
+            "description": "The items on this page."
+          },
+          "nextCursor": {
+            "type": "string",
+            "description": "Send this as cursor to read the next page. Null on the last page.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "One page of teams."
+      },
+      "Ticket": {
+        "required": [
+          "id",
+          "key",
+          "title",
+          "summary",
+          "descriptionHtml",
+          "ticketType",
+          "subType",
+          "teamId",
+          "teamKey",
+          "workflowStatus",
+          "customStatus",
+          "assigneeIds",
+          "parents",
+          "customFields",
+          "createdById",
+          "createdAt",
+          "closedById",
+          "closedAt",
+          "updatedAt",
+          "url"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ticket's id. It never changes.",
+            "format": "uuid"
+          },
+          "key": {
+            "type": "string",
+            "description": "The ticket key, such as eng-142. It changes when the ticket moves to another team, and old keys keep working."
+          },
+          "title": {
+            "type": "string",
+            "description": "What the ticket delivers, in a few words."
+          },
+          "summary": {
+            "type": "string",
+            "description": "A line or two of plain text saying what the ticket is about."
+          },
+          "descriptionHtml": {
+            "type": "string",
+            "description": "The description as HTML."
+          },
+          "ticketType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TicketType"
+              }
+            ],
+            "description": "Why the ticket exists."
+          },
+          "subType": {
+            "type": "string",
+            "description": "The kind within the ticket type. ProductQuality: Defect or ChangeRequest. Feature: POC, MVP or Improvement. Technical: TechOther, TechFoundations, TechDebt or TechInvestment. Null for the other ticket types.",
+            "nullable": true
+          },
+          "teamId": {
+            "type": "string",
+            "description": "The team that owns the ticket.",
+            "format": "uuid"
+          },
+          "teamKey": {
+            "type": "string",
+            "description": "The owning team's key, which starts the ticket key. Null for a project's own team, which has none: the ticket key starts with the project's key.",
+            "nullable": true
+          },
+          "workflowStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WorkflowStatus"
+              }
+            ],
+            "description": "Where the ticket is in the flow."
+          },
+          "customStatus": {
+            "type": "string",
+            "description": "The team's own column inside the workflow status, or null.",
+            "nullable": true
+          },
+          "assigneeIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The people the ticket is assigned to."
+          },
+          "parents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TicketParent"
+            },
+            "description": "What the ticket serves: project phases, objectives and at most one release."
+          },
+          "customFields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TicketCustomField"
+            },
+            "description": "The ticket's custom fields that hold a value."
+          },
+          "createdById": {
+            "type": "string",
+            "description": "The person or agent that created the ticket.",
+            "format": "uuid"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "When the ticket was created, in UTC.",
+            "format": "date-time"
+          },
+          "closedById": {
+            "type": "string",
+            "description": "The person or agent that moved the ticket into Completed or Discarded. Null while it is neither, and for a ticket finished before Cleo Board recorded who did it. Reranking it inside its column does not change it.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "closedAt": {
+            "type": "string",
+            "description": "When the ticket moved into Completed or Discarded, in UTC. Null while it is neither.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "When anything on the ticket's page last changed, in UTC: its fields, rank, comments, sub tickets, links, tags, custom fields or attachments.",
+            "format": "date-time"
+          },
+          "url": {
+            "type": "string",
+            "description": "The ticket's page in Cleo Board."
+          }
+        },
+        "additionalProperties": false,
+        "description": "A ticket: one complete slice of functionality owned by one team."
+      },
+      "TicketCreate": {
+        "required": [
+          "team",
+          "title",
+          "ticketType"
+        ],
+        "type": "object",
+        "properties": {
+          "team": {
+            "type": "string",
+            "description": "The team that will own the ticket: its id or key, such as eng."
+          },
+          "title": {
+            "type": "string",
+            "description": "What the ticket delivers, in a few words."
+          },
+          "summary": {
+            "type": "string",
+            "description": "A line or two of plain text saying what the ticket is about.",
+            "nullable": true
+          },
+          "descriptionHtml": {
+            "type": "string",
+            "description": "The description as HTML. Anything unsafe is taken out.",
+            "nullable": true
+          },
+          "ticketType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TicketType"
+              }
+            ],
+            "description": "Why the ticket exists."
+          },
+          "subType": {
+            "type": "string",
+            "description": "Required for ProductQuality (Defect or ChangeRequest), Feature (POC, MVP or Improvement) and Technical (TechOther, TechFoundations, TechDebt or TechInvestment). Leave it out for the other ticket types.",
+            "nullable": true
+          },
+          "assigneeIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The people to assign the ticket to.",
+            "nullable": true
+          },
+          "parents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TicketParent"
+            },
+            "description": "The project phases, objectives and release the ticket serves. List projects, List objectives and List releases give their ids.",
+            "nullable": true
+          },
+          "customFields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomFieldValue"
+            },
+            "description": "Custom field values. Every Required custom field of the ticket must have one.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A new ticket. It lands in Triage, like every new ticket."
+      },
+      "TicketCustomField": {
+        "required": [
+          "fieldId",
+          "name",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "fieldId": {
+            "type": "string",
+            "description": "The custom field's id.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "What the custom field is called."
+          },
+          "value": {
+            "type": "string",
+            "description": "The value as text, written the way its field type is."
+          }
+        },
+        "additionalProperties": false,
+        "description": "A custom field's value on a ticket."
+      },
+      "TicketMove": {
+        "required": [
+          "workflowStatus"
+        ],
+        "type": "object",
+        "properties": {
+          "workflowStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WorkflowStatus"
+              }
+            ],
+            "description": "The workflow status to move to. Transferring is set by a ticket transfer and cannot be chosen."
+          },
+          "customStatus": {
+            "type": "string",
+            "description": "One of the team's own columns inside that workflow status, by its label. Leave it out for the first one.",
+            "nullable": true
+          },
+          "discardReason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DiscardReasonType"
+              }
+            ],
+            "description": "Required when the workflow status is Discarded: why the work will not happen.",
+            "nullable": true
+          },
+          "discardNote": {
+            "type": "string",
+            "description": "More about why the ticket is discarded, as plain text.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Where to move the ticket."
+      },
+      "TicketPage": {
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Ticket"
+            },
+            "description": "The items on this page."
+          },
+          "nextCursor": {
+            "type": "string",
+            "description": "Send this as cursor to read the next page. Null on the last page.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "One page of tickets."
+      },
+      "TicketParent": {
+        "required": [
+          "type",
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ParentType"
+              }
+            ],
+            "description": "What kind of thing the parent is."
+          },
+          "id": {
+            "type": "string",
+            "description": "The id of the project phase, objective or release.",
+            "format": "uuid"
+          },
+          "requestedDate": {
+            "type": "string",
+            "description": "The date the parent wants the ticket done by, or null.",
+            "format": "date",
+            "nullable": true
+          },
+          "strictness": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Strictness"
+              }
+            ],
+            "description": "How much missing the requested date matters."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Something a ticket serves."
+      },
+      "TicketType": {
+        "enum": [
+          "Investigation",
+          "ProductQuality",
+          "Feature",
+          "Technical",
+          "ActionItem",
+          "Support"
+        ],
+        "type": "string"
+      },
+      "TicketUpdate": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "What the ticket delivers, in a few words.",
+            "nullable": true
+          },
+          "summary": {
+            "type": "string",
+            "description": "Plain text. An empty string clears it.",
+            "nullable": true
+          },
+          "descriptionHtml": {
+            "type": "string",
+            "description": "HTML. An empty string clears it. Anything unsafe is taken out.",
+            "nullable": true
+          },
+          "ticketType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TicketType"
+              }
+            ],
+            "description": "Why the ticket exists. Changing it to ProductQuality, Feature or Technical needs a subType too.",
+            "nullable": true
+          },
+          "subType": {
+            "type": "string",
+            "description": "The kind within the ticket type.",
+            "nullable": true
+          },
+          "assigneeIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Everybody the ticket is assigned to from now on. People left out are unassigned, and an empty list unassigns everybody.",
+            "nullable": true
+          },
+          "customFields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomFieldValue"
+            },
+            "description": "The custom fields to change. A custom field left out stays as it is, and an empty value clears one.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "The fields to change. A field left out, or null, stays as it is."
+      },
+      "Webhook": {
+        "required": [
+          "id",
+          "name",
+          "url",
+          "events",
+          "belongsTo",
+          "includeDescription",
+          "includeCommentText",
+          "schemaVersion",
+          "isEnabled",
+          "createdAtUtc"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Its id, which Get a webhook and Delete a webhook take.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "What the company's webhook pages call it."
+          },
+          "url": {
+            "type": "string",
+            "description": "Where webhook events are sent."
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The webhook events it is sent, by their names, such as ticket.created."
+          },
+          "belongsTo": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WebhookOwner"
+              }
+            ],
+            "description": "What it belongs to, which is all it is sent events about."
+          },
+          "includeDescription": {
+            "type": "boolean",
+            "description": "Whether a ticket's description travels in what it is sent."
+          },
+          "includeCommentText": {
+            "type": "boolean",
+            "description": "Whether a comment's text travels in what it is sent."
+          },
+          "schemaVersion": {
+            "type": "integer",
+            "description": "The version of the body it is sent. It stays on the version it was made with.",
+            "format": "int32"
+          },
+          "isEnabled": {
+            "type": "boolean",
+            "description": "Whether it is sending. Somebody in the company may have turned it off, and only they can turn it back on."
+          },
+          "createdAtUtc": {
+            "type": "string",
+            "description": "When it was made, in UTC.",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A webhook the token made. People in the company see it on their webhook pages, can turn it off and can delete it, but its settings are the token's."
+      },
+      "WebhookCreate": {
+        "required": [
+          "url",
+          "events"
+        ],
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "The HTTPS address to send webhook events to, such as the targetUrl Zapier gives a REST hook trigger."
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The webhook events to send, by their names, such as ticket.created. The event catalog in the Information Center lists them."
+          },
+          "name": {
+            "type": "string",
+            "description": "What the company's webhook pages call it. The token's or app's name when left out.",
+            "nullable": true
+          },
+          "team": {
+            "type": "string",
+            "description": "Make it belong to this team, so it is sent only what is about the team: the team's key, such as eng, or its id.",
+            "nullable": true
+          },
+          "project": {
+            "type": "string",
+            "description": "Make it belong to this project, so it is sent only what is about the project: the project's key or id.",
+            "nullable": true
+          },
+          "orgUnit": {
+            "type": "string",
+            "description": "Make it belong to this org unit, so it is sent only what is about the org unit and those below it: its slug or id.",
+            "nullable": true
+          },
+          "includeDescription": {
+            "type": "boolean",
+            "description": "Send a ticket's description too. Off when left out, so less leaves the company.",
+            "nullable": true
+          },
+          "includeCommentText": {
+            "type": "boolean",
+            "description": "Send a comment's text too. Off when left out.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A new webhook. It sends from now on, and never what happened before it was made."
+      },
+      "WebhookCreated": {
+        "required": [
+          "signingSecret",
+          "id",
+          "name",
+          "url",
+          "events",
+          "belongsTo",
+          "includeDescription",
+          "includeCommentText",
+          "schemaVersion",
+          "isEnabled",
+          "createdAtUtc"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Its id, which Get a webhook and Delete a webhook take.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "What the company's webhook pages call it."
+          },
+          "url": {
+            "type": "string",
+            "description": "Where webhook events are sent."
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The webhook events it is sent, by their names, such as ticket.created."
+          },
+          "belongsTo": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WebhookOwner"
+              }
+            ],
+            "description": "What it belongs to, which is all it is sent events about."
+          },
+          "includeDescription": {
+            "type": "boolean",
+            "description": "Whether a ticket's description travels in what it is sent."
+          },
+          "includeCommentText": {
+            "type": "boolean",
+            "description": "Whether a comment's text travels in what it is sent."
+          },
+          "schemaVersion": {
+            "type": "integer",
+            "description": "The version of the body it is sent. It stays on the version it was made with.",
+            "format": "int32"
+          },
+          "isEnabled": {
+            "type": "boolean",
+            "description": "Whether it is sending. Somebody in the company may have turned it off, and only they can turn it back on."
+          },
+          "createdAtUtc": {
+            "type": "string",
+            "description": "When it was made, in UTC.",
+            "format": "date-time"
+          },
+          "signingSecret": {
+            "type": "string",
+            "description": "The whsec_ secret every body is signed with, the Standard Webhooks way. Keep it to check the webhook-signature header. It is never shown again."
+          }
+        },
+        "additionalProperties": false,
+        "description": "A webhook the token has just made, with its signing secret, which is shown this once."
+      },
+      "WebhookOwner": {
+        "required": [
+          "type",
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Company, OrgUnit, Team or Project."
+          },
+          "id": {
+            "type": "string",
+            "description": "The org unit's, team's or project's id. Null for the company.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "Its name, or the company's."
+          }
+        },
+        "additionalProperties": false,
+        "description": "What a webhook belongs to."
+      },
+      "WebhookPage": {
+        "required": [
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Webhook"
+            },
+            "description": "The webhooks."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Every webhook the token made, oldest first. A token or app makes up to 25."
+      },
+      "WebhookSamplePage": {
+        "required": [
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {},
+            "description": "Up to three bodies the token's own webhooks were sent for this event, newest first, exactly as sent. When none has been sent yet, one invented body in the same shape, marked sample: true."
+          }
+        },
+        "additionalProperties": false,
+        "description": "What a webhook event's body looks like, for a tool to show while somebody sets it up."
+      },
+      "WorkflowStatus": {
+        "enum": [
+          "Transferring",
+          "ColdStorage",
+          "Triage",
+          "Backlog",
+          "Selected",
+          "InProgress",
+          "Completed",
+          "Discarded"
+        ],
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "accessToken": {
+        "type": "http",
+        "description": "A personal access token, made in Cleo Board on your connected AI apps page. It starts with pmt_pat_.",
+        "scheme": "bearer"
+      },
+      "oauth": {
+        "type": "oauth2",
+        "description": "For an app other people connect. Send resource=https://localhost:8080/api/public with the authorization request. PKCE is required.",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://localhost:8080/oauth/authorize",
+            "tokenUrl": "https://localhost:8080/oauth/token",
+            "scopes": {
+              "pmt.read": "Read what whoever the token acts as can read.",
+              "pmt.write": "Create and change things.",
+              "pmt.webhooks": "Make, list and delete the token's own webhooks, which send the company's webhook events to an address the token names."
+            }
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "accessToken": []
+    },
+    {
+      "oauth": [
+        "pmt.read",
+        "pmt.write"
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "Tickets",
+      "description": "Tickets, their comments and their sub tickets."
+    },
+    {
+      "name": "Directory",
+      "description": "Who the token acts as, and the company's teams, projects, objectives, releases and people."
+    },
+    {
+      "name": "Webhooks",
+      "description": "Webhooks a tool makes for itself, such as a Zapier trigger, which send the company's webhook events to the tool. Each call needs the pmt.webhooks scope."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+[
+	{
+		"name": "ticket",
+		"type": "text",
+		"label": "Ticket key",
+		"help": "The ticket key, such as `eng-142`, or the ticket's id.",
+		"required": true
+	},
+	{
+		"name": "contentHtml",
+		"type": "text",
+		"label": "Comment",
+		"help": "The comment as HTML. Anything unsafe is taken out.",
+		"required": true,
+		"multiline": true
+	},
+	{
+		"name": "section",
+		"type": "text",
+		"label": "Discussion section",
+		"help": "The discussion section to comment in, such as `RAG`. General when empty."
+	},
+	{
+		"name": "replyToCommentId",
+		"type": "text",
+		"label": "Reply to comment ID",
+		"help": "The id of the comment to reply to. Leave it empty to start a new thread."
+	}
+]

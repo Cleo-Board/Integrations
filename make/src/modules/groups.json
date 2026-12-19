@@ -1,0 +1,30 @@
+[
+    {
+        "label": "Webhook events",
+        "modules": [
+            "newTicket",
+            "ticketWorkflowStatusChanged",
+            "newComment",
+            "ticketWebhookEvent",
+            "commentWebhookEvent",
+            "projectWebhookEvent",
+            "portfolioWebhookEvent",
+            "releaseWebhookEvent",
+            "decisionWebhookEvent",
+            "approvalWebhookEvent",
+            "workExchangeWebhookEvent",
+            "dependencyWebhookEvent",
+            "productWebhookEvent"
+        ]
+    },
+    {
+        "label": "Tickets",
+        "modules": [
+            "createTicket",
+            "updateTicket",
+            "moveTicket",
+            "addComment",
+            "findTicket"
+        ]
+    }
+]

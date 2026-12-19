@@ -1,0 +1,5 @@
+{
+	"pmt.read": "Read what you can read in Cleo Board.",
+	"pmt.write": "Create and change tickets and comments as you.",
+	"pmt.webhooks": "Make, list and delete the webhooks the triggers use."
+}

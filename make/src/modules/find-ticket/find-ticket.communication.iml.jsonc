@@ -1,0 +1,21 @@
+{
+	"url": "/tickets/{{parameters.ticket}}",
+	"method": "GET",
+	"response": {
+		"output": "{{body}}",
+		"error": {
+			"message": "{{ifempty(body.message, 'Cleo Board refused the call with HTTP ' + statusCode + '.')}}",
+			"401": {
+				"message": "Cleo Board did not accept the connection. It may have been revoked or expired.",
+				"type": "InvalidAccessTokenError"
+			},
+			"404": {
+				"message": "No ticket found: nothing in the company has that ticket key or id."
+			},
+			"429": {
+				"message": "{{ifempty(body.message, 'Cleo Board is getting too many calls. Make tries again later.')}}",
+				"type": "RateLimitError"
+			}
+		}
+	}
+}

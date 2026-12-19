@@ -1,0 +1,134 @@
+{
+	// Sign in with Cleo Board: the authorization code flow with PKCE, for the public client cleoboard-make, which has no
+	// client secret. Make adds state itself. Every address is built from the public API address, with a trailing slash
+	// and a trailing /api/public/v1 dropped.
+	"authorize": {
+		"temp": {
+			// Cleo Board takes a verifier of 43 to 128 characters. One uuid is 36, so two are joined.
+			"codeVerifier": "{{uuid}}{{uuid}}"
+		},
+		"url": "{{replace(parameters.address, '/(/api/public/v1)?/*$/', emptystring)}}/oauth/authorize",
+		"qs": {
+			"response_type": "code",
+			"client_id": "{{common.clientId}}",
+			"redirect_uri": "{{oauth.localRedirectUri}}",
+			"scope": "{{join(oauth.scope, ' ')}}",
+			"resource": "{{replace(parameters.address, '/(/api/public/v1)?/*$/', emptystring)}}/api/public",
+			"code_challenge": "{{base64url(sha256(temp.codeVerifier, 'base64'))}}",
+			"code_challenge_method": "S256"
+		},
+		"response": {
+			"temp": {
+				"code": "{{query.code}}"
+			}
+		}
+	},
+	"token": {
+		"url": "{{replace(parameters.address, '/(/api/public/v1)?/*$/', emptystring)}}/oauth/token",
+		"method": "POST",
+		"type": "urlencoded",
+		"body": {
+			"grant_type": "authorization_code",
+			"code": "{{temp.code}}",
+			"code_verifier": "{{temp.codeVerifier}}",
+			"redirect_uri": "{{oauth.localRedirectUri}}",
+			"client_id": "{{common.clientId}}",
+			"resource": "{{replace(parameters.address, '/(/api/public/v1)?/*$/', emptystring)}}/api/public"
+		},
+		"response": {
+			"data": {
+				"address": "{{replace(parameters.address, '/(/api/public/v1)?/*$/', emptystring)}}",
+				"accessToken": "{{body.access_token}}",
+				"refreshToken": "{{body.refresh_token}}",
+				// When the access token runs out, which starts the refresh below.
+				"expires": "{{addSeconds(now, body.expires_in)}}",
+				"scope": "{{body.scope}}"
+			},
+			// A refresh token unused for 30 days expires, so the person connects again after that.
+			"expires": "{{addDays(now, 30)}}",
+			"error": {
+				"message": "{{ifempty(body.error_description, ifempty(body.message, 'Cleo Board refused the connection with HTTP ' + statusCode + '.'))}}",
+				// invalid_grant: the code or refresh token was used, expired or revoked, so the person connects again.
+				"400": {
+					"message": "{{if(body.error === 'invalid_grant', 'Cleo Board ended this connection. Connect again.', ifempty(body.error_description, 'Cleo Board refused the connection with HTTP 400.'))}}",
+					"type": "InvalidAccessTokenError"
+				}
+			}
+		},
+		"log": {
+			"sanitize": [
+				"request.body.code",
+				"request.body.code_verifier",
+				"response.body.access_token",
+				"response.body.refresh_token"
+			]
+		}
+	},
+	"refresh": {
+		// An access token lasts an hour: it is refreshed in its last five minutes.
+		"condition": "{{data.expires < addMinutes(now, 5)}}",
+		"url": "{{replace(parameters.address, '/(/api/public/v1)?/*$/', emptystring)}}/oauth/token",
+		"method": "POST",
+		"type": "urlencoded",
+		"body": {
+			"grant_type": "refresh_token",
+			"refresh_token": "{{data.refreshToken}}",
+			"client_id": "{{common.clientId}}"
+		},
+		"response": {
+			// Every refresh answers a new refresh token and stops the old one, so the newest is always kept.
+			"data": {
+				"address": "{{replace(parameters.address, '/(/api/public/v1)?/*$/', emptystring)}}",
+				"accessToken": "{{body.access_token}}",
+				"refreshToken": "{{body.refresh_token}}",
+				"expires": "{{addSeconds(now, body.expires_in)}}",
+				"scope": "{{body.scope}}"
+			},
+			// Each refresh starts the 30 days again.
+			"expires": "{{addDays(now, 30)}}",
+			"error": {
+				"message": "{{ifempty(body.error_description, ifempty(body.message, 'Cleo Board refused the connection with HTTP ' + statusCode + '.'))}}",
+				// invalid_grant: the code or refresh token was used, expired or revoked, so the person connects again.
+				"400": {
+					"message": "{{if(body.error === 'invalid_grant', 'Cleo Board ended this connection. Connect again.', ifempty(body.error_description, 'Cleo Board refused the connection with HTTP 400.'))}}",
+					"type": "InvalidAccessTokenError"
+				}
+			}
+		},
+		"log": {
+			"sanitize": [
+				"request.body.refresh_token",
+				"response.body.access_token",
+				"response.body.refresh_token"
+			]
+		}
+	},
+	"info": {
+		"url": "{{replace(parameters.address, '/(/api/public/v1)?/*$/', emptystring)}}/api/public/v1/me",
+		"method": "GET",
+		"headers": {
+			"Authorization": "Bearer {{connection.accessToken}}"
+		},
+		"response": {
+			// An address that is not the public API, such as the one people open Cleo Board at, answers with a page instead.
+			"valid": {
+				"condition": "{{body.companyId}}",
+				"message": "This address did not answer as Cleo Board's public API. Use the public API address the Information Center shows under Public API, such as https://api.staging.cleoboard.com."
+			},
+			"metadata": {
+				"type": "text",
+				"value": "{{body.name}} at {{body.companyName}}"
+			},
+			"error": {
+				"message": "{{ifempty(body.message, 'Cleo Board refused the call with HTTP ' + statusCode + '.')}}",
+				"401": {
+					"message": "Cleo Board did not accept the connection. It may have been revoked or expired.",
+					"type": "InvalidAccessTokenError"
+				}
+			}
+		},
+		"log": {
+			"sanitize": ["request.headers.authorization"]
+		}
+	}
+}

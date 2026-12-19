@@ -1,0 +1,25 @@
+{
+	// Both connections keep the public API address as address: the personal access token one as it was typed, the Sign
+	// in with Cleo Board one as data its token request saves. A trailing slash and a trailing /api/public/v1 are dropped.
+	"baseUrl": "{{replace(connection.address, '/(/api/public/v1)?/*$/', emptystring)}}/api/public/v1",
+	"headers": {
+		// Sign in with Cleo Board keeps an access token, the other connection a personal access token.
+		"Authorization": "Bearer {{ifempty(connection.accessToken, connection.token)}}"
+	},
+	"response": {
+		"error": {
+			"message": "{{ifempty(body.message, 'Cleo Board refused the call with HTTP ' + statusCode + '.')}}",
+			"401": {
+				"message": "Cleo Board did not accept the connection. It may have been revoked or expired.",
+				"type": "InvalidAccessTokenError"
+			},
+			"429": {
+				"message": "{{ifempty(body.message, 'Cleo Board is getting too many calls. Make tries again later.')}}",
+				"type": "RateLimitError"
+			}
+		}
+	},
+	"log": {
+		"sanitize": ["request.headers.authorization"]
+	}
+}

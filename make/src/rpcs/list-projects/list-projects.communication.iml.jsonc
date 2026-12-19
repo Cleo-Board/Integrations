@@ -1,0 +1,21 @@
+{
+	"url": "/projects",
+	"method": "GET",
+	"qs": {
+		"limit": 100
+	},
+	"response": {
+		"limit": 500,
+		"iterate": "{{body.items}}",
+		"output": {
+			"label": "{{item.name}} ({{item.key}})",
+			"value": "{{item.id}}"
+		}
+	},
+	"pagination": {
+		"qs": {
+			"cursor": "{{body.nextCursor}}"
+		},
+		"condition": "{{body.nextCursor}}"
+	}
+}

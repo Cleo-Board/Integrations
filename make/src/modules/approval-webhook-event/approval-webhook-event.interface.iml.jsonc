@@ -1,0 +1,180 @@
+[
+	{
+		"name": "id",
+		"label": "Webhook event ID",
+		"type": "text"
+	},
+	{
+		"name": "type",
+		"label": "Webhook event",
+		"type": "text"
+	},
+	{
+		"name": "schemaVersion",
+		"label": "Schema version",
+		"type": "number"
+	},
+	{
+		"name": "timestamp",
+		"label": "Happened at",
+		"type": "date"
+	},
+	{
+		"name": "companyId",
+		"label": "Company ID",
+		"type": "text"
+	},
+	{
+		"name": "sample",
+		"label": "Sample",
+		"type": "boolean"
+	},
+	{
+		"name": "data",
+		"label": "Data",
+		"type": "collection",
+		"spec": [
+			{
+				"name": "actor",
+				"label": "Actor",
+				"type": "collection",
+				"spec": [
+					{
+						"name": "type",
+						"label": "Actor type",
+						"type": "text"
+					},
+					{
+						"name": "id",
+						"label": "ID",
+						"type": "text"
+					},
+					{
+						"name": "name",
+						"label": "Name",
+						"type": "text"
+					},
+					{
+						"name": "via",
+						"label": "Via",
+						"type": "text"
+					}
+				]
+			},
+			{
+				"name": "subject",
+				"label": "Subject",
+				"type": "collection",
+				"spec": [
+					{
+						"name": "type",
+						"label": "Subject type",
+						"type": "text"
+					},
+					{
+						"name": "id",
+						"label": "ID",
+						"type": "text"
+					},
+					{
+						"name": "key",
+						"label": "Ticket key or slug",
+						"type": "text"
+					},
+					{
+						"name": "name",
+						"label": "Name",
+						"type": "text"
+					},
+					{
+						"name": "url",
+						"label": "URL",
+						"type": "text"
+					}
+				]
+			},
+			{
+				"name": "approval",
+				"label": "Approval proposal",
+				"type": "collection",
+				"spec": [
+					{
+						"name": "id",
+						"label": "ID",
+						"type": "text"
+					},
+					{
+						"name": "title",
+						"label": "Title",
+						"type": "text"
+					},
+					{
+						"name": "targetType",
+						"label": "What is proposed",
+						"type": "text"
+					},
+					{
+						"name": "status",
+						"label": "Approval proposal status",
+						"type": "text"
+					},
+					{
+						"name": "step",
+						"label": "Approval step",
+						"type": "collection",
+						"spec": [
+							{
+								"name": "id",
+								"label": "ID",
+								"type": "text"
+							},
+							{
+								"name": "name",
+								"label": "Name",
+								"type": "text"
+							},
+							{
+								"name": "status",
+								"label": "Approval step status",
+								"type": "text"
+							}
+						]
+					},
+					{
+						"name": "note",
+						"label": "Approver note",
+						"type": "text"
+					},
+					{
+						"name": "createdEntity",
+						"label": "Created",
+						"type": "collection",
+						"spec": [
+							{
+								"name": "type",
+								"label": "Kind",
+								"type": "text"
+							},
+							{
+								"name": "id",
+								"label": "ID",
+								"type": "text"
+							}
+						]
+					},
+					{
+						"name": "url",
+						"label": "URL",
+						"type": "text"
+					}
+				]
+			},
+			{
+				"name": "changes",
+				"label": "Changes",
+				"type": "collection",
+				"spec": []
+			}
+		]
+	}
+]

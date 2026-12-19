@@ -1,0 +1,16 @@
+[
+	{
+		"url": "/webhooks",
+		"method": "GET",
+		"response": {
+			"temp": {
+				"webhookIds": "{{map(body.items, 'id')}}"
+			}
+		}
+	},
+	{
+		"condition": "{{contains(temp.webhookIds, webhook.externalHookId)}}",
+		"url": "/webhooks/{{webhook.externalHookId}}",
+		"method": "DELETE"
+	}
+]

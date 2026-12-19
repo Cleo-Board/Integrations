@@ -1,0 +1,19 @@
+[
+	{
+		"name": "address",
+		"type": "text",
+		"label": "Public API address",
+		"help": "Shown in Cleo Board's Information Center under Public API, such as https://api.staging.cleoboard.com/api/public/v1.",
+		"required": true,
+		"validate": {
+			"pattern": "^https://\\S+$"
+		}
+	},
+	{
+		"name": "token",
+		"type": "password",
+		"label": "Personal access token",
+		"help": "Make one on Connected AI apps in Cleo Board, with the Read, Write and Webhooks scopes.",
+		"required": true
+	}
+]

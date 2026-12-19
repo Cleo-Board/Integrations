@@ -1,0 +1,575 @@
+{
+    "fileVersion": 1,
+    "generalCodeFiles": {
+        "base": "general/base.iml.jsonc",
+        "common": null,
+        "readme": "README.md",
+        "groups": "modules/groups.json"
+    },
+    "components": {
+        "connection": {
+            "signIn": {
+                "label": "Sign in with Cleo Board",
+                "connectionType": "oauth",
+                "codeFiles": {
+                    "communication": "connections/sign-in/sign-in.oauth-communication.iml.jsonc",
+                    "params": "connections/sign-in/sign-in.params.iml.jsonc",
+                    "common": "connections/sign-in/sign-in.common.json",
+                    "scopeList": "connections/sign-in/sign-in.scope-list.iml.jsonc",
+                    "defaultScope": "connections/sign-in/sign-in.default-scope.iml.jsonc",
+                    "installSpec": "connections/sign-in/sign-in.install-spec.iml.jsonc",
+                    "installDirectives": "connections/sign-in/sign-in.install-directives.iml.jsonc"
+                }
+            },
+            "personalAccessToken": {
+                "label": "Personal access token",
+                "connectionType": "basic",
+                "codeFiles": {
+                    "communication": "connections/personal-access-token/personal-access-token.communication.iml.jsonc",
+                    "params": "connections/personal-access-token/personal-access-token.params.iml.jsonc"
+                }
+            }
+        },
+        "webhook": {
+            "newTicket": {
+                "label": "New ticket",
+                "webhookType": "web",
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "webhooks/new-ticket/new-ticket.communication.iml.jsonc",
+                    "params": "webhooks/new-ticket/new-ticket.params.iml.jsonc",
+                    "attach": "webhooks/new-ticket/new-ticket.attach.iml.jsonc",
+                    "detach": "webhooks/new-ticket/new-ticket.detach.iml.jsonc",
+                    "update": "webhooks/new-ticket/new-ticket.update.iml.jsonc",
+                    "requiredScope": "webhooks/new-ticket/new-ticket.required-scope.iml.jsonc"
+                }
+            },
+            "ticketWorkflowStatusChanged": {
+                "label": "Ticket workflow status changed",
+                "webhookType": "web",
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "webhooks/ticket-workflow-status-changed/ticket-workflow-status-changed.communication.iml.jsonc",
+                    "params": "webhooks/ticket-workflow-status-changed/ticket-workflow-status-changed.params.iml.jsonc",
+                    "attach": "webhooks/ticket-workflow-status-changed/ticket-workflow-status-changed.attach.iml.jsonc",
+                    "detach": "webhooks/ticket-workflow-status-changed/ticket-workflow-status-changed.detach.iml.jsonc",
+                    "update": "webhooks/ticket-workflow-status-changed/ticket-workflow-status-changed.update.iml.jsonc",
+                    "requiredScope": "webhooks/ticket-workflow-status-changed/ticket-workflow-status-changed.required-scope.iml.jsonc"
+                }
+            },
+            "newComment": {
+                "label": "New comment",
+                "webhookType": "web",
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "webhooks/new-comment/new-comment.communication.iml.jsonc",
+                    "params": "webhooks/new-comment/new-comment.params.iml.jsonc",
+                    "attach": "webhooks/new-comment/new-comment.attach.iml.jsonc",
+                    "detach": "webhooks/new-comment/new-comment.detach.iml.jsonc",
+                    "update": "webhooks/new-comment/new-comment.update.iml.jsonc",
+                    "requiredScope": "webhooks/new-comment/new-comment.required-scope.iml.jsonc"
+                }
+            },
+            "ticketWebhookEvent": {
+                "label": "Ticket webhook event",
+                "webhookType": "web",
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "webhooks/ticket-webhook-event/ticket-webhook-event.communication.iml.jsonc",
+                    "params": "webhooks/ticket-webhook-event/ticket-webhook-event.params.iml.jsonc",
+                    "attach": "webhooks/ticket-webhook-event/ticket-webhook-event.attach.iml.jsonc",
+                    "detach": "webhooks/ticket-webhook-event/ticket-webhook-event.detach.iml.jsonc",
+                    "update": "webhooks/ticket-webhook-event/ticket-webhook-event.update.iml.jsonc",
+                    "requiredScope": "webhooks/ticket-webhook-event/ticket-webhook-event.required-scope.iml.jsonc"
+                }
+            },
+            "commentWebhookEvent": {
+                "label": "Comment webhook event",
+                "webhookType": "web",
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "webhooks/comment-webhook-event/comment-webhook-event.communication.iml.jsonc",
+                    "params": "webhooks/comment-webhook-event/comment-webhook-event.params.iml.jsonc",
+                    "attach": "webhooks/comment-webhook-event/comment-webhook-event.attach.iml.jsonc",
+                    "detach": "webhooks/comment-webhook-event/comment-webhook-event.detach.iml.jsonc",
+                    "update": "webhooks/comment-webhook-event/comment-webhook-event.update.iml.jsonc",
+                    "requiredScope": "webhooks/comment-webhook-event/comment-webhook-event.required-scope.iml.jsonc"
+                }
+            },
+            "projectWebhookEvent": {
+                "label": "Project webhook event",
+                "webhookType": "web",
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "webhooks/project-webhook-event/project-webhook-event.communication.iml.jsonc",
+                    "params": "webhooks/project-webhook-event/project-webhook-event.params.iml.jsonc",
+                    "attach": "webhooks/project-webhook-event/project-webhook-event.attach.iml.jsonc",
+                    "detach": "webhooks/project-webhook-event/project-webhook-event.detach.iml.jsonc",
+                    "update": "webhooks/project-webhook-event/project-webhook-event.update.iml.jsonc",
+                    "requiredScope": "webhooks/project-webhook-event/project-webhook-event.required-scope.iml.jsonc"
+                }
+            },
+            "portfolioWebhookEvent": {
+                "label": "Portfolio webhook event",
+                "webhookType": "web",
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "webhooks/portfolio-webhook-event/portfolio-webhook-event.communication.iml.jsonc",
+                    "params": "webhooks/portfolio-webhook-event/portfolio-webhook-event.params.iml.jsonc",
+                    "attach": "webhooks/portfolio-webhook-event/portfolio-webhook-event.attach.iml.jsonc",
+                    "detach": "webhooks/portfolio-webhook-event/portfolio-webhook-event.detach.iml.jsonc",
+                    "update": "webhooks/portfolio-webhook-event/portfolio-webhook-event.update.iml.jsonc",
+                    "requiredScope": "webhooks/portfolio-webhook-event/portfolio-webhook-event.required-scope.iml.jsonc"
+                }
+            },
+            "releaseWebhookEvent": {
+                "label": "Release webhook event",
+                "webhookType": "web",
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "webhooks/release-webhook-event/release-webhook-event.communication.iml.jsonc",
+                    "params": "webhooks/release-webhook-event/release-webhook-event.params.iml.jsonc",
+                    "attach": "webhooks/release-webhook-event/release-webhook-event.attach.iml.jsonc",
+                    "detach": "webhooks/release-webhook-event/release-webhook-event.detach.iml.jsonc",
+                    "update": "webhooks/release-webhook-event/release-webhook-event.update.iml.jsonc",
+                    "requiredScope": "webhooks/release-webhook-event/release-webhook-event.required-scope.iml.jsonc"
+                }
+            },
+            "decisionWebhookEvent": {
+                "label": "Decision webhook event",
+                "webhookType": "web",
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "webhooks/decision-webhook-event/decision-webhook-event.communication.iml.jsonc",
+                    "params": "webhooks/decision-webhook-event/decision-webhook-event.params.iml.jsonc",
+                    "attach": "webhooks/decision-webhook-event/decision-webhook-event.attach.iml.jsonc",
+                    "detach": "webhooks/decision-webhook-event/decision-webhook-event.detach.iml.jsonc",
+                    "update": "webhooks/decision-webhook-event/decision-webhook-event.update.iml.jsonc",
+                    "requiredScope": "webhooks/decision-webhook-event/decision-webhook-event.required-scope.iml.jsonc"
+                }
+            },
+            "approvalWebhookEvent": {
+                "label": "Approval webhook event",
+                "webhookType": "web",
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "webhooks/approval-webhook-event/approval-webhook-event.communication.iml.jsonc",
+                    "params": "webhooks/approval-webhook-event/approval-webhook-event.params.iml.jsonc",
+                    "attach": "webhooks/approval-webhook-event/approval-webhook-event.attach.iml.jsonc",
+                    "detach": "webhooks/approval-webhook-event/approval-webhook-event.detach.iml.jsonc",
+                    "update": "webhooks/approval-webhook-event/approval-webhook-event.update.iml.jsonc",
+                    "requiredScope": "webhooks/approval-webhook-event/approval-webhook-event.required-scope.iml.jsonc"
+                }
+            },
+            "workExchangeWebhookEvent": {
+                "label": "Work Exchange webhook event",
+                "webhookType": "web",
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "webhooks/work-exchange-webhook-event/work-exchange-webhook-event.communication.iml.jsonc",
+                    "params": "webhooks/work-exchange-webhook-event/work-exchange-webhook-event.params.iml.jsonc",
+                    "attach": "webhooks/work-exchange-webhook-event/work-exchange-webhook-event.attach.iml.jsonc",
+                    "detach": "webhooks/work-exchange-webhook-event/work-exchange-webhook-event.detach.iml.jsonc",
+                    "update": "webhooks/work-exchange-webhook-event/work-exchange-webhook-event.update.iml.jsonc",
+                    "requiredScope": "webhooks/work-exchange-webhook-event/work-exchange-webhook-event.required-scope.iml.jsonc"
+                }
+            },
+            "dependencyWebhookEvent": {
+                "label": "Dependency webhook event",
+                "webhookType": "web",
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "webhooks/dependency-webhook-event/dependency-webhook-event.communication.iml.jsonc",
+                    "params": "webhooks/dependency-webhook-event/dependency-webhook-event.params.iml.jsonc",
+                    "attach": "webhooks/dependency-webhook-event/dependency-webhook-event.attach.iml.jsonc",
+                    "detach": "webhooks/dependency-webhook-event/dependency-webhook-event.detach.iml.jsonc",
+                    "update": "webhooks/dependency-webhook-event/dependency-webhook-event.update.iml.jsonc",
+                    "requiredScope": "webhooks/dependency-webhook-event/dependency-webhook-event.required-scope.iml.jsonc"
+                }
+            },
+            "productWebhookEvent": {
+                "label": "Product webhook event",
+                "webhookType": "web",
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "webhooks/product-webhook-event/product-webhook-event.communication.iml.jsonc",
+                    "params": "webhooks/product-webhook-event/product-webhook-event.params.iml.jsonc",
+                    "attach": "webhooks/product-webhook-event/product-webhook-event.attach.iml.jsonc",
+                    "detach": "webhooks/product-webhook-event/product-webhook-event.detach.iml.jsonc",
+                    "update": "webhooks/product-webhook-event/product-webhook-event.update.iml.jsonc",
+                    "requiredScope": "webhooks/product-webhook-event/product-webhook-event.required-scope.iml.jsonc"
+                }
+            }
+        },
+        "module": {
+            "newTicket": {
+                "label": "New ticket",
+                "description": "Starts when a ticket is raised on a team's board.",
+                "moduleType": "instant_trigger",
+                "actionCrud": null,
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "webhook": "newTicket",
+                "codeFiles": {
+                    "communication": "modules/new-ticket/new-ticket.communication.iml.jsonc",
+                    "staticParams": "modules/new-ticket/new-ticket.static-params.iml.jsonc",
+                    "mappableParams": "modules/new-ticket/new-ticket.mappable-params.iml.jsonc",
+                    "interface": "modules/new-ticket/new-ticket.interface.iml.jsonc",
+                    "samples": "modules/new-ticket/new-ticket.samples.iml.jsonc"
+                }
+            },
+            "ticketWorkflowStatusChanged": {
+                "label": "Ticket workflow status changed",
+                "description": "Starts when a ticket moves to another workflow status.",
+                "moduleType": "instant_trigger",
+                "actionCrud": null,
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "webhook": "ticketWorkflowStatusChanged",
+                "codeFiles": {
+                    "communication": "modules/ticket-workflow-status-changed/ticket-workflow-status-changed.communication.iml.jsonc",
+                    "staticParams": "modules/ticket-workflow-status-changed/ticket-workflow-status-changed.static-params.iml.jsonc",
+                    "mappableParams": "modules/ticket-workflow-status-changed/ticket-workflow-status-changed.mappable-params.iml.jsonc",
+                    "interface": "modules/ticket-workflow-status-changed/ticket-workflow-status-changed.interface.iml.jsonc",
+                    "samples": "modules/ticket-workflow-status-changed/ticket-workflow-status-changed.samples.iml.jsonc"
+                }
+            },
+            "newComment": {
+                "label": "New comment",
+                "description": "Starts when somebody comments on a ticket, project or decision log.",
+                "moduleType": "instant_trigger",
+                "actionCrud": null,
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "webhook": "newComment",
+                "codeFiles": {
+                    "communication": "modules/new-comment/new-comment.communication.iml.jsonc",
+                    "staticParams": "modules/new-comment/new-comment.static-params.iml.jsonc",
+                    "mappableParams": "modules/new-comment/new-comment.mappable-params.iml.jsonc",
+                    "interface": "modules/new-comment/new-comment.interface.iml.jsonc",
+                    "samples": "modules/new-comment/new-comment.samples.iml.jsonc"
+                }
+            },
+            "ticketWebhookEvent": {
+                "label": "Ticket webhook event",
+                "description": "Starts when a webhook event about tickets happens, such as ticket created.",
+                "moduleType": "instant_trigger",
+                "actionCrud": null,
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "webhook": "ticketWebhookEvent",
+                "codeFiles": {
+                    "communication": "modules/ticket-webhook-event/ticket-webhook-event.communication.iml.jsonc",
+                    "staticParams": "modules/ticket-webhook-event/ticket-webhook-event.static-params.iml.jsonc",
+                    "mappableParams": "modules/ticket-webhook-event/ticket-webhook-event.mappable-params.iml.jsonc",
+                    "interface": "modules/ticket-webhook-event/ticket-webhook-event.interface.iml.jsonc",
+                    "samples": "modules/ticket-webhook-event/ticket-webhook-event.samples.iml.jsonc"
+                }
+            },
+            "commentWebhookEvent": {
+                "label": "Comment webhook event",
+                "description": "Starts when a webhook event about comments happens, such as comment added.",
+                "moduleType": "instant_trigger",
+                "actionCrud": null,
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "webhook": "commentWebhookEvent",
+                "codeFiles": {
+                    "communication": "modules/comment-webhook-event/comment-webhook-event.communication.iml.jsonc",
+                    "staticParams": "modules/comment-webhook-event/comment-webhook-event.static-params.iml.jsonc",
+                    "mappableParams": "modules/comment-webhook-event/comment-webhook-event.mappable-params.iml.jsonc",
+                    "interface": "modules/comment-webhook-event/comment-webhook-event.interface.iml.jsonc",
+                    "samples": "modules/comment-webhook-event/comment-webhook-event.samples.iml.jsonc"
+                }
+            },
+            "projectWebhookEvent": {
+                "label": "Project webhook event",
+                "description": "Starts when a webhook event about projects happens, such as project created.",
+                "moduleType": "instant_trigger",
+                "actionCrud": null,
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "webhook": "projectWebhookEvent",
+                "codeFiles": {
+                    "communication": "modules/project-webhook-event/project-webhook-event.communication.iml.jsonc",
+                    "staticParams": "modules/project-webhook-event/project-webhook-event.static-params.iml.jsonc",
+                    "mappableParams": "modules/project-webhook-event/project-webhook-event.mappable-params.iml.jsonc",
+                    "interface": "modules/project-webhook-event/project-webhook-event.interface.iml.jsonc",
+                    "samples": "modules/project-webhook-event/project-webhook-event.samples.iml.jsonc"
+                }
+            },
+            "portfolioWebhookEvent": {
+                "label": "Portfolio webhook event",
+                "description": "Starts when a webhook event about portfolios happens, such as portfolio created.",
+                "moduleType": "instant_trigger",
+                "actionCrud": null,
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "webhook": "portfolioWebhookEvent",
+                "codeFiles": {
+                    "communication": "modules/portfolio-webhook-event/portfolio-webhook-event.communication.iml.jsonc",
+                    "staticParams": "modules/portfolio-webhook-event/portfolio-webhook-event.static-params.iml.jsonc",
+                    "mappableParams": "modules/portfolio-webhook-event/portfolio-webhook-event.mappable-params.iml.jsonc",
+                    "interface": "modules/portfolio-webhook-event/portfolio-webhook-event.interface.iml.jsonc",
+                    "samples": "modules/portfolio-webhook-event/portfolio-webhook-event.samples.iml.jsonc"
+                }
+            },
+            "releaseWebhookEvent": {
+                "label": "Release webhook event",
+                "description": "Starts when a webhook event about releases happens, such as release created.",
+                "moduleType": "instant_trigger",
+                "actionCrud": null,
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "webhook": "releaseWebhookEvent",
+                "codeFiles": {
+                    "communication": "modules/release-webhook-event/release-webhook-event.communication.iml.jsonc",
+                    "staticParams": "modules/release-webhook-event/release-webhook-event.static-params.iml.jsonc",
+                    "mappableParams": "modules/release-webhook-event/release-webhook-event.mappable-params.iml.jsonc",
+                    "interface": "modules/release-webhook-event/release-webhook-event.interface.iml.jsonc",
+                    "samples": "modules/release-webhook-event/release-webhook-event.samples.iml.jsonc"
+                }
+            },
+            "decisionWebhookEvent": {
+                "label": "Decision webhook event",
+                "description": "Starts when a webhook event about decision logs happens, such as reply added.",
+                "moduleType": "instant_trigger",
+                "actionCrud": null,
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "webhook": "decisionWebhookEvent",
+                "codeFiles": {
+                    "communication": "modules/decision-webhook-event/decision-webhook-event.communication.iml.jsonc",
+                    "staticParams": "modules/decision-webhook-event/decision-webhook-event.static-params.iml.jsonc",
+                    "mappableParams": "modules/decision-webhook-event/decision-webhook-event.mappable-params.iml.jsonc",
+                    "interface": "modules/decision-webhook-event/decision-webhook-event.interface.iml.jsonc",
+                    "samples": "modules/decision-webhook-event/decision-webhook-event.samples.iml.jsonc"
+                }
+            },
+            "approvalWebhookEvent": {
+                "label": "Approval webhook event",
+                "description": "Starts when a webhook event about approval proposals happens, such as step submitted.",
+                "moduleType": "instant_trigger",
+                "actionCrud": null,
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "webhook": "approvalWebhookEvent",
+                "codeFiles": {
+                    "communication": "modules/approval-webhook-event/approval-webhook-event.communication.iml.jsonc",
+                    "staticParams": "modules/approval-webhook-event/approval-webhook-event.static-params.iml.jsonc",
+                    "mappableParams": "modules/approval-webhook-event/approval-webhook-event.mappable-params.iml.jsonc",
+                    "interface": "modules/approval-webhook-event/approval-webhook-event.interface.iml.jsonc",
+                    "samples": "modules/approval-webhook-event/approval-webhook-event.samples.iml.jsonc"
+                }
+            },
+            "workExchangeWebhookEvent": {
+                "label": "Work Exchange webhook event",
+                "description": "Starts when a webhook event about Work Exchange happens, such as transfer requested.",
+                "moduleType": "instant_trigger",
+                "actionCrud": null,
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "webhook": "workExchangeWebhookEvent",
+                "codeFiles": {
+                    "communication": "modules/work-exchange-webhook-event/work-exchange-webhook-event.communication.iml.jsonc",
+                    "staticParams": "modules/work-exchange-webhook-event/work-exchange-webhook-event.static-params.iml.jsonc",
+                    "mappableParams": "modules/work-exchange-webhook-event/work-exchange-webhook-event.mappable-params.iml.jsonc",
+                    "interface": "modules/work-exchange-webhook-event/work-exchange-webhook-event.interface.iml.jsonc",
+                    "samples": "modules/work-exchange-webhook-event/work-exchange-webhook-event.samples.iml.jsonc"
+                }
+            },
+            "dependencyWebhookEvent": {
+                "label": "Dependency webhook event",
+                "description": "Starts when a webhook event about dependencies happens, such as dependency added.",
+                "moduleType": "instant_trigger",
+                "actionCrud": null,
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "webhook": "dependencyWebhookEvent",
+                "codeFiles": {
+                    "communication": "modules/dependency-webhook-event/dependency-webhook-event.communication.iml.jsonc",
+                    "staticParams": "modules/dependency-webhook-event/dependency-webhook-event.static-params.iml.jsonc",
+                    "mappableParams": "modules/dependency-webhook-event/dependency-webhook-event.mappable-params.iml.jsonc",
+                    "interface": "modules/dependency-webhook-event/dependency-webhook-event.interface.iml.jsonc",
+                    "samples": "modules/dependency-webhook-event/dependency-webhook-event.samples.iml.jsonc"
+                }
+            },
+            "productWebhookEvent": {
+                "label": "Product webhook event",
+                "description": "Starts when a webhook event about products happens, such as component added.",
+                "moduleType": "instant_trigger",
+                "actionCrud": null,
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "webhook": "productWebhookEvent",
+                "codeFiles": {
+                    "communication": "modules/product-webhook-event/product-webhook-event.communication.iml.jsonc",
+                    "staticParams": "modules/product-webhook-event/product-webhook-event.static-params.iml.jsonc",
+                    "mappableParams": "modules/product-webhook-event/product-webhook-event.mappable-params.iml.jsonc",
+                    "interface": "modules/product-webhook-event/product-webhook-event.interface.iml.jsonc",
+                    "samples": "modules/product-webhook-event/product-webhook-event.samples.iml.jsonc"
+                }
+            },
+            "createTicket": {
+                "label": "Create ticket",
+                "description": "Creates a ticket on a team's board. It lands in Triage, like every new ticket.",
+                "moduleType": "action",
+                "actionCrud": "create",
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "modules/create-ticket/create-ticket.communication.iml.jsonc",
+                    "staticParams": "modules/create-ticket/create-ticket.static-params.iml.jsonc",
+                    "mappableParams": "modules/create-ticket/create-ticket.mappable-params.iml.jsonc",
+                    "interface": "modules/create-ticket/create-ticket.interface.iml.jsonc",
+                    "samples": "modules/create-ticket/create-ticket.samples.iml.jsonc",
+                    "scope": "modules/create-ticket/create-ticket.scope.iml.jsonc"
+                }
+            },
+            "updateTicket": {
+                "label": "Update ticket",
+                "description": "Changes the fields you fill in on a ticket and leaves the rest as they are.",
+                "moduleType": "action",
+                "actionCrud": "update",
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "modules/update-ticket/update-ticket.communication.iml.jsonc",
+                    "staticParams": "modules/update-ticket/update-ticket.static-params.iml.jsonc",
+                    "mappableParams": "modules/update-ticket/update-ticket.mappable-params.iml.jsonc",
+                    "interface": "modules/update-ticket/update-ticket.interface.iml.jsonc",
+                    "samples": "modules/update-ticket/update-ticket.samples.iml.jsonc",
+                    "scope": "modules/update-ticket/update-ticket.scope.iml.jsonc"
+                }
+            },
+            "moveTicket": {
+                "label": "Move ticket",
+                "description": "Moves a ticket to another workflow status.",
+                "moduleType": "action",
+                "actionCrud": "update",
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "modules/move-ticket/move-ticket.communication.iml.jsonc",
+                    "staticParams": "modules/move-ticket/move-ticket.static-params.iml.jsonc",
+                    "mappableParams": "modules/move-ticket/move-ticket.mappable-params.iml.jsonc",
+                    "interface": "modules/move-ticket/move-ticket.interface.iml.jsonc",
+                    "samples": "modules/move-ticket/move-ticket.samples.iml.jsonc",
+                    "scope": "modules/move-ticket/move-ticket.scope.iml.jsonc"
+                }
+            },
+            "addComment": {
+                "label": "Add comment",
+                "description": "Comments on a ticket, in one of its discussion sections.",
+                "moduleType": "action",
+                "actionCrud": "create",
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "modules/add-comment/add-comment.communication.iml.jsonc",
+                    "staticParams": "modules/add-comment/add-comment.static-params.iml.jsonc",
+                    "mappableParams": "modules/add-comment/add-comment.mappable-params.iml.jsonc",
+                    "interface": "modules/add-comment/add-comment.interface.iml.jsonc",
+                    "samples": "modules/add-comment/add-comment.samples.iml.jsonc",
+                    "scope": "modules/add-comment/add-comment.scope.iml.jsonc"
+                }
+            },
+            "findTicket": {
+                "label": "Find ticket",
+                "description": "Finds a ticket by its ticket key or id.",
+                "moduleType": "search",
+                "actionCrud": null,
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "modules/find-ticket/find-ticket.communication.iml.jsonc",
+                    "staticParams": "modules/find-ticket/find-ticket.static-params.iml.jsonc",
+                    "mappableParams": "modules/find-ticket/find-ticket.mappable-params.iml.jsonc",
+                    "interface": "modules/find-ticket/find-ticket.interface.iml.jsonc",
+                    "samples": "modules/find-ticket/find-ticket.samples.iml.jsonc",
+                    "scope": "modules/find-ticket/find-ticket.scope.iml.jsonc"
+                }
+            }
+        },
+        "rpc": {
+            "listTeams": {
+                "label": "List teams",
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "rpcs/list-teams/list-teams.communication.iml.jsonc",
+                    "params": "rpcs/list-teams/list-teams.params.iml.jsonc"
+                }
+            },
+            "listProjects": {
+                "label": "List projects",
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "rpcs/list-projects/list-projects.communication.iml.jsonc",
+                    "params": "rpcs/list-projects/list-projects.params.iml.jsonc"
+                }
+            },
+            "listPeople": {
+                "label": "List people",
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "rpcs/list-people/list-people.communication.iml.jsonc",
+                    "params": "rpcs/list-people/list-people.params.iml.jsonc"
+                }
+            },
+            "listCustomFields": {
+                "label": "List a new ticket's custom fields",
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "rpcs/list-custom-fields/list-custom-fields.communication.iml.jsonc",
+                    "params": "rpcs/list-custom-fields/list-custom-fields.params.iml.jsonc"
+                }
+            },
+            "listTicketCustomFields": {
+                "label": "List a ticket's custom fields",
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "rpcs/list-ticket-custom-fields/list-ticket-custom-fields.communication.iml.jsonc",
+                    "params": "rpcs/list-ticket-custom-fields/list-ticket-custom-fields.params.iml.jsonc"
+                }
+            },
+            "listWebhookSamples": {
+                "label": "List samples of a webhook event",
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "rpcs/list-webhook-samples/list-webhook-samples.communication.iml.jsonc",
+                    "params": "rpcs/list-webhook-samples/list-webhook-samples.params.iml.jsonc"
+                }
+            }
+        },
+        "function": {},
+        "endpoint": {}
+    },
+    "origins": [
+        {
+            "label": "Make EU1",
+            "baseUrl": "https://eu1.make.com/api",
+            "appId": "cleo-board",
+            "appVersion": 1,
+            "apikeyFile": "../.secrets/apikey"
+        }
+    ]
+}

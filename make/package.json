@@ -1,0 +1,21 @@
+{
+  "name": "cleo-board-make",
+  "version": "1.0.0",
+  "description": "The Cleo Board custom app for Make: start scenarios from Cleo Board webhook events and change tickets through the public API.",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "generate:check": "node scripts/generate.mjs --check",
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "jsonc-parser": "3.3.1"
+  }
+}

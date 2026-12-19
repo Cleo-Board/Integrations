@@ -1,0 +1,394 @@
+[
+	{
+		"name": "ticket.created",
+		"family": "Tickets",
+		"label": "Ticket created",
+		"description": "A ticket was raised on a team's board.",
+		"publicApi": true
+	},
+	{
+		"name": "ticket.status_changed",
+		"family": "Tickets",
+		"label": "Status changed",
+		"description": "A ticket moved to another workflow status.",
+		"publicApi": true
+	},
+	{
+		"name": "ticket.assignees_changed",
+		"family": "Tickets",
+		"label": "Assignees changed",
+		"description": "Someone was added to or removed from a ticket.",
+		"publicApi": true
+	},
+	{
+		"name": "ticket.updated",
+		"family": "Tickets",
+		"label": "Ticket edited",
+		"description": "A ticket's title, summary, description, ticket type, plan, dates, strictness, projects, tags, product components or custom fields changed, an agent gave it an agent rank, or agent ranks moved it in the backlog.",
+		"publicApi": true
+	},
+	{
+		"name": "ticket.blocked",
+		"family": "Tickets",
+		"label": "Ticket blocked",
+		"description": "A ticket started waiting on something unresolved.",
+		"publicApi": true
+	},
+	{
+		"name": "ticket.unblocked",
+		"family": "Tickets",
+		"label": "Ticket unblocked",
+		"description": "Everything a ticket waited on was resolved.",
+		"publicApi": true
+	},
+	{
+		"name": "ticket.transferred",
+		"family": "Tickets",
+		"label": "Ticket transferred",
+		"description": "A ticket moved to another team. Sent to webhooks on either team.",
+		"publicApi": true
+	},
+	{
+		"name": "ticket.rag_posted",
+		"family": "Tickets",
+		"label": "Rag status posted",
+		"description": "Someone posted a red, amber or green status on a ticket.",
+		"publicApi": true
+	},
+	{
+		"name": "ticket.pull_request_linked",
+		"family": "Tickets",
+		"label": "Pull request linked",
+		"description": "A connected repository attached a pull request to a ticket.",
+		"publicApi": true
+	},
+	{
+		"name": "ticket.deleted",
+		"family": "Tickets",
+		"label": "Ticket deleted",
+		"description": "A ticket was deleted.",
+		"publicApi": true
+	},
+	{
+		"name": "ticket.entered_filter",
+		"family": "Tickets",
+		"label": "Entered ticket filter",
+		"description": "A ticket started matching the webhook's ticket filter with no change that sent a webhook event, such as a relative date passing or a plan run moving its projected date. Found by the hourly re-check, and sent only to a webhook with a ticket filter.",
+		"publicApi": false
+	},
+	{
+		"name": "ticket.left_filter",
+		"family": "Tickets",
+		"label": "Left ticket filter",
+		"description": "A ticket stopped matching the webhook's ticket filter with no change that sent a webhook event, such as a relative date passing or a plan run moving its projected date. Found by the hourly re-check, and sent only to a webhook with a ticket filter. Its last webhook event until it matches again.",
+		"publicApi": false
+	},
+	{
+		"name": "comment.created",
+		"family": "Comments",
+		"label": "Comment added",
+		"description": "Someone commented on a ticket, project or decision.",
+		"publicApi": true
+	},
+	{
+		"name": "comment.edited",
+		"family": "Comments",
+		"label": "Comment edited",
+		"description": "A comment on a ticket, project or decision was edited.",
+		"publicApi": true
+	},
+	{
+		"name": "comment.deleted",
+		"family": "Comments",
+		"label": "Comment deleted",
+		"description": "A comment on a ticket, project or decision was deleted.",
+		"publicApi": true
+	},
+	{
+		"name": "project.created",
+		"family": "Projects",
+		"label": "Project created",
+		"description": "A project was created.",
+		"publicApi": true
+	},
+	{
+		"name": "project.updated",
+		"family": "Projects",
+		"label": "Project edited",
+		"description": "A project's name or details changed.",
+		"publicApi": true
+	},
+	{
+		"name": "project.dates_changed",
+		"family": "Projects",
+		"label": "Project dates changed",
+		"description": "A project's or a phase's dates moved.",
+		"publicApi": true
+	},
+	{
+		"name": "project.phase_added",
+		"family": "Projects",
+		"label": "Phase added",
+		"description": "A phase was added to a project.",
+		"publicApi": true
+	},
+	{
+		"name": "project.phase_removed",
+		"family": "Projects",
+		"label": "Phase removed",
+		"description": "A phase was removed from a project.",
+		"publicApi": true
+	},
+	{
+		"name": "project.portfolio_changed",
+		"family": "Projects",
+		"label": "Portfolio changed",
+		"description": "A project joined or left a portfolio.",
+		"publicApi": true
+	},
+	{
+		"name": "project.rag_posted",
+		"family": "Projects",
+		"label": "Rag status posted",
+		"description": "Someone posted a red, amber or green status on a project or phase.",
+		"publicApi": true
+	},
+	{
+		"name": "portfolio.created",
+		"family": "Portfolios",
+		"label": "Portfolio created",
+		"description": "A portfolio was created.",
+		"publicApi": true
+	},
+	{
+		"name": "portfolio.updated",
+		"family": "Portfolios",
+		"label": "Portfolio edited",
+		"description": "A portfolio's details or owners changed.",
+		"publicApi": true
+	},
+	{
+		"name": "release.created",
+		"family": "Releases",
+		"label": "Release created",
+		"description": "A release was created.",
+		"publicApi": true
+	},
+	{
+		"name": "release.status_changed",
+		"family": "Releases",
+		"label": "Status changed",
+		"description": "A release moved to another status.",
+		"publicApi": true
+	},
+	{
+		"name": "release.milestone_reached",
+		"family": "Releases",
+		"label": "Milestone reached",
+		"description": "A release milestone's date arrived.",
+		"publicApi": true
+	},
+	{
+		"name": "release.go_no_go_recorded",
+		"family": "Releases",
+		"label": "Go/no-go recorded",
+		"description": "Someone recorded a go or no-go call on a release.",
+		"publicApi": true
+	},
+	{
+		"name": "release.deployment_recorded",
+		"family": "Releases",
+		"label": "Deployment recorded",
+		"description": "A deployment of a release was recorded.",
+		"publicApi": true
+	},
+	{
+		"name": "release.notes_published",
+		"family": "Releases",
+		"label": "Notes published",
+		"description": "A release's notes went out to the teams' notice boards.",
+		"publicApi": true
+	},
+	{
+		"name": "release.scope_added",
+		"family": "Releases",
+		"label": "Ticket added to scope",
+		"description": "A ticket joined a release.",
+		"publicApi": true
+	},
+	{
+		"name": "release.scope_removed",
+		"family": "Releases",
+		"label": "Ticket removed from scope",
+		"description": "A ticket left a release, or was carried over to another.",
+		"publicApi": true
+	},
+	{
+		"name": "release.deployment_planned",
+		"family": "Releases",
+		"label": "Deployment planned",
+		"description": "A deployment was added to a release's deployment plan.",
+		"publicApi": true
+	},
+	{
+		"name": "release.deployment_plan_changed",
+		"family": "Releases",
+		"label": "Deployment plan changed",
+		"description": "A planned deployment was changed or taken out of the plan.",
+		"publicApi": true
+	},
+	{
+		"name": "release.waves_moved",
+		"family": "Releases",
+		"label": "Waves moved",
+		"description": "Rollout waves were moved later, usually after a no-go.",
+		"publicApi": true
+	},
+	{
+		"name": "release.wave_call_opened",
+		"family": "Releases",
+		"label": "Wave call opened",
+		"description": "A go/no-go call was opened on a rollout wave.",
+		"publicApi": true
+	},
+	{
+		"name": "release.wave_call_due",
+		"family": "Releases",
+		"label": "Wave call due",
+		"description": "A rollout wave's required go/no-go call is due tomorrow, or its day arrived without one.",
+		"publicApi": true
+	},
+	{
+		"name": "decision.reply_added",
+		"family": "Decisions",
+		"label": "Reply added",
+		"description": "Someone replied to a decision, or changed their reply.",
+		"publicApi": true
+	},
+	{
+		"name": "decision.concluded",
+		"family": "Decisions",
+		"label": "Decision concluded",
+		"description": "A decision was concluded.",
+		"publicApi": true
+	},
+	{
+		"name": "approval.step_submitted",
+		"family": "Approvals",
+		"label": "Step submitted",
+		"description": "A step of an approval proposal was submitted for review.",
+		"publicApi": true
+	},
+	{
+		"name": "approval.step_approved",
+		"family": "Approvals",
+		"label": "Step approved",
+		"description": "An approver approved a step.",
+		"publicApi": true
+	},
+	{
+		"name": "approval.changes_requested",
+		"family": "Approvals",
+		"label": "Changes requested",
+		"description": "An approver sent a step back for changes.",
+		"publicApi": true
+	},
+	{
+		"name": "approval.rejected",
+		"family": "Approvals",
+		"label": "Proposal rejected",
+		"description": "An approver rejected a proposal.",
+		"publicApi": true
+	},
+	{
+		"name": "approval.completed",
+		"family": "Approvals",
+		"label": "Proposal completed",
+		"description": "The last step was approved and the proposed portfolio, project, team or ticket now exists.",
+		"publicApi": true
+	},
+	{
+		"name": "transfer.created",
+		"family": "Work exchange",
+		"label": "Transfer requested",
+		"description": "A team asked another team to take a ticket.",
+		"publicApi": true
+	},
+	{
+		"name": "transfer.answered",
+		"family": "Work exchange",
+		"label": "Transfer answered",
+		"description": "A team answered a transfer request.",
+		"publicApi": true
+	},
+	{
+		"name": "planning_request.created",
+		"family": "Work exchange",
+		"label": "Planning request made",
+		"description": "A team was asked to plan a ticket.",
+		"publicApi": true
+	},
+	{
+		"name": "planning_request.answered",
+		"family": "Work exchange",
+		"label": "Planning request answered",
+		"description": "A team accepted or declined a planning request.",
+		"publicApi": true
+	},
+	{
+		"name": "project_team_request.created",
+		"family": "Work exchange",
+		"label": "Project to team request made",
+		"description": "A project asked a team for work.",
+		"publicApi": true
+	},
+	{
+		"name": "project_team_request.answered",
+		"family": "Work exchange",
+		"label": "Project to team request answered",
+		"description": "A team answered a project's request.",
+		"publicApi": true
+	},
+	{
+		"name": "dependency.added",
+		"family": "Dependencies",
+		"label": "Dependency added",
+		"description": "A ticket was recorded as waiting on another.",
+		"publicApi": true
+	},
+	{
+		"name": "dependency.resolved",
+		"family": "Dependencies",
+		"label": "Dependency resolved",
+		"description": "The work a ticket waited on was completed.",
+		"publicApi": true
+	},
+	{
+		"name": "product.component_added",
+		"family": "Products",
+		"label": "Component added",
+		"description": "A capability, feature or scenario was added to a product.",
+		"publicApi": true
+	},
+	{
+		"name": "product.component_changed",
+		"family": "Products",
+		"label": "Component changed",
+		"description": "A product component was edited or moved.",
+		"publicApi": true
+	},
+	{
+		"name": "product.component_removed",
+		"family": "Products",
+		"label": "Component removed",
+		"description": "A product component was deleted.",
+		"publicApi": true
+	},
+	{
+		"name": "product.proposal_status_changed",
+		"family": "Products",
+		"label": "Proposal status changed",
+		"description": "A product change proposal was submitted, approved, rejected, applied or otherwise moved.",
+		"publicApi": true
+	}
+]

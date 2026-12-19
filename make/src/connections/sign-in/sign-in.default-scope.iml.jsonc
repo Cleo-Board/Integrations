@@ -1,0 +1,5 @@
+[
+	"pmt.read",
+	"pmt.write",
+	"pmt.webhooks"
+]

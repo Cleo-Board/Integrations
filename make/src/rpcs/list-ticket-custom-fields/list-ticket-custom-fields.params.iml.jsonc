@@ -1,0 +1,21 @@
+[
+	{
+		"name": "ticket",
+		"type": "text",
+		"label": "Ticket key",
+		"help": "The ticket key, such as `eng-142`, or the ticket's id.",
+		"required": true
+	},
+	{
+		"name": "ticketType",
+		"type": "text",
+		"label": "Ticket type",
+		"help": "The ticket type the ticket is changing to, if it is."
+	},
+	{
+		"name": "subType",
+		"type": "text",
+		"label": "Sub-type",
+		"help": "The sub-type the ticket is changing to, if it is."
+	}
+]

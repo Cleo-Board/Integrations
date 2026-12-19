@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Connect Cleo Board to Zapier</title>
+<style>
+  /* Cleo Board brand colours, from Business/Brand/brand-colours.html. */
+  :root {
+    --page: #f5f5f9;
+    --card: #ffffff;
+    --text: #1c1b2e;
+    --muted: #5d5b73;
+    --line: #dddde8;
+    --accent: #5748c7;
+    --code: #efeef6;
+    --good: #0f766e;
+    --warn: #b45309;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0d0d2b;
+      --card: #1a1a3e;
+      --text: #ffffff;
+      --muted: #b8b8d4;
+      --line: #33335f;
+      --accent: #a78bfa;
+      --code: #252552;
+      --good: #00d26a;
+      --warn: #ffb347;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  header {
+    background: #0d0d2b;
+    color: #ffffff;
+    padding: 40px 20px 32px;
+    border-bottom: 6px solid transparent;
+    border-image: linear-gradient(107deg, #646fe5 0%, #5748c7 50%, #532ba5 100%) 1;
+  }
+  header .inner, main { max-width: 760px; margin: 0 auto; }
+  .brand { margin: 0 0 18px; font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: #a78bfa; }
+  h1 { margin: 0 0 10px; font-size: 34px; line-height: 1.2; }
+  header p { margin: 0; color: #b8b8d4; font-size: 17px; }
+  main { padding: 8px 20px 72px; }
+  section { margin-top: 44px; }
+  h2 { margin: 0 0 12px; font-size: 24px; line-height: 1.3; }
+  h3 { margin: 24px 0 8px; font-size: 18px; }
+  p, ol, ul { margin: 0 0 14px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--accent); }
+  code {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--code);
+    font: 14px ui-monospace, Consolas, monospace;
+    overflow-wrap: anywhere;
+  }
+  .card {
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+  }
+  .recommended { border-left: 4px solid var(--good); }
+  .note { border-left: 4px solid var(--warn); }
+  .label {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--good);
+    color: var(--page);
+    font-size: 13px;
+    font-weight: 600;
+    vertical-align: middle;
+  }
+  .table { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; }
+  td:first-child { font-weight: 600; min-width: 190px; }
+  .muted { color: var(--muted); }
+  footer { max-width: 760px; margin: 0 auto; padding: 0 20px 48px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <p class="brand">Cleo Board</p>
+    <h1>Connect Cleo Board to Zapier</h1>
+    <p>Start Zaps the moment something happens in Cleo Board, and let Zaps create, update, move, comment on and find tickets.</p>
+  </div>
+</header>
+
+<main>
+  <section id="before-you-start">
+    <h2>Before you start</h2>
+    <ul>
+      <li><strong>Your company's public API must be on.</strong> It is on unless a company owner switched it off. A company owner switches it on and off on <strong>Connected apps</strong>, <strong>Public API</strong> in Cleo Board.</li>
+      <li><strong>The connection acts as you.</strong> A Zap can see and change only what you can, in the one company you connect, and everything it changes is recorded as yours.</li>
+      <li><strong>Find your public API address.</strong> Open the Information Center in Cleo Board and go to <strong>Public API</strong>. It shows the address, such as <code>https://api.staging.cleoboard.com/api/public/v1</code>. You can paste it into Zapier as it is shown. It is not the address you open Cleo Board at.</li>
+      <li><strong>A Zapier account</strong> that can create Zaps.</li>
+    </ul>
+  </section>
+
+  <section id="add-the-app">
+    <h2>Add the Cleo Board app</h2>
+    <ol>
+      <li>In Zapier, create a Zap.</li>
+      <li>In the trigger or an action, search the apps for <strong>Cleo Board</strong>.</li>
+      <li>Pick the trigger or action event you want. <a href="#triggers-and-actions">Triggers and actions</a> lists them all.</li>
+    </ol>
+    <p class="card note">If Cleo Board is not in Zapier's list yet, ask <a href="mailto:support@cleoboard.com">support@cleoboard.com</a> for the invite link. Open it and accept the invite, then search for Cleo Board as above.</p>
+  </section>
+
+  <section id="connect-your-account">
+    <h2>Connect your account</h2>
+    <p>The first Cleo Board step you add asks for an app connection. Zapier connects to Cleo Board one way: you sign in with Cleo Board.</p>
+
+    <div class="card recommended">
+      <h3>Sign in with Cleo Board</h3>
+      <p>Nothing to copy, the connection renews itself, and you can see and revoke it in Cleo Board at any time.</p>
+      <ol>
+        <li>In the step, choose to connect a new account. Zapier opens a new window.</li>
+        <li>In <strong>Public API address</strong>, paste the address from the Information Center, and continue. Cleo Board opens.</li>
+        <li>Sign in to Cleo Board if it asks.</li>
+        <li>On Cleo Board's <strong>Connect an app</strong> page, pick the <strong>Company</strong>. If it asks how the app should act, choose <strong>As me</strong>.</li>
+        <li>Under <strong>Access to grant</strong>, keep <strong>Write</strong> and <strong>Webhooks</strong> ticked. Read is always granted. Every trigger needs Webhooks, and the actions need Write to change tickets.</li>
+        <li>Select <strong>Approve</strong>. The window closes, and Zapier names the app connection after you and your company, such as <em>Ada Admin at Acme</em>.</li>
+      </ol>
+    </div>
+
+    <p class="muted">The Make and n8n apps, and scripts that call the public API, can use a personal access token instead. The Zapier app offers Sign in with Cleo Board only.</p>
+  </section>
+
+  <section id="your-first-zap">
+    <h2>Your first Zap</h2>
+    <p>This Zap thanks whoever raises a ticket on your team, with a comment on the new ticket.</p>
+    <ol>
+      <li>In Zapier, create a Zap.</li>
+      <li>For the trigger, pick Cleo Board and the event <strong>New Ticket</strong>, and choose your app connection.</li>
+      <li>In <strong>Team</strong>, pick your team, so the Zap hears only about that team's tickets. Leave <strong>Project</strong> and <strong>Org unit</strong> empty.</li>
+      <li>Test the trigger. Zapier shows a sample ticket from Cleo Board.</li>
+      <li>Add an action: Cleo Board, the event <strong>Add Comment</strong>, with the same app connection.</li>
+      <li>In <strong>Ticket key</strong>, map the ticket key from the trigger. Zapier lists it as <strong>Data Ticket Key</strong>, such as <code>CHK-42</code>.</li>
+      <li>In <strong>Comment</strong>, write <code>&lt;p&gt;Thanks, we have it.&lt;/p&gt;</code>. The comment is HTML. Leave <strong>Discussion section</strong> empty to use General.</li>
+      <li>Publish the Zap. Zapier makes the webhook in Cleo Board for you.</li>
+      <li>Raise a ticket on that team in Cleo Board. Within moments the comment appears in the ticket's General discussion section.</li>
+    </ol>
+  </section>
+
+  <section id="triggers-and-actions">
+    <h2>Triggers and actions</h2>
+    <div class="table">
+      <table>
+        <thead>
+          <tr><th>Trigger or action</th><th>What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>New Ticket</td><td>Starts when a ticket is created on a team's board.</td></tr>
+          <tr><td>Ticket Workflow Status Changed</td><td>Starts when a ticket moves to another workflow status.</td></tr>
+          <tr><td>New Comment</td><td>Starts when somebody comments on a ticket, project or decision.</td></tr>
+          <tr><td>Ticket, Comment, Project, Portfolio, Release, Decision, Approval, Work Exchange, Dependency and Product Webhook Event</td><td>Each starts on the webhook events you pick from its family, such as release created or dependency added. Pick none for every webhook event of the family.</td></tr>
+          <tr><td>Create Ticket</td><td>Creates a ticket on a team's board. It lands in Triage, like every new ticket. The team's custom fields show as fields of their own.</td></tr>
+          <tr><td>Update Ticket</td><td>Changes the fields you fill in and leaves the rest. Assignees you give replace everybody assigned before.</td></tr>
+          <tr><td>Move Ticket</td><td>Moves a ticket to another workflow status, and a custom status inside it, with a discard reason when you move it to Discarded.</td></tr>
+          <tr><td>Add Comment</td><td>Comments on a ticket, in its General discussion section or the one you name, or as a reply to a comment.</td></tr>
+          <tr><td>Find Ticket</td><td>Finds a ticket by its ticket key, such as <code>eng-142</code>, or its id. It finds nothing, rather than failing, when no ticket has the key.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">Every trigger lets you narrow its webhook to a team, a project or an org unit, at most one of the three. Leave all three empty for the whole company. Ticket descriptions and comment text are left out unless you switch on <strong>Include ticket descriptions</strong> or <strong>Include comment text</strong>.</p>
+  </section>
+
+  <section id="what-you-will-see">
+    <h2>What you will see in Cleo Board</h2>
+    <ul>
+      <li><strong>A webhook for each published Zap's trigger</strong>, on the Webhooks page of what it belongs to. It is named after the trigger, such as <em>Zapier: New ticket</em>, and reads "Made through the public API with Zapier". A trigger for the whole company needs Manage webhooks in Cleo Board. One for a team, project or org unit needs the right to edit it, and the company has to let the people who run it create webhooks.</li>
+      <li><strong>The connection</strong>, on <strong>My account</strong>, <strong>Connected AI apps</strong>, as an app. Revoking it there stops the connection and deletes every webhook it made.</li>
+      <li><strong>Your changes</strong>: tickets and comments a Zap makes or changes show in change history as yours, followed by "via" and the app.</li>
+    </ul>
+  </section>
+
+  <section id="turn-it-off">
+    <h2>Turn it off or disconnect</h2>
+    <ul>
+      <li><strong>Turn a Zap off</strong> in Zapier. Zapier deletes its webhook in Cleo Board, and makes a new one when you turn the Zap on again.</li>
+      <li><strong>Disconnect</strong>: revoke the connection on <strong>Connected AI apps</strong> in Cleo Board, which also deletes its webhooks, then remove the app connection on Zapier's Apps page. Zaps using it stop until you connect again.</li>
+      <li><strong>Leaving the company</strong> ends your connection and deletes its webhooks, just as revoking does.</li>
+      <li><strong>For the whole company</strong>, a company owner can switch the public API off under <strong>Connected apps</strong>, <strong>Public API</strong>. Cleo Board then refuses every call, and webhooks send nothing until it is switched back on.</li>
+    </ul>
+  </section>
+
+  <section id="troubleshooting">
+    <h2>Troubleshooting</h2>
+    <div class="table">
+      <table>
+        <thead>
+          <tr><th>Message</th><th>What to do</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Cleo Board ended this connection. Connect again.</td><td>Reconnect the app connection in Zapier. This happens when the connection was revoked, you were removed from the company, or it went unused for 30 days.</td></tr>
+          <tr><td>Cleo Board did not accept the connection. It may have been revoked or expired.</td><td>Reconnect the app connection in Zapier, or make a new one.</td></tr>
+          <tr><td>Cleo Board did not accept the sign-in. Connect again.</td><td>Connect again. If it keeps happening, write to <a href="mailto:support@cleoboard.com">support@cleoboard.com</a> with the time you tried.</td></tr>
+          <tr><td>The public API address must start with https://, such as https://api.staging.cleoboard.com.</td><td>Copy the address from the Information Center, under Public API, and connect again.</td></tr>
+          <tr><td>The public API did not answer at an address</td><td>The app connection holds the address you open Cleo Board at. Connect again with the public API address the Information Center shows under Public API.</td></tr>
+          <tr><td>A message that your company switched the public API off</td><td>Ask a company owner to switch it on, on <strong>Connected apps</strong>, <strong>Public API</strong> in Cleo Board.</td></tr>
+          <tr><td>This connection lacks the Webhooks scope, which sample webhook events and every trigger need. Connect again and keep Webhooks ticked.</td><td>Reconnect the app connection, and keep <strong>Webhooks</strong> ticked under Access to grant.</td></tr>
+          <tr><td>A message, when you publish a Zap, that you may not make webhooks</td><td>Pick a team, project or org unit you may edit. A trigger for the whole company needs Manage webhooks, and one for a team, project or org unit needs the company to let the people who run it create webhooks.</td></tr>
+          <tr><td>Pick at most one of team, project and org unit.</td><td>Fill in one of the three, or none for webhook events about the whole company.</td></tr>
+          <tr><td>The webhook event's signature does not match this trigger's signing secret.</td><td>Zapier halted a webhook event that Cleo Board did not sign for this Zap. If it happens for real changes, turn the Zap off and on again, which makes a new webhook.</td></tr>
+          <tr><td>Cleo Board is getting too many calls from this connection. Zapier tries again shortly.</td><td>Nothing: Zapier waits as long as Cleo Board asks and tries again. If it happens often, spread your Zaps out or have them do less.</td></tr>
+          <tr><td>Pick a discard reason to move a ticket to Discarded.</td><td>In Move Ticket, pick <strong>Won't do</strong> or <strong>Duplicate</strong> as the discard reason.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Any other refusal shows Cleo Board's own message as the step's error.</p>
+  </section>
+
+  <section id="limits">
+    <h2>Limits</h2>
+    <ul>
+      <li><strong>A change can start a Zap twice</strong> if Cleo Board sends a webhook event again. Every webhook event has an id, the same each time it is sent.</li>
+      <li><strong>No ticket filter.</strong> A trigger can be narrowed to a team, project or org unit, but not by Find conditions. Add a Filter step after it in the Zap.</li>
+      <li><strong>An org unit is typed</strong>, as its slug.</li>
+      <li><strong>Custom fields on Update Ticket</strong> show as fields of their own only when you type the ticket key and refresh the fields. When you map the ticket key from an earlier step, give each custom field's id and its value under <strong>Custom fields</strong>.</li>
+      <li><strong>Date custom fields</strong> use Zapier's date and time field. A Date custom field keeps only the day.</li>
+      <li><strong>When Cleo Board is busy</strong>, Zapier waits the time Cleo Board asks before trying again.</li>
+      <li><strong>Webhooks made through the public API are limited</strong> to 25 for each connected app or personal access token, and 200 for a company.</li>
+    </ul>
+  </section>
+
+  <section id="help">
+    <h2>Help</h2>
+    <p>Write to <a href="mailto:support@cleoboard.com">support@cleoboard.com</a>. Say which trigger or action you used and the message Zapier showed. Never send a webhook's signing secret.</p>
+    <p>The Information Center's Public API section explains connections, scopes and webhook events in more depth. The app's source is at <a href="https://github.com/Cleo-Board/Integrations">github.com/Cleo-Board/Integrations</a>.</p>
+  </section>
+</main>
+<footer>Cleo Board</footer>
+</body>
+</html>

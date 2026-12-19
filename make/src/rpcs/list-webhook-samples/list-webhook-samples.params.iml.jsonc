@@ -1,0 +1,9 @@
+[
+	{
+		"name": "eventType",
+		"type": "text",
+		"label": "Webhook event",
+		"help": "The webhook event to show samples of, such as `ticket.created`.",
+		"required": true
+	}
+]

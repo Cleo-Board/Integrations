@@ -1,0 +1,17 @@
+{
+	"url": "/tickets",
+	"method": "POST",
+	"body": {
+		"team": "{{parameters.team}}",
+		"title": "{{parameters.title}}",
+		"ticketType": "{{parameters.ticketType}}",
+		"subType": "{{parameters.subType}}",
+		"summary": "{{parameters.summary}}",
+		"descriptionHtml": "{{parameters.descriptionHtml}}",
+		"assigneeIds": "{{parameters.assigneeIds}}",
+		"customFields": "{{parameters.customFields}}"
+	},
+	"response": {
+		"output": "{{body}}"
+	}
+}

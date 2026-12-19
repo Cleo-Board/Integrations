@@ -1,0 +1,161 @@
+[
+	{
+		"name": "events",
+		"type": "select",
+		"label": "Webhook events",
+		"help": "The webhook events that start the scenario.",
+		"multiple": true,
+		"required": true,
+		"default": [
+			"release.created",
+			"release.status_changed",
+			"release.milestone_reached",
+			"release.go_no_go_recorded",
+			"release.deployment_recorded",
+			"release.notes_published",
+			"release.scope_added",
+			"release.scope_removed",
+			"release.deployment_planned",
+			"release.deployment_plan_changed",
+			"release.waves_moved",
+			"release.wave_call_opened",
+			"release.wave_call_due"
+		],
+		"validate": {
+			"minItems": 1
+		},
+		"options": [
+			{
+				"label": "Release created",
+				"value": "release.created",
+				"description": "A release was created."
+			},
+			{
+				"label": "Status changed",
+				"value": "release.status_changed",
+				"description": "A release moved to another status."
+			},
+			{
+				"label": "Milestone reached",
+				"value": "release.milestone_reached",
+				"description": "A release milestone's date arrived."
+			},
+			{
+				"label": "Go/no-go recorded",
+				"value": "release.go_no_go_recorded",
+				"description": "Someone recorded a go or no-go call on a release."
+			},
+			{
+				"label": "Deployment recorded",
+				"value": "release.deployment_recorded",
+				"description": "A deployment of a release was recorded."
+			},
+			{
+				"label": "Notes published",
+				"value": "release.notes_published",
+				"description": "A release's notes went out to the teams' notice boards."
+			},
+			{
+				"label": "Ticket added to scope",
+				"value": "release.scope_added",
+				"description": "A ticket joined a release."
+			},
+			{
+				"label": "Ticket removed from scope",
+				"value": "release.scope_removed",
+				"description": "A ticket left a release, or was carried over to another."
+			},
+			{
+				"label": "Deployment planned",
+				"value": "release.deployment_planned",
+				"description": "A deployment was added to a release's deployment plan."
+			},
+			{
+				"label": "Deployment plan changed",
+				"value": "release.deployment_plan_changed",
+				"description": "A planned deployment was changed or taken out of the plan."
+			},
+			{
+				"label": "Waves moved",
+				"value": "release.waves_moved",
+				"description": "Rollout waves were moved later, usually after a no-go."
+			},
+			{
+				"label": "Wave call opened",
+				"value": "release.wave_call_opened",
+				"description": "A go/no-go call was opened on a rollout wave."
+			},
+			{
+				"label": "Wave call due",
+				"value": "release.wave_call_due",
+				"description": "A rollout wave's required go/no-go call is due tomorrow, or its day arrived without one."
+			}
+		]
+	},
+	{
+		"name": "belongsTo",
+		"type": "select",
+		"label": "Belongs to",
+		"help": "Choose Company for webhook events about the whole company. Making one for the company needs Manage webhooks in Cleo Board, and one for a team, project or org unit needs the right to edit it.",
+		"default": "company",
+		"options": [
+			{
+				"label": "Company",
+				"value": "company"
+			},
+			{
+				"label": "Team",
+				"value": "team",
+				"nested": [
+					{
+						"name": "team",
+						"type": "select",
+						"label": "Team",
+						"required": true,
+						"options": "rpc://listTeams"
+					}
+				]
+			},
+			{
+				"label": "Project",
+				"value": "project",
+				"nested": [
+					{
+						"name": "project",
+						"type": "select",
+						"label": "Project",
+						"required": true,
+						"options": "rpc://listProjects"
+					}
+				]
+			},
+			{
+				"label": "Org unit",
+				"value": "orgUnit",
+				"nested": [
+					{
+						"name": "orgUnit",
+						"type": "text",
+						"label": "Org unit",
+						"required": true,
+						"help": "The org unit's slug, such as `payments`."
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "includeDescription",
+		"type": "boolean",
+		"label": "Include ticket descriptions",
+		"help": "Send a ticket's description in webhook events too.",
+		"default": false
+	},
+	{
+		"name": "includeCommentText",
+		"type": "boolean",
+		"label": "Include comment text",
+		"help": "Send a comment's text in webhook events too.",
+		"default": false
+	}
+]

@@ -1,0 +1,9 @@
+[
+	{
+		"name": "ticket",
+		"type": "text",
+		"label": "Ticket key or ID",
+		"help": "The ticket key, such as `eng-142`, or the ticket's id.",
+		"required": true
+	}
+]

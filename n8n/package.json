@@ -1,0 +1,67 @@
+{
+	"name": "n8n-nodes-cleoboard",
+	"version": "0.1.0",
+	"description": "Start n8n workflows from Cleo Board webhook events, and create, change, move and find Cleo Board tickets.",
+	"license": "MIT",
+	"homepage": "https://github.com/Cleo-Board/Integrations/tree/main/n8n#readme",
+	"keywords": [
+		"n8n-community-node-package",
+		"cleoboard",
+		"cleo board",
+		"tickets",
+		"webhooks"
+	],
+	"author": {
+		"name": "Cleo Board",
+		"email": "support@cleoboard.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Cleo-Board/Integrations.git",
+		"directory": "n8n"
+	},
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"events": "node scripts/copy-events.mjs",
+		"events:check": "node scripts/copy-events.mjs --check",
+		"build": "npm run events && n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"typecheck": "tsc -p tsconfig.test.json",
+		"test": "npm run typecheck && vitest run",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist",
+		"!dist/tsconfig.tsbuildinfo"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/CleoBoardApi.credentials.js",
+			"dist/credentials/CleoBoardOAuth2Api.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/CleoBoard/CleoBoard.node.js",
+			"dist/nodes/CleoBoardTrigger/CleoBoardTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "^1.6.5",
+		"eslint": "9.32.0",
+		"n8n-workflow": "^3.6.2",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2",
+		"vitest": "^5.1.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

@@ -1,0 +1,2763 @@
+{
+  "ticket.created": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "ticket.created",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "ticket",
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "name": "Ship the checkout",
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
+      },
+      "ticket": {
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "title": "Ship the checkout",
+        "summary": "Customers can pay without an account.",
+        "description": "<p>Guest checkout behind the new payment client.</p>",
+        "status": "InProgress",
+        "customStatus": null,
+        "ticketType": "Feature",
+        "team": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "board": "Main",
+        "assignees": [
+          {
+            "id": "0199a000-0000-7000-8000-000000000003",
+            "name": "Ben Builder"
+          }
+        ],
+        "closedBy": null,
+        "closedAt": null,
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006",
+        "deleted": false
+      },
+      "changes": {
+        "title": {
+          "old": null,
+          "new": "Ship the checkout"
+        }
+      }
+    }
+  },
+  "ticket.status_changed": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "ticket.status_changed",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "ticket",
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "name": "Ship the checkout",
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
+      },
+      "ticket": {
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "title": "Ship the checkout",
+        "summary": "Customers can pay without an account.",
+        "description": "<p>Guest checkout behind the new payment client.</p>",
+        "status": "InProgress",
+        "customStatus": null,
+        "ticketType": "Feature",
+        "team": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "board": "Main",
+        "assignees": [
+          {
+            "id": "0199a000-0000-7000-8000-000000000003",
+            "name": "Ben Builder"
+          }
+        ],
+        "closedBy": null,
+        "closedAt": null,
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006",
+        "deleted": false
+      },
+      "changes": {
+        "status": {
+          "old": "Backlog",
+          "new": "InProgress"
+        }
+      }
+    }
+  },
+  "ticket.assignees_changed": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "ticket.assignees_changed",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "ticket",
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "name": "Ship the checkout",
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
+      },
+      "ticket": {
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "title": "Ship the checkout",
+        "summary": "Customers can pay without an account.",
+        "description": "<p>Guest checkout behind the new payment client.</p>",
+        "status": "InProgress",
+        "customStatus": null,
+        "ticketType": "Feature",
+        "team": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "board": "Main",
+        "assignees": [
+          {
+            "id": "0199a000-0000-7000-8000-000000000003",
+            "name": "Ben Builder"
+          }
+        ],
+        "closedBy": null,
+        "closedAt": null,
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006",
+        "deleted": false
+      },
+      "changes": {
+        "assignees": {
+          "added": [
+            {
+              "id": "0199a000-0000-7000-8000-000000000003",
+              "name": "Ben Builder"
+            }
+          ],
+          "removed": []
+        }
+      }
+    }
+  },
+  "ticket.updated": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "ticket.updated",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "ticket",
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "name": "Ship the checkout",
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
+      },
+      "ticket": {
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "title": "Ship the checkout",
+        "summary": "Customers can pay without an account.",
+        "description": "<p>Guest checkout behind the new payment client.</p>",
+        "status": "InProgress",
+        "customStatus": null,
+        "ticketType": "Feature",
+        "team": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "board": "Main",
+        "assignees": [
+          {
+            "id": "0199a000-0000-7000-8000-000000000003",
+            "name": "Ben Builder"
+          }
+        ],
+        "closedBy": null,
+        "closedAt": null,
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006",
+        "deleted": false
+      },
+      "changes": {
+        "ticketType": {
+          "old": "Technical",
+          "new": "Feature"
+        }
+      }
+    }
+  },
+  "ticket.blocked": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "ticket.blocked",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "ticket",
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "name": "Ship the checkout",
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
+      },
+      "ticket": {
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "title": "Ship the checkout",
+        "summary": "Customers can pay without an account.",
+        "description": "<p>Guest checkout behind the new payment client.</p>",
+        "status": "InProgress",
+        "customStatus": null,
+        "ticketType": "Feature",
+        "team": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "board": "Main",
+        "assignees": [
+          {
+            "id": "0199a000-0000-7000-8000-000000000003",
+            "name": "Ben Builder"
+          }
+        ],
+        "closedBy": null,
+        "closedAt": null,
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006",
+        "deleted": false
+      },
+      "changes": {
+        "blockedBy": {
+          "old": null,
+          "new": "Dependency"
+        }
+      }
+    }
+  },
+  "ticket.unblocked": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "ticket.unblocked",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "ticket",
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "name": "Ship the checkout",
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
+      },
+      "ticket": {
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "title": "Ship the checkout",
+        "summary": "Customers can pay without an account.",
+        "description": "<p>Guest checkout behind the new payment client.</p>",
+        "status": "InProgress",
+        "customStatus": null,
+        "ticketType": "Feature",
+        "team": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "board": "Main",
+        "assignees": [
+          {
+            "id": "0199a000-0000-7000-8000-000000000003",
+            "name": "Ben Builder"
+          }
+        ],
+        "closedBy": null,
+        "closedAt": null,
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006",
+        "deleted": false
+      },
+      "changes": {
+        "blockedBy": {
+          "old": null,
+          "new": "Dependency"
+        }
+      }
+    }
+  },
+  "ticket.transferred": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "ticket.transferred",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "ticket",
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "name": "Ship the checkout",
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
+      },
+      "ticket": {
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "title": "Ship the checkout",
+        "summary": "Customers can pay without an account.",
+        "description": "<p>Guest checkout behind the new payment client.</p>",
+        "status": "InProgress",
+        "customStatus": null,
+        "ticketType": "Feature",
+        "team": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "board": "Main",
+        "assignees": [
+          {
+            "id": "0199a000-0000-7000-8000-000000000003",
+            "name": "Ben Builder"
+          }
+        ],
+        "closedBy": null,
+        "closedAt": null,
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006",
+        "deleted": false
+      },
+      "changes": {
+        "team": {
+          "old": {
+            "id": "0199a000-0000-7000-8000-000000000004",
+            "name": "Checkout"
+          },
+          "new": {
+            "id": "0199a000-0000-7000-8000-000000000005",
+            "name": "Platform"
+          }
+        }
+      }
+    }
+  },
+  "ticket.rag_posted": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "ticket.rag_posted",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "ticket",
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "name": "Ship the checkout",
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
+      },
+      "ticket": {
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "title": "Ship the checkout",
+        "summary": "Customers can pay without an account.",
+        "description": "<p>Guest checkout behind the new payment client.</p>",
+        "status": "InProgress",
+        "customStatus": null,
+        "ticketType": "Feature",
+        "team": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "board": "Main",
+        "assignees": [
+          {
+            "id": "0199a000-0000-7000-8000-000000000003",
+            "name": "Ben Builder"
+          }
+        ],
+        "closedBy": null,
+        "closedAt": null,
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006",
+        "deleted": false
+      },
+      "changes": {
+        "rag": {
+          "old": null,
+          "new": "Amber"
+        }
+      }
+    }
+  },
+  "ticket.pull_request_linked": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "ticket.pull_request_linked",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "ticket",
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "name": "Ship the checkout",
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
+      },
+      "ticket": {
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "title": "Ship the checkout",
+        "summary": "Customers can pay without an account.",
+        "description": "<p>Guest checkout behind the new payment client.</p>",
+        "status": "InProgress",
+        "customStatus": null,
+        "ticketType": "Feature",
+        "team": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "board": "Main",
+        "assignees": [
+          {
+            "id": "0199a000-0000-7000-8000-000000000003",
+            "name": "Ben Builder"
+          }
+        ],
+        "closedBy": null,
+        "closedAt": null,
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006",
+        "deleted": false
+      },
+      "changes": {
+        "pullRequest": {
+          "old": "CHK-42",
+          "new": "https://github.com/example/shop/pull/7"
+        }
+      }
+    }
+  },
+  "ticket.deleted": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "ticket.deleted",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "ticket",
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "name": "Ship the checkout",
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
+      },
+      "ticket": {
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": null,
+        "title": "Ship the checkout",
+        "summary": null,
+        "status": "InProgress",
+        "customStatus": null,
+        "ticketType": "Feature",
+        "team": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "board": "Main",
+        "assignees": [
+          {
+            "id": "0199a000-0000-7000-8000-000000000003",
+            "name": "Ben Builder"
+          }
+        ],
+        "closedBy": null,
+        "closedAt": null,
+        "url": null,
+        "deleted": true
+      },
+      "changes": {
+        "title": {
+          "old": "Ship checkout",
+          "new": null
+        }
+      }
+    }
+  },
+  "ticket.entered_filter": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "ticket.entered_filter",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "system",
+        "id": null,
+        "name": null,
+        "via": null
+      },
+      "subject": {
+        "type": "ticket",
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "name": "Ship the checkout",
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
+      },
+      "ticket": {
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "title": "Ship the checkout",
+        "summary": "Customers can pay without an account.",
+        "description": "<p>Guest checkout behind the new payment client.</p>",
+        "status": "InProgress",
+        "customStatus": null,
+        "ticketType": "Feature",
+        "team": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "board": "Main",
+        "assignees": [
+          {
+            "id": "0199a000-0000-7000-8000-000000000003",
+            "name": "Ben Builder"
+          }
+        ],
+        "closedBy": null,
+        "closedAt": null,
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006",
+        "deleted": false
+      },
+      "changes": {}
+    }
+  },
+  "ticket.left_filter": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "ticket.left_filter",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "system",
+        "id": null,
+        "name": null,
+        "via": null
+      },
+      "subject": {
+        "type": "ticket",
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "name": "Ship the checkout",
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
+      },
+      "ticket": {
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "title": "Ship the checkout",
+        "summary": "Customers can pay without an account.",
+        "description": "<p>Guest checkout behind the new payment client.</p>",
+        "status": "InProgress",
+        "customStatus": null,
+        "ticketType": "Feature",
+        "team": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "board": "Main",
+        "assignees": [
+          {
+            "id": "0199a000-0000-7000-8000-000000000003",
+            "name": "Ben Builder"
+          }
+        ],
+        "closedBy": null,
+        "closedAt": null,
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006",
+        "deleted": false
+      },
+      "changes": {}
+    }
+  },
+  "comment.created": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "comment.created",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "ticket",
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "name": "Ship the checkout",
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
+      },
+      "ticket": {
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "title": "Ship the checkout",
+        "summary": "Customers can pay without an account.",
+        "description": "<p>Guest checkout behind the new payment client.</p>",
+        "status": "InProgress",
+        "customStatus": null,
+        "ticketType": "Feature",
+        "team": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "board": "Main",
+        "assignees": [
+          {
+            "id": "0199a000-0000-7000-8000-000000000003",
+            "name": "Ben Builder"
+          }
+        ],
+        "closedBy": null,
+        "closedAt": null,
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006",
+        "deleted": false
+      },
+      "comment": {
+        "id": "0199a000-0000-7000-8000-00000000000e",
+        "topic": "General",
+        "replyToCommentId": null,
+        "body": "<p>Can we ship this before the freeze?</p>",
+        "parent": {
+          "type": "ticket",
+          "id": "0199a000-0000-7000-8000-000000000006",
+          "key": "CHK-42",
+          "name": "Ship the checkout",
+          "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
+        },
+        "deleted": false
+      },
+      "changes": {}
+    }
+  },
+  "comment.edited": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "comment.edited",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "ticket",
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "name": "Ship the checkout",
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
+      },
+      "ticket": {
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "title": "Ship the checkout",
+        "summary": "Customers can pay without an account.",
+        "description": "<p>Guest checkout behind the new payment client.</p>",
+        "status": "InProgress",
+        "customStatus": null,
+        "ticketType": "Feature",
+        "team": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "board": "Main",
+        "assignees": [
+          {
+            "id": "0199a000-0000-7000-8000-000000000003",
+            "name": "Ben Builder"
+          }
+        ],
+        "closedBy": null,
+        "closedAt": null,
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006",
+        "deleted": false
+      },
+      "comment": {
+        "id": "0199a000-0000-7000-8000-00000000000e",
+        "topic": "General",
+        "replyToCommentId": null,
+        "body": "<p>Can we ship this before the freeze?</p>",
+        "parent": {
+          "type": "ticket",
+          "id": "0199a000-0000-7000-8000-000000000006",
+          "key": "CHK-42",
+          "name": "Ship the checkout",
+          "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
+        },
+        "deleted": false
+      },
+      "changes": {}
+    }
+  },
+  "comment.deleted": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "comment.deleted",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "ticket",
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "name": "Ship the checkout",
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
+      },
+      "ticket": {
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "title": "Ship the checkout",
+        "summary": "Customers can pay without an account.",
+        "description": "<p>Guest checkout behind the new payment client.</p>",
+        "status": "InProgress",
+        "customStatus": null,
+        "ticketType": "Feature",
+        "team": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "board": "Main",
+        "assignees": [
+          {
+            "id": "0199a000-0000-7000-8000-000000000003",
+            "name": "Ben Builder"
+          }
+        ],
+        "closedBy": null,
+        "closedAt": null,
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006",
+        "deleted": false
+      },
+      "comment": {
+        "id": "0199a000-0000-7000-8000-00000000000e",
+        "topic": "General",
+        "replyToCommentId": null,
+        "parent": {
+          "type": "ticket",
+          "id": "0199a000-0000-7000-8000-000000000006",
+          "key": "CHK-42",
+          "name": "Ship the checkout",
+          "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
+        },
+        "deleted": true
+      },
+      "changes": {}
+    }
+  },
+  "project.created": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "project.created",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "project",
+        "id": "0199a000-0000-7000-8000-000000000008",
+        "key": "checkout-rebuild",
+        "name": "Checkout rebuild",
+        "url": "https://app.example.com/projects/0199a000-0000-7000-8000-000000000008"
+      },
+      "project": {
+        "id": "0199a000-0000-7000-8000-000000000008",
+        "key": "checkout-rebuild",
+        "name": "Checkout rebuild",
+        "summary": "A checkout customers finish.",
+        "portfolio": {
+          "id": "0199a000-0000-7000-8000-00000000000a",
+          "name": "Growth"
+        },
+        "phase": null,
+        "start": "2026-10-05",
+        "end": "2026-12-18",
+        "rag": "Green",
+        "archived": false,
+        "url": "https://app.example.com/projects/0199a000-0000-7000-8000-000000000008",
+        "deleted": false
+      },
+      "changes": {
+        "name": {
+          "old": null,
+          "new": "Checkout rebuild"
+        }
+      }
+    }
+  },
+  "project.updated": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "project.updated",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "project",
+        "id": "0199a000-0000-7000-8000-000000000008",
+        "key": "checkout-rebuild",
+        "name": "Checkout rebuild",
+        "url": "https://app.example.com/projects/0199a000-0000-7000-8000-000000000008"
+      },
+      "project": {
+        "id": "0199a000-0000-7000-8000-000000000008",
+        "key": "checkout-rebuild",
+        "name": "Checkout rebuild",
+        "summary": "A checkout customers finish.",
+        "portfolio": {
+          "id": "0199a000-0000-7000-8000-00000000000a",
+          "name": "Growth"
+        },
+        "phase": null,
+        "start": "2026-10-05",
+        "end": "2026-12-18",
+        "rag": "Green",
+        "archived": false,
+        "url": "https://app.example.com/projects/0199a000-0000-7000-8000-000000000008",
+        "deleted": false
+      },
+      "changes": {}
+    }
+  },
+  "project.dates_changed": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "project.dates_changed",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "project",
+        "id": "0199a000-0000-7000-8000-000000000008",
+        "key": "checkout-rebuild",
+        "name": "Checkout rebuild",
+        "url": "https://app.example.com/projects/0199a000-0000-7000-8000-000000000008"
+      },
+      "project": {
+        "id": "0199a000-0000-7000-8000-000000000008",
+        "key": "checkout-rebuild",
+        "name": "Checkout rebuild",
+        "summary": "A checkout customers finish.",
+        "portfolio": {
+          "id": "0199a000-0000-7000-8000-00000000000a",
+          "name": "Growth"
+        },
+        "phase": {
+          "id": "0199a000-0000-7000-8000-000000000009",
+          "name": "Build"
+        },
+        "start": "2026-10-05",
+        "end": "2026-12-18",
+        "rag": "Green",
+        "archived": false,
+        "url": "https://app.example.com/projects/0199a000-0000-7000-8000-000000000008",
+        "deleted": false
+      },
+      "changes": {
+        "dates": {
+          "old": "Build: 2026-11-02 to 2026-11-27",
+          "new": "Build: 2026-11-02 to 2026-12-04"
+        }
+      }
+    }
+  },
+  "project.phase_added": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "project.phase_added",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "project",
+        "id": "0199a000-0000-7000-8000-000000000008",
+        "key": "checkout-rebuild",
+        "name": "Checkout rebuild",
+        "url": "https://app.example.com/projects/0199a000-0000-7000-8000-000000000008"
+      },
+      "project": {
+        "id": "0199a000-0000-7000-8000-000000000008",
+        "key": "checkout-rebuild",
+        "name": "Checkout rebuild",
+        "summary": "A checkout customers finish.",
+        "portfolio": {
+          "id": "0199a000-0000-7000-8000-00000000000a",
+          "name": "Growth"
+        },
+        "phase": {
+          "id": "0199a000-0000-7000-8000-000000000009",
+          "name": "Build"
+        },
+        "start": "2026-10-05",
+        "end": "2026-12-18",
+        "rag": "Green",
+        "archived": false,
+        "url": "https://app.example.com/projects/0199a000-0000-7000-8000-000000000008",
+        "deleted": false
+      },
+      "changes": {
+        "phase": {
+          "old": null,
+          "new": "Build"
+        }
+      }
+    }
+  },
+  "project.phase_removed": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "project.phase_removed",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "project",
+        "id": "0199a000-0000-7000-8000-000000000008",
+        "key": "checkout-rebuild",
+        "name": "Checkout rebuild",
+        "url": "https://app.example.com/projects/0199a000-0000-7000-8000-000000000008"
+      },
+      "project": {
+        "id": "0199a000-0000-7000-8000-000000000008",
+        "key": "checkout-rebuild",
+        "name": "Checkout rebuild",
+        "summary": "A checkout customers finish.",
+        "portfolio": {
+          "id": "0199a000-0000-7000-8000-00000000000a",
+          "name": "Growth"
+        },
+        "phase": {
+          "id": "0199a000-0000-7000-8000-000000000009",
+          "name": "Build"
+        },
+        "start": "2026-10-05",
+        "end": "2026-12-18",
+        "rag": "Green",
+        "archived": false,
+        "url": "https://app.example.com/projects/0199a000-0000-7000-8000-000000000008",
+        "deleted": false
+      },
+      "changes": {
+        "phase": {
+          "old": "Build",
+          "new": null
+        }
+      }
+    }
+  },
+  "project.portfolio_changed": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "project.portfolio_changed",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "project",
+        "id": "0199a000-0000-7000-8000-000000000008",
+        "key": "checkout-rebuild",
+        "name": "Checkout rebuild",
+        "url": "https://app.example.com/projects/0199a000-0000-7000-8000-000000000008"
+      },
+      "project": {
+        "id": "0199a000-0000-7000-8000-000000000008",
+        "key": "checkout-rebuild",
+        "name": "Checkout rebuild",
+        "summary": "A checkout customers finish.",
+        "portfolio": {
+          "id": "0199a000-0000-7000-8000-00000000000a",
+          "name": "Growth"
+        },
+        "phase": null,
+        "start": "2026-10-05",
+        "end": "2026-12-18",
+        "rag": "Green",
+        "archived": false,
+        "url": "https://app.example.com/projects/0199a000-0000-7000-8000-000000000008",
+        "deleted": false
+      },
+      "changes": {
+        "portfolio": {
+          "old": null,
+          "new": {
+            "id": "0199a000-0000-7000-8000-00000000000a",
+            "name": "Growth"
+          }
+        }
+      }
+    }
+  },
+  "project.rag_posted": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "project.rag_posted",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "project",
+        "id": "0199a000-0000-7000-8000-000000000008",
+        "key": "checkout-rebuild",
+        "name": "Checkout rebuild",
+        "url": "https://app.example.com/projects/0199a000-0000-7000-8000-000000000008"
+      },
+      "project": {
+        "id": "0199a000-0000-7000-8000-000000000008",
+        "key": "checkout-rebuild",
+        "name": "Checkout rebuild",
+        "summary": "A checkout customers finish.",
+        "portfolio": {
+          "id": "0199a000-0000-7000-8000-00000000000a",
+          "name": "Growth"
+        },
+        "phase": null,
+        "start": "2026-10-05",
+        "end": "2026-12-18",
+        "rag": "Green",
+        "archived": false,
+        "url": "https://app.example.com/projects/0199a000-0000-7000-8000-000000000008",
+        "deleted": false
+      },
+      "changes": {
+        "rag": {
+          "old": null,
+          "new": "Amber"
+        }
+      }
+    }
+  },
+  "portfolio.created": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "portfolio.created",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "portfolio",
+        "id": "0199a000-0000-7000-8000-00000000000a",
+        "key": "growth",
+        "name": "Growth",
+        "url": "https://app.example.com/portfolios/0199a000-0000-7000-8000-00000000000a"
+      },
+      "portfolio": {
+        "id": "0199a000-0000-7000-8000-00000000000a",
+        "key": "growth",
+        "name": "Growth",
+        "archived": false,
+        "url": "https://app.example.com/portfolios/0199a000-0000-7000-8000-00000000000a"
+      },
+      "changes": {
+        "name": {
+          "old": null,
+          "new": "Checkout rebuild"
+        }
+      }
+    }
+  },
+  "portfolio.updated": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "portfolio.updated",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "portfolio",
+        "id": "0199a000-0000-7000-8000-00000000000a",
+        "key": "growth",
+        "name": "Growth",
+        "url": "https://app.example.com/portfolios/0199a000-0000-7000-8000-00000000000a"
+      },
+      "portfolio": {
+        "id": "0199a000-0000-7000-8000-00000000000a",
+        "key": "growth",
+        "name": "Growth",
+        "archived": false,
+        "url": "https://app.example.com/portfolios/0199a000-0000-7000-8000-00000000000a"
+      },
+      "changes": {
+        "name": {
+          "old": null,
+          "new": "Checkout rebuild"
+        }
+      }
+    }
+  },
+  "release.created": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "release.created",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "release",
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "release": {
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "status": "Planned",
+        "targetDate": "2026-11-20",
+        "ownerTeam": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "changes": {
+        "name": {
+          "old": null,
+          "new": "Checkout rebuild"
+        }
+      }
+    }
+  },
+  "release.status_changed": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "release.status_changed",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "release",
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "release": {
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "status": "Planned",
+        "targetDate": "2026-11-20",
+        "ownerTeam": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "changes": {
+        "status": {
+          "old": "Backlog",
+          "new": "InProgress"
+        }
+      }
+    }
+  },
+  "release.milestone_reached": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "release.milestone_reached",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "release",
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "release": {
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "status": "Planned",
+        "targetDate": "2026-11-20",
+        "ownerTeam": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "milestone": {
+        "id": "0199a000-0000-7000-8000-00000000000c",
+        "name": "Code freeze",
+        "date": "2026-11-13"
+      },
+      "changes": {
+        "milestone": {
+          "old": null,
+          "new": "Code freeze · 2026-11-13"
+        }
+      }
+    }
+  },
+  "release.go_no_go_recorded": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "release.go_no_go_recorded",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "release",
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "release": {
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "status": "Planned",
+        "targetDate": "2026-11-20",
+        "ownerTeam": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "changes": {
+        "goNoGo": {
+          "old": "Ready",
+          "new": "Go"
+        }
+      }
+    }
+  },
+  "release.deployment_recorded": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "release.deployment_recorded",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "release",
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "release": {
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "status": "Planned",
+        "targetDate": "2026-11-20",
+        "ownerTeam": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "changes": {
+        "deployment": {
+          "old": null,
+          "new": "production: Success"
+        }
+      }
+    }
+  },
+  "release.notes_published": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "release.notes_published",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "release",
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "release": {
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "status": "Planned",
+        "targetDate": "2026-11-20",
+        "ownerTeam": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "changes": {
+        "notes": {
+          "old": null,
+          "new": "Checkout 3.2 release notes"
+        }
+      }
+    }
+  },
+  "release.scope_added": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "release.scope_added",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "release",
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "ticket": {
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "title": "Ship the checkout",
+        "summary": "Customers can pay without an account.",
+        "description": "<p>Guest checkout behind the new payment client.</p>",
+        "status": "InProgress",
+        "customStatus": null,
+        "ticketType": "Feature",
+        "team": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "board": "Main",
+        "assignees": [
+          {
+            "id": "0199a000-0000-7000-8000-000000000003",
+            "name": "Ben Builder"
+          }
+        ],
+        "closedBy": null,
+        "closedAt": null,
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006",
+        "deleted": false
+      },
+      "release": {
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "status": "Planned",
+        "targetDate": "2026-11-20",
+        "ownerTeam": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "changes": {
+        "scope": {
+          "old": null,
+          "new": "Committed"
+        }
+      }
+    }
+  },
+  "release.scope_removed": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "release.scope_removed",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "release",
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "ticket": {
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "title": "Ship the checkout",
+        "summary": "Customers can pay without an account.",
+        "description": "<p>Guest checkout behind the new payment client.</p>",
+        "status": "InProgress",
+        "customStatus": null,
+        "ticketType": "Feature",
+        "team": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "board": "Main",
+        "assignees": [
+          {
+            "id": "0199a000-0000-7000-8000-000000000003",
+            "name": "Ben Builder"
+          }
+        ],
+        "closedBy": null,
+        "closedAt": null,
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006",
+        "deleted": false
+      },
+      "release": {
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "status": "Planned",
+        "targetDate": "2026-11-20",
+        "ownerTeam": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "changes": {
+        "scope": {
+          "old": "Committed",
+          "new": null
+        }
+      }
+    }
+  },
+  "release.deployment_planned": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "release.deployment_planned",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "release",
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "release": {
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "status": "Planned",
+        "targetDate": "2026-11-20",
+        "ownerTeam": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "changes": {
+        "plannedDeployment": {
+          "old": null,
+          "new": "Payments API to Production (1, 5, 10, 50, 100%)"
+        }
+      }
+    }
+  },
+  "release.deployment_plan_changed": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "release.deployment_plan_changed",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "release",
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "release": {
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "status": "Planned",
+        "targetDate": "2026-11-20",
+        "ownerTeam": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "changes": {
+        "plannedDeployment": {
+          "old": "Payments API to Production (1, 10, 100%)",
+          "new": "Payments API to Production (1, 5, 10, 50, 100%)"
+        }
+      }
+    }
+  },
+  "release.waves_moved": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "release.waves_moved",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "release",
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "release": {
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "status": "Planned",
+        "targetDate": "2026-11-20",
+        "ownerTeam": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "changes": {
+        "waves": {
+          "old": null,
+          "new": "3 waves 1 working day later: Fraud scoring flags too much"
+        }
+      }
+    }
+  },
+  "release.wave_call_opened": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "release.wave_call_opened",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "release",
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "release": {
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "status": "Planned",
+        "targetDate": "2026-11-20",
+        "ownerTeam": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "changes": {
+        "waveCall": {
+          "old": null,
+          "new": "the 1% wave of Payments API to Production"
+        }
+      }
+    }
+  },
+  "release.wave_call_due": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "release.wave_call_due",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "release",
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "release": {
+        "id": "0199a000-0000-7000-8000-00000000000b",
+        "key": "checkout-3-2",
+        "name": "Checkout 3.2",
+        "status": "Planned",
+        "targetDate": "2026-11-20",
+        "ownerTeam": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "url": "https://app.example.com/releases/0199a000-0000-7000-8000-00000000000b"
+      },
+      "changes": {
+        "waveCall": {
+          "old": null,
+          "new": "Due tomorrow: the 1% wave of Payments API to Production"
+        }
+      }
+    }
+  },
+  "decision.reply_added": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "decision.reply_added",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "decision",
+        "id": "0199a000-0000-7000-8000-00000000000d",
+        "key": null,
+        "name": "Which payment provider",
+        "url": "https://app.example.com/decisions/0199a000-0000-7000-8000-00000000000d"
+      },
+      "decision": {
+        "id": "0199a000-0000-7000-8000-00000000000d",
+        "title": "Which payment provider",
+        "result": "Pending",
+        "concludedAt": null,
+        "url": "https://app.example.com/decisions/0199a000-0000-7000-8000-00000000000d"
+      },
+      "changes": {
+        "reply": {
+          "old": null,
+          "new": "Agree"
+        }
+      }
+    }
+  },
+  "decision.concluded": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "decision.concluded",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "decision",
+        "id": "0199a000-0000-7000-8000-00000000000d",
+        "key": null,
+        "name": "Which payment provider",
+        "url": "https://app.example.com/decisions/0199a000-0000-7000-8000-00000000000d"
+      },
+      "decision": {
+        "id": "0199a000-0000-7000-8000-00000000000d",
+        "title": "Which payment provider",
+        "result": "Decided",
+        "concludedAt": "2026-10-30T09:00:00Z",
+        "url": "https://app.example.com/decisions/0199a000-0000-7000-8000-00000000000d"
+      },
+      "changes": {
+        "result": {
+          "old": "Pending",
+          "new": "Decided"
+        }
+      }
+    }
+  },
+  "approval.step_submitted": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "approval.step_submitted",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "approval",
+        "id": "0199a000-0000-7000-8000-00000000000f",
+        "key": null,
+        "name": "Loyalty programme",
+        "url": "https://app.example.com/proposals/0199a000-0000-7000-8000-00000000000f"
+      },
+      "approval": {
+        "id": "0199a000-0000-7000-8000-00000000000f",
+        "title": "Loyalty programme",
+        "targetType": "Project",
+        "status": "InReview",
+        "step": {
+          "id": "0199a000-0000-7000-8000-000000000010",
+          "name": "Budget sign off",
+          "status": "Submitted"
+        },
+        "note": null,
+        "createdEntity": null,
+        "url": "https://app.example.com/proposals/0199a000-0000-7000-8000-00000000000f"
+      },
+      "changes": {}
+    }
+  },
+  "approval.step_approved": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "approval.step_approved",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "approval",
+        "id": "0199a000-0000-7000-8000-00000000000f",
+        "key": null,
+        "name": "Loyalty programme",
+        "url": "https://app.example.com/proposals/0199a000-0000-7000-8000-00000000000f"
+      },
+      "approval": {
+        "id": "0199a000-0000-7000-8000-00000000000f",
+        "title": "Loyalty programme",
+        "targetType": "Project",
+        "status": "InReview",
+        "step": {
+          "id": "0199a000-0000-7000-8000-000000000010",
+          "name": "Budget sign off",
+          "status": "Approved"
+        },
+        "note": null,
+        "createdEntity": null,
+        "url": "https://app.example.com/proposals/0199a000-0000-7000-8000-00000000000f"
+      },
+      "changes": {}
+    }
+  },
+  "approval.changes_requested": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "approval.changes_requested",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "approval",
+        "id": "0199a000-0000-7000-8000-00000000000f",
+        "key": null,
+        "name": "Loyalty programme",
+        "url": "https://app.example.com/proposals/0199a000-0000-7000-8000-00000000000f"
+      },
+      "approval": {
+        "id": "0199a000-0000-7000-8000-00000000000f",
+        "title": "Loyalty programme",
+        "targetType": "Project",
+        "status": "InReview",
+        "step": {
+          "id": "0199a000-0000-7000-8000-000000000010",
+          "name": "Budget sign off",
+          "status": "ChangesRequested"
+        },
+        "note": "The budget needs a second quote.",
+        "createdEntity": null,
+        "url": "https://app.example.com/proposals/0199a000-0000-7000-8000-00000000000f"
+      },
+      "changes": {}
+    }
+  },
+  "approval.rejected": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "approval.rejected",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "approval",
+        "id": "0199a000-0000-7000-8000-00000000000f",
+        "key": null,
+        "name": "Loyalty programme",
+        "url": "https://app.example.com/proposals/0199a000-0000-7000-8000-00000000000f"
+      },
+      "approval": {
+        "id": "0199a000-0000-7000-8000-00000000000f",
+        "title": "Loyalty programme",
+        "targetType": "Project",
+        "status": "Rejected",
+        "step": {
+          "id": "0199a000-0000-7000-8000-000000000010",
+          "name": "Budget sign off",
+          "status": "Submitted"
+        },
+        "note": "The budget needs a second quote.",
+        "createdEntity": null,
+        "url": "https://app.example.com/proposals/0199a000-0000-7000-8000-00000000000f"
+      },
+      "changes": {}
+    }
+  },
+  "approval.completed": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "approval.completed",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "approval",
+        "id": "0199a000-0000-7000-8000-00000000000f",
+        "key": null,
+        "name": "Loyalty programme",
+        "url": "https://app.example.com/proposals/0199a000-0000-7000-8000-00000000000f"
+      },
+      "approval": {
+        "id": "0199a000-0000-7000-8000-00000000000f",
+        "title": "Loyalty programme",
+        "targetType": "Project",
+        "status": "Approved",
+        "step": {
+          "id": "0199a000-0000-7000-8000-000000000010",
+          "name": "Budget sign off",
+          "status": "Approved"
+        },
+        "note": null,
+        "createdEntity": {
+          "type": "Project",
+          "id": "0199a000-0000-7000-8000-000000000008"
+        },
+        "url": "https://app.example.com/proposals/0199a000-0000-7000-8000-00000000000f"
+      },
+      "changes": {}
+    }
+  },
+  "transfer.created": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "transfer.created",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "ticket",
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "name": "Ship the checkout",
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
+      },
+      "ticket": {
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "title": "Ship the checkout",
+        "summary": "Customers can pay without an account.",
+        "description": "<p>Guest checkout behind the new payment client.</p>",
+        "status": "InProgress",
+        "customStatus": null,
+        "ticketType": "Feature",
+        "team": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "board": "Main",
+        "assignees": [
+          {
+            "id": "0199a000-0000-7000-8000-000000000003",
+            "name": "Ben Builder"
+          }
+        ],
+        "closedBy": null,
+        "closedAt": null,
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006",
+        "deleted": false
+      },
+      "workExchange": {
+        "kind": "transfer",
+        "id": "0199a000-0000-7000-8000-000000000011",
+        "fromTeam": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "toTeam": {
+          "id": "0199a000-0000-7000-8000-000000000005",
+          "name": "Platform"
+        },
+        "project": null,
+        "answer": null,
+        "notes": null,
+        "operations": false
+      },
+      "changes": {}
+    }
+  },
+  "transfer.answered": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "transfer.answered",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "ticket",
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "name": "Ship the checkout",
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
+      },
+      "ticket": {
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "title": "Ship the checkout",
+        "summary": "Customers can pay without an account.",
+        "description": "<p>Guest checkout behind the new payment client.</p>",
+        "status": "InProgress",
+        "customStatus": null,
+        "ticketType": "Feature",
+        "team": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "board": "Main",
+        "assignees": [
+          {
+            "id": "0199a000-0000-7000-8000-000000000003",
+            "name": "Ben Builder"
+          }
+        ],
+        "closedBy": null,
+        "closedAt": null,
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006",
+        "deleted": false
+      },
+      "workExchange": {
+        "kind": "transfer",
+        "id": "0199a000-0000-7000-8000-000000000011",
+        "fromTeam": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "toTeam": {
+          "id": "0199a000-0000-7000-8000-000000000005",
+          "name": "Platform"
+        },
+        "project": null,
+        "answer": "Accepted",
+        "notes": "Taking it this cycle.",
+        "operations": false
+      },
+      "changes": {
+        "answer": {
+          "old": null,
+          "new": "Accepted"
+        }
+      }
+    }
+  },
+  "planning_request.created": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "planning_request.created",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "ticket",
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "name": "Ship the checkout",
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
+      },
+      "ticket": {
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "title": "Ship the checkout",
+        "summary": "Customers can pay without an account.",
+        "description": "<p>Guest checkout behind the new payment client.</p>",
+        "status": "InProgress",
+        "customStatus": null,
+        "ticketType": "Feature",
+        "team": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "board": "Main",
+        "assignees": [
+          {
+            "id": "0199a000-0000-7000-8000-000000000003",
+            "name": "Ben Builder"
+          }
+        ],
+        "closedBy": null,
+        "closedAt": null,
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006",
+        "deleted": false
+      },
+      "workExchange": {
+        "kind": "planningRequest",
+        "id": "0199a000-0000-7000-8000-000000000011",
+        "fromTeam": null,
+        "toTeam": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "project": {
+          "id": "0199a000-0000-7000-8000-000000000008",
+          "name": "Checkout rebuild"
+        },
+        "answer": null,
+        "notes": null,
+        "operations": null
+      },
+      "changes": {}
+    }
+  },
+  "planning_request.answered": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "planning_request.answered",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "ticket",
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "name": "Ship the checkout",
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
+      },
+      "ticket": {
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "title": "Ship the checkout",
+        "summary": "Customers can pay without an account.",
+        "description": "<p>Guest checkout behind the new payment client.</p>",
+        "status": "InProgress",
+        "customStatus": null,
+        "ticketType": "Feature",
+        "team": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "board": "Main",
+        "assignees": [
+          {
+            "id": "0199a000-0000-7000-8000-000000000003",
+            "name": "Ben Builder"
+          }
+        ],
+        "closedBy": null,
+        "closedAt": null,
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006",
+        "deleted": false
+      },
+      "workExchange": {
+        "kind": "planningRequest",
+        "id": "0199a000-0000-7000-8000-000000000011",
+        "fromTeam": null,
+        "toTeam": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "project": {
+          "id": "0199a000-0000-7000-8000-000000000008",
+          "name": "Checkout rebuild"
+        },
+        "answer": "Accepted",
+        "notes": "Taking it this cycle.",
+        "operations": null
+      },
+      "changes": {
+        "answer": {
+          "old": null,
+          "new": "Accepted"
+        }
+      }
+    }
+  },
+  "project_team_request.created": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "project_team_request.created",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "project",
+        "id": "0199a000-0000-7000-8000-000000000008",
+        "key": "checkout-rebuild",
+        "name": "Checkout rebuild",
+        "url": "https://app.example.com/projects/0199a000-0000-7000-8000-000000000008"
+      },
+      "project": {
+        "id": "0199a000-0000-7000-8000-000000000008",
+        "key": "checkout-rebuild",
+        "name": "Checkout rebuild",
+        "summary": "A checkout customers finish.",
+        "portfolio": {
+          "id": "0199a000-0000-7000-8000-00000000000a",
+          "name": "Growth"
+        },
+        "phase": null,
+        "start": "2026-10-05",
+        "end": "2026-12-18",
+        "rag": "Green",
+        "archived": false,
+        "url": "https://app.example.com/projects/0199a000-0000-7000-8000-000000000008",
+        "deleted": false
+      },
+      "workExchange": {
+        "kind": "projectTeamRequest",
+        "id": "0199a000-0000-7000-8000-000000000011",
+        "fromTeam": null,
+        "toTeam": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "project": {
+          "id": "0199a000-0000-7000-8000-000000000008",
+          "name": "Checkout rebuild"
+        },
+        "answer": null,
+        "notes": null,
+        "operations": null
+      },
+      "changes": {}
+    }
+  },
+  "project_team_request.answered": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "project_team_request.answered",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "project",
+        "id": "0199a000-0000-7000-8000-000000000008",
+        "key": "checkout-rebuild",
+        "name": "Checkout rebuild",
+        "url": "https://app.example.com/projects/0199a000-0000-7000-8000-000000000008"
+      },
+      "project": {
+        "id": "0199a000-0000-7000-8000-000000000008",
+        "key": "checkout-rebuild",
+        "name": "Checkout rebuild",
+        "summary": "A checkout customers finish.",
+        "portfolio": {
+          "id": "0199a000-0000-7000-8000-00000000000a",
+          "name": "Growth"
+        },
+        "phase": null,
+        "start": "2026-10-05",
+        "end": "2026-12-18",
+        "rag": "Green",
+        "archived": false,
+        "url": "https://app.example.com/projects/0199a000-0000-7000-8000-000000000008",
+        "deleted": false
+      },
+      "workExchange": {
+        "kind": "projectTeamRequest",
+        "id": "0199a000-0000-7000-8000-000000000011",
+        "fromTeam": null,
+        "toTeam": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "project": {
+          "id": "0199a000-0000-7000-8000-000000000008",
+          "name": "Checkout rebuild"
+        },
+        "answer": "Completed",
+        "notes": "We can start in the next cycle.",
+        "operations": null
+      },
+      "changes": {
+        "answer": {
+          "old": null,
+          "new": "Completed"
+        }
+      }
+    }
+  },
+  "dependency.added": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "dependency.added",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "ticket",
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "name": "Ship the checkout",
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
+      },
+      "ticket": {
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "title": "Ship the checkout",
+        "summary": "Customers can pay without an account.",
+        "description": "<p>Guest checkout behind the new payment client.</p>",
+        "status": "InProgress",
+        "customStatus": null,
+        "ticketType": "Feature",
+        "team": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "board": "Main",
+        "assignees": [
+          {
+            "id": "0199a000-0000-7000-8000-000000000003",
+            "name": "Ben Builder"
+          }
+        ],
+        "closedBy": null,
+        "closedAt": null,
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006",
+        "deleted": false
+      },
+      "dependency": {
+        "id": "0199a000-0000-7000-8000-000000000012",
+        "type": "Finish",
+        "dependsOn": {
+          "id": "0199a000-0000-7000-8000-000000000007",
+          "key": "PLT-7",
+          "title": "Upgrade the payment client",
+          "team": {
+            "id": "0199a000-0000-7000-8000-000000000005",
+            "name": "Platform"
+          }
+        }
+      },
+      "changes": {
+        "dependencyType": {
+          "old": null,
+          "new": "Finish"
+        }
+      }
+    }
+  },
+  "dependency.resolved": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "dependency.resolved",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "ticket",
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "name": "Ship the checkout",
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
+      },
+      "ticket": {
+        "id": "0199a000-0000-7000-8000-000000000006",
+        "key": "CHK-42",
+        "title": "Ship the checkout",
+        "summary": "Customers can pay without an account.",
+        "description": "<p>Guest checkout behind the new payment client.</p>",
+        "status": "InProgress",
+        "customStatus": null,
+        "ticketType": "Feature",
+        "team": {
+          "id": "0199a000-0000-7000-8000-000000000004",
+          "name": "Checkout"
+        },
+        "board": "Main",
+        "assignees": [
+          {
+            "id": "0199a000-0000-7000-8000-000000000003",
+            "name": "Ben Builder"
+          }
+        ],
+        "closedBy": null,
+        "closedAt": null,
+        "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006",
+        "deleted": false
+      },
+      "dependency": {
+        "id": "0199a000-0000-7000-8000-000000000012",
+        "type": null,
+        "dependsOn": {
+          "id": "0199a000-0000-7000-8000-000000000007",
+          "key": "PLT-7",
+          "title": "Upgrade the payment client",
+          "team": {
+            "id": "0199a000-0000-7000-8000-000000000005",
+            "name": "Platform"
+          }
+        }
+      },
+      "changes": {}
+    }
+  },
+  "product.component_added": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "product.component_added",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "product",
+        "id": "0199a000-0000-7000-8000-000000000013",
+        "key": "shop",
+        "name": "Shop",
+        "url": "https://app.example.com/products/0199a000-0000-7000-8000-000000000013"
+      },
+      "product": {
+        "id": "0199a000-0000-7000-8000-000000000013",
+        "key": "shop",
+        "name": "Shop",
+        "component": {
+          "id": "0199a000-0000-7000-8000-000000000014",
+          "name": "Guest checkout",
+          "type": "Feature"
+        },
+        "proposal": null,
+        "url": "https://app.example.com/products/0199a000-0000-7000-8000-000000000013"
+      },
+      "changes": {}
+    }
+  },
+  "product.component_changed": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "product.component_changed",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "product",
+        "id": "0199a000-0000-7000-8000-000000000013",
+        "key": "shop",
+        "name": "Shop",
+        "url": "https://app.example.com/products/0199a000-0000-7000-8000-000000000013"
+      },
+      "product": {
+        "id": "0199a000-0000-7000-8000-000000000013",
+        "key": "shop",
+        "name": "Shop",
+        "component": {
+          "id": "0199a000-0000-7000-8000-000000000014",
+          "name": "Guest checkout",
+          "type": "Feature"
+        },
+        "proposal": null,
+        "url": "https://app.example.com/products/0199a000-0000-7000-8000-000000000013"
+      },
+      "changes": {
+        "fields": {
+          "old": null,
+          "new": "Name, Information"
+        }
+      }
+    }
+  },
+  "product.component_removed": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "product.component_removed",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "product",
+        "id": "0199a000-0000-7000-8000-000000000013",
+        "key": "shop",
+        "name": "Shop",
+        "url": "https://app.example.com/products/0199a000-0000-7000-8000-000000000013"
+      },
+      "product": {
+        "id": "0199a000-0000-7000-8000-000000000013",
+        "key": "shop",
+        "name": "Shop",
+        "component": {
+          "id": "0199a000-0000-7000-8000-000000000014",
+          "name": "Guest checkout",
+          "type": "Feature"
+        },
+        "proposal": null,
+        "url": "https://app.example.com/products/0199a000-0000-7000-8000-000000000013"
+      },
+      "changes": {}
+    }
+  },
+  "product.proposal_status_changed": {
+    "id": "evt_0199a000000070008000000000000016",
+    "type": "product.proposal_status_changed",
+    "schemaVersion": 3,
+    "timestamp": "2026-10-30T09:00:00Z",
+    "companyId": "0199a000-0000-7000-8000-000000000001",
+    "sample": true,
+    "data": {
+      "actor": {
+        "type": "person",
+        "id": "0199a000-0000-7000-8000-000000000002",
+        "name": "Ada Admin",
+        "via": null
+      },
+      "subject": {
+        "type": "product",
+        "id": "0199a000-0000-7000-8000-000000000013",
+        "key": "shop",
+        "name": "Shop",
+        "url": "https://app.example.com/products/0199a000-0000-7000-8000-000000000013"
+      },
+      "product": {
+        "id": "0199a000-0000-7000-8000-000000000013",
+        "key": "shop",
+        "name": "Shop",
+        "component": null,
+        "proposal": {
+          "id": "0199a000-0000-7000-8000-000000000015",
+          "name": "Faster checkout"
+        },
+        "url": "https://app.example.com/products/0199a000-0000-7000-8000-000000000013"
+      },
+      "changes": {
+        "status": {
+          "old": "Backlog",
+          "new": "InProgress"
+        }
+      }
+    }
+  }
+}

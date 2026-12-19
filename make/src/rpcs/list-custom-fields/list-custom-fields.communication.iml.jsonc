@@ -1,0 +1,15 @@
+{
+	"url": "/teams/{{parameters.team}}/custom-fields",
+	"method": "GET",
+	"qs": {
+		"ticketType": "{{parameters.ticketType}}",
+		"subType": "{{ifempty(parameters.subType, undefined)}}"
+	},
+	"response": {
+		"iterate": "{{body.items}}",
+		"output": {
+			"label": "{{item.name}}{{if(item.isRequired, ' (required)', emptystring)}}",
+			"value": "{{item.id}}"
+		}
+	}
+}

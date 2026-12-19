@@ -1,0 +1,28 @@
+[
+	{
+		"url": "/tickets/{{parameters.ticket}}",
+		"method": "GET",
+		"response": {
+			"temp": {
+				"team": "{{body.teamId}}",
+				"ticketType": "{{ifempty(parameters.ticketType, body.ticketType)}}",
+				"subType": "{{if(parameters.ticketType, parameters.subType, body.subType)}}"
+			}
+		}
+	},
+	{
+		"url": "/teams/{{temp.team}}/custom-fields",
+		"method": "GET",
+		"qs": {
+			"ticketType": "{{temp.ticketType}}",
+			"subType": "{{ifempty(temp.subType, undefined)}}"
+		},
+		"response": {
+			"iterate": "{{body.items}}",
+			"output": {
+				"label": "{{item.name}}{{if(item.isRequired, ' (required)', emptystring)}}",
+				"value": "{{item.id}}"
+			}
+		}
+	}
+]

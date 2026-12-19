@@ -1,0 +1,119 @@
+[
+	{
+		"name": "events",
+		"type": "select",
+		"label": "Webhook events",
+		"help": "The webhook events that start the scenario.",
+		"multiple": true,
+		"required": true,
+		"default": [
+			"transfer.created",
+			"transfer.answered",
+			"planning_request.created",
+			"planning_request.answered",
+			"project_team_request.created",
+			"project_team_request.answered"
+		],
+		"validate": {
+			"minItems": 1
+		},
+		"options": [
+			{
+				"label": "Transfer requested",
+				"value": "transfer.created",
+				"description": "A team asked another team to take a ticket."
+			},
+			{
+				"label": "Transfer answered",
+				"value": "transfer.answered",
+				"description": "A team answered a transfer request."
+			},
+			{
+				"label": "Planning request made",
+				"value": "planning_request.created",
+				"description": "A team was asked to plan a ticket."
+			},
+			{
+				"label": "Planning request answered",
+				"value": "planning_request.answered",
+				"description": "A team accepted or declined a planning request."
+			},
+			{
+				"label": "Project to team request made",
+				"value": "project_team_request.created",
+				"description": "A project asked a team for work."
+			},
+			{
+				"label": "Project to team request answered",
+				"value": "project_team_request.answered",
+				"description": "A team answered a project's request."
+			}
+		]
+	},
+	{
+		"name": "belongsTo",
+		"type": "select",
+		"label": "Belongs to",
+		"help": "Choose Company for webhook events about the whole company. Making one for the company needs Manage webhooks in Cleo Board, and one for a team, project or org unit needs the right to edit it.",
+		"default": "company",
+		"options": [
+			{
+				"label": "Company",
+				"value": "company"
+			},
+			{
+				"label": "Team",
+				"value": "team",
+				"nested": [
+					{
+						"name": "team",
+						"type": "select",
+						"label": "Team",
+						"required": true,
+						"options": "rpc://listTeams"
+					}
+				]
+			},
+			{
+				"label": "Project",
+				"value": "project",
+				"nested": [
+					{
+						"name": "project",
+						"type": "select",
+						"label": "Project",
+						"required": true,
+						"options": "rpc://listProjects"
+					}
+				]
+			},
+			{
+				"label": "Org unit",
+				"value": "orgUnit",
+				"nested": [
+					{
+						"name": "orgUnit",
+						"type": "text",
+						"label": "Org unit",
+						"required": true,
+						"help": "The org unit's slug, such as `payments`."
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "includeDescription",
+		"type": "boolean",
+		"label": "Include ticket descriptions",
+		"help": "Send a ticket's description in webhook events too.",
+		"default": false
+	},
+	{
+		"name": "includeCommentText",
+		"type": "boolean",
+		"label": "Include comment text",
+		"help": "Send a comment's text in webhook events too.",
+		"default": false
+	}
+]
