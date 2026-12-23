@@ -102,7 +102,7 @@ Executions, Value Is New, deduped on `{{ $json.id }}`.
 
 ### Cleo Board
 
-One action node with the Ticket resource:
+One action node with the Ticket, Person and Team resources. Ticket:
 
 | Operation | Call | Gives back |
 |---|---|---|
@@ -110,7 +110,12 @@ One action node with the Ticket resource:
 | Update | `PATCH /tickets/{ticket}` | The ticket |
 | Move | `POST /tickets/{ticket}/move` | The ticket |
 | Add Comment | `POST /tickets/{ticket}/comments` | The comment |
+| Add Sub Ticket | `POST /tickets/{ticket}/sub-tickets` | The sub ticket |
 | Find | `GET /tickets/{ticket}` | The ticket, or no items when no ticket has that ticket key or id |
+| Find by Text | `GET /tickets?search=` | The tickets whose title, summary or ticket key holds the text, the newest change first |
+
+Person has **Find by Email** (`GET /people?email=`), which needs View accounts in Cleo Board, and Team has **Find**
+(`GET /teams?search=`), by name or key. Both give no items when nothing matches.
 
 - **Create** takes a team, title, ticket type, sub-type (shown for Product Quality, Feature and Technical), and
   optionally a summary, description (HTML), assignees (a list from `GET /people`) and custom fields.
@@ -178,6 +183,12 @@ refresh an OAuth2 token: it refreshes only when a call throws a 401.
   options. Each custom field's description in the list says the same.
 - **Ticket type defaults to Investigation,** because an n8n list needs a default.
 
+## Workflow templates
+
+`templates/` holds three whole workflows to import: form to ticket, completed ticket to sheet and shipped release to
+email. They are not in the npm package. `test/templates.test.ts` checks them against the nodes and n8n's template rules,
+and `../docs/templates.md` says how to submit them.
+
 ## Build and test
 
 Needs Node 22 or later.
@@ -238,17 +249,19 @@ A person does this, with the Cleo Board accounts on npm and GitHub. Nothing here
    `repository.directory` set to `n8n`, and `support@cleoboard.com` as the author's email. The credentials'
    `documentationUrl` and the two `*.node.json` files link to this README in that repository.
 2. n8n verifies only packages published from GitHub Actions with npm provenance, from a public repository whose
-   address matches the package's `repository`. `npx n8n-node release --init-workflow` writes n8n's publish workflow,
-   but into `n8n/.github/workflows/publish.yml`, where GitHub never looks. Move it to `.github/workflows/` in the
-   repo's root, run its install and release steps in `n8n/`, and narrow its tag filter (it starts on any `*.*.*` tag,
-   which the Zapier and Make apps' tags would match too). Then on npmjs.com add the workflow as a trusted publisher
-   for `n8n-nodes-cleoboard`, or give the repo an `NPM_TOKEN` secret.
+   address matches the package's `repository`. `.github/workflows/publish-n8n.yml` in the repo's root does that, in the
+   GitHub environment `npm`, when a tag such as `n8n-0.2.0` is pushed. On npmjs.com the package names it as a trusted
+   publisher: owner `Cleo-Board`, repository `Integrations`, workflow `publish-n8n.yml`, environment `npm`, with direct
+   `npm publish` allowed. npm sets that on a package that exists, so the first publish uses an `NPM_TOKEN` secret on the
+   environment instead. Delete the token once the trusted publisher is added, then publish again within two days, or
+   the trusted publisher expires.
 3. Run `npm test`, then `npm run release` on `main`, clean and pushed, with a `GITHUB_TOKEN` that can make a GitHub
    release. It lints, builds, asks for the version, writes `CHANGELOG.md`, then commits, tags and pushes, and the tag
    starts the workflow, which publishes with provenance. A plain `npm publish` is refused by `prepublishOnly`.
 4. Submit the package for verification on the n8n Creator Portal (<https://creators.n8n.io/nodes>). The listing links
    to the public API section of the Information Center and asks for the Read, Write and Webhooks scopes. n8n's review
    can take some weeks.
+5. Submit the workflow templates, one at a time, as `../docs/templates.md` sets out.
 
 ## Still to decide
 

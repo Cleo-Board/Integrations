@@ -1,8 +1,10 @@
 // Every word a person reads in Make (labels, help, descriptions, options, errors, the app's readme) uses Cleo Board's
 // glossary: sentence case, no long dashes, no semicolons, and never the words the glossary puts aside.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { test } from 'node:test';
-import { codeFiles, eachParam, isOauthCommunication, manifest, parameterLists, readCode, readText } from './helpers.mjs';
+import { appDir, codeFiles, eachParam, isOauthCommunication, manifest, parameterLists, readCode, readText } from './helpers.mjs';
 
 // A ticket is never an issue or a task, and a workflow status is never a state or a stage. Cleo Board has cycles,
 // not sprints, and people, not users.
@@ -91,7 +93,10 @@ test('the words are collected from every kind of visible text', () => {
 });
 
 test('no glossary word is put aside: issue, task, state, stage, sprint or user', () => {
-  const found = texts.filter(t => BANNED.test(t.text)).map(t => `${t.where}: ${t.text.match(BANNED)[0]}`);
+  // Task is the name of a sub ticket type, so it may be an option and be named as the one used when none is picked.
+  const subTicketType = t =>
+    t.where.includes('add-sub-ticket') && t.where.endsWith('subTicketType') && (t.text === 'Task' || t.text === 'What kind of small work it is. Task when empty.');
+  const found = texts.filter(t => BANNED.test(t.text) && !subTicketType(t)).map(t => `${t.where}: ${t.text.match(BANNED)[0]}`);
   assert.deepEqual(found, []);
 });
 
@@ -125,4 +130,14 @@ test('help text and descriptions are sentences that end with a full stop', () =>
     if (!/[.]$/.test(module.description)) found.push(`module ${id}`);
   }
   assert.deepEqual(found, []);
+});
+
+test('the setup page and the readme name every module, as Make shows it', () => {
+  const page = readFileSync(join(appDir, '..', '..', 'docs', 'make-setup.html'), 'utf8');
+  const readme = readText(manifest.generalCodeFiles.readme).replace(/\s+/g, ' ');
+  const cells = [...page.matchAll(/<tr><td>((?:Watch|Get|Create|Update|Move|Add|Search|Make) [^<]*)<\/td>/g)];
+  const listed = cells.flatMap(([, cell]) => cell.split(/, | and (?=Watch )/));
+  const labels = Object.values(manifest.components.module).map(m => m.label);
+  assert.deepEqual([...listed].sort(), [...labels].sort());
+  for (const label of labels) assert.ok(readme.includes(`**${label}**`), `the readme leaves out ${label}`);
 });

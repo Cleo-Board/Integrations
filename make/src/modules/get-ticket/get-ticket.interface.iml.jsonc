@@ -55,6 +55,11 @@
 		"type": "text"
 	},
 	{
+		"name": "livePercentage",
+		"label": "Live percentage",
+		"type": "number"
+	},
+	{
 		"name": "assigneeIds",
 		"label": "Assignee IDs",
 		"type": "array",

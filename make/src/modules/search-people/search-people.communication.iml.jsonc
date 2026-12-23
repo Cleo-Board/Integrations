@@ -1,0 +1,12 @@
+{
+	"url": "/people",
+	"method": "GET",
+	"qs": {
+		"email": "{{parameters.email}}"
+	},
+	"response": {
+		"limit": 1,
+		"iterate": "{{body.items}}",
+		"output": "{{item}}"
+	}
+}

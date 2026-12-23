@@ -1,0 +1,22 @@
+[
+	{
+		"name": "id",
+		"label": "Person ID",
+		"type": "text"
+	},
+	{
+		"name": "alias",
+		"label": "Alias",
+		"type": "text"
+	},
+	{
+		"name": "name",
+		"label": "Name",
+		"type": "text"
+	},
+	{
+		"name": "role",
+		"label": "Role",
+		"type": "text"
+	}
+]

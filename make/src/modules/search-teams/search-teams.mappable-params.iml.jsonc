@@ -1,0 +1,16 @@
+[
+	{
+		"name": "text",
+		"type": "text",
+		"label": "Team name or key",
+		"help": "All or part of the name or key, such as `eng`. Capitals do not matter.",
+		"required": true
+	},
+	{
+		"name": "limit",
+		"type": "uinteger",
+		"label": "Limit",
+		"help": "The most teams to find. Leave it empty to find every one.",
+		"default": 10
+	}
+]

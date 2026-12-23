@@ -19,7 +19,7 @@ the MCP server or a database.
   the public API does not publish fails them. After a refresh, run each app's copy step (`npm run copy-contract` in
   `zapier/`, `npm run generate` in `make/`, `npm run events` in `n8n/`).
 - Words: every label, hint, help text, error and comment uses the terms in
-  `../Business/Writing style guide/GLOSSARY.md`: ticket, ticket key, team, workflow status, custom status, ticket type,
+  `../Business/Writing style guide/Glossary/` (start at its `INDEX.md`): ticket, ticket key, team, workflow status, custom status, ticket type,
   sub-type, assignee, discussion section, personal access token, webhook event, scope. Sentence case, no long dashes,
   no semicolons in visible text. Each platform's own words (Zap, scenario, workflow, trigger, action, module, node) stay
   as the platform uses them.

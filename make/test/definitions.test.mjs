@@ -43,6 +43,7 @@ test('every component has the code files the Make Apps SDK extension gives its k
     instant_trigger: ['communication', 'interface', 'mappableParams', 'samples', 'staticParams'],
     action: ['communication', 'interface', 'mappableParams', 'samples', 'scope', 'staticParams'],
     search: ['communication', 'interface', 'mappableParams', 'samples', 'scope', 'staticParams'],
+    universal: ['communication', 'interface', 'mappableParams', 'samples', 'scope', 'staticParams'],
   };
   for (const [type, components] of Object.entries(manifest.components)) {
     for (const [id, component] of Object.entries(components)) {

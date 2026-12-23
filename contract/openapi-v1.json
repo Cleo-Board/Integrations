@@ -101,6 +101,15 @@
         "operationId": "listTeams",
         "parameters": [
           {
+            "name": "search",
+            "in": "query",
+            "description": "Only teams whose name or key holds this text, whatever its case.",
+            "schema": {
+              "type": "string",
+              "description": "Only teams whose name or key holds this text, whatever its case."
+            }
+          },
+          {
             "name": "cursor",
             "in": "query",
             "description": "nextCursor from the page before. Leave it out for the first page.",
@@ -514,6 +523,15 @@
         "operationId": "listPeople",
         "parameters": [
           {
+            "name": "email",
+            "in": "query",
+            "description": "Only the person who signs in with this email address. Needs View accounts in Cleo Board, the permission that shows sign-in emails in the app.",
+            "schema": {
+              "type": "string",
+              "description": "Only the person who signs in with this email address. Needs View accounts in Cleo Board, the permission that shows sign-in emails in the app."
+            }
+          },
+          {
             "name": "cursor",
             "in": "query",
             "description": "nextCursor from the page before. Leave it out for the first page.",
@@ -605,13 +623,486 @@
         }
       }
     },
+    "/api/public/v1/teams/{team}/ticket-schedules": {
+      "get": {
+        "tags": [
+          "Ticket schedules"
+        ],
+        "summary": "List a team's ticket schedules",
+        "description": "All of them, on or off, oldest first. Every ticket schedule call needs Update tickets on the team.",
+        "operationId": "listTicketSchedules",
+        "parameters": [
+          {
+            "name": "team",
+            "in": "path",
+            "description": "The team's key, such as eng, or its id.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The team's key, such as eng, or its id."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketSchedulePage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing in the company has that key or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Ticket schedules"
+        ],
+        "summary": "Create a ticket schedule",
+        "description": "Raises the same ticket again on the days its rule names, starting today or on its start day, whichever is later. It is on from the moment it is made. A team can have up to 50.",
+        "operationId": "createTicketSchedule",
+        "parameters": [
+          {
+            "name": "team",
+            "in": "path",
+            "description": "The team's key, such as eng, or its id.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The team's key, such as eng, or its id."
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TicketScheduleCreate"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketSchedule"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing in the company has that key or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Somebody else changed it at the same moment, or it is in use. Read it again before you try once more.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/v1/teams/{team}/ticket-schedules/{ticketScheduleId}": {
+      "get": {
+        "tags": [
+          "Ticket schedules"
+        ],
+        "summary": "Get a ticket schedule",
+        "operationId": "getTicketSchedule",
+        "parameters": [
+          {
+            "name": "team",
+            "in": "path",
+            "description": "The team's key, such as eng, or its id.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The team's key, such as eng, or its id."
+            }
+          },
+          {
+            "name": "ticketScheduleId",
+            "in": "path",
+            "description": "The ticket schedule's id.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The ticket schedule's id.",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketSchedule"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing in the company has that key or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Ticket schedules"
+        ],
+        "summary": "Update a ticket schedule",
+        "description": "Changes only what you send. To stop its tickets, send isOn as false: a ticket schedule cannot be deleted through the API.",
+        "operationId": "updateTicketSchedule",
+        "parameters": [
+          {
+            "name": "team",
+            "in": "path",
+            "description": "The team's key, such as eng, or its id.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The team's key, such as eng, or its id."
+            }
+          },
+          {
+            "name": "ticketScheduleId",
+            "in": "path",
+            "description": "The ticket schedule's id.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The ticket schedule's id.",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TicketScheduleUpdate"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketSchedule"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing in the company has that key or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Somebody else changed it at the same moment, or it is in use. Read it again before you try once more.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/public/v1/tickets": {
       "get": {
         "tags": [
           "Tickets"
         ],
         "summary": "List tickets",
-        "description": "Tickets in the order they last changed, oldest change first. To keep a copy in step, remember when your last run started, and next time ask for updatedSince a minute before that: a ticket changed while you were reading can be listed twice, and none is missed.",
+        "description": "Tickets in the order they last changed, oldest change first. To keep a copy in step, remember when your last run started, and next time ask for updatedSince a minute before that: a ticket changed while you were reading can be listed twice, and none is missed. With search, the newest change comes first instead.",
         "operationId": "listTickets",
         "parameters": [
           {
@@ -643,6 +1134,15 @@
               "type": "string",
               "description": "Only tickets changed at this time or later, such as 2026-12-15T08:00:00Z. Without an offset it is read as UTC.",
               "format": "date-time"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Only tickets whose title, summary or ticket key holds this text, whatever its case. The newest change comes first.",
+            "schema": {
+              "type": "string",
+              "description": "Only tickets whose title, summary or ticket key holds this text, whatever its case. The newest change comes first."
             }
           },
           {
@@ -2721,6 +3221,18 @@
         "additionalProperties": false,
         "description": "A value for one of the company's custom fields."
       },
+      "DayOfWeek": {
+        "enum": [
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "type": "string"
+      },
       "DiscardReasonType": {
         "enum": [
           "WontDo",
@@ -3375,6 +3887,7 @@
           "teamKey",
           "workflowStatus",
           "customStatus",
+          "livePercentage",
           "assigneeIds",
           "parents",
           "customFields",
@@ -3443,6 +3956,11 @@
             "type": "string",
             "description": "The team's own column inside the workflow status, or null.",
             "nullable": true
+          },
+          "livePercentage": {
+            "type": "integer",
+            "description": "The share of users who have the ticket's change, 0 to 100. Completing a ticket in no release sets it to 100, and a release moves it as it rolls out. Completed with less than 100 is finished work that not everybody has yet.",
+            "format": "int32"
           },
           "assigneeIds": {
             "type": "array",
@@ -3692,6 +4210,456 @@
         "additionalProperties": false,
         "description": "Something a ticket serves."
       },
+      "TicketSchedule": {
+        "required": [
+          "id",
+          "teamId",
+          "isOn",
+          "turnedOffReason",
+          "ticket",
+          "rule",
+          "nextTicketOn",
+          "lastRaisedFor",
+          "lastTicketKey",
+          "lastFailure",
+          "createdAt",
+          "updatedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ticket schedule's id.",
+            "format": "uuid"
+          },
+          "teamId": {
+            "type": "string",
+            "description": "The team that owns the tickets it raises.",
+            "format": "uuid"
+          },
+          "isOn": {
+            "type": "boolean",
+            "description": "Whether it raises tickets."
+          },
+          "turnedOffReason": {
+            "type": "string",
+            "description": "Why Cleo Board turned it off, such as its team being archived. Null when somebody turned it off, and while it is on.",
+            "nullable": true
+          },
+          "ticket": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TicketScheduleTicket"
+              }
+            ],
+            "description": "What each ticket starts with."
+          },
+          "rule": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TicketScheduleRule"
+              }
+            ],
+            "description": "The days it raises a ticket on."
+          },
+          "nextTicketOn": {
+            "type": "string",
+            "description": "The day the next ticket is due, in the team's time zone. Today or earlier while one is waiting to be raised. Null while it is off.",
+            "format": "date",
+            "nullable": true
+          },
+          "lastRaisedFor": {
+            "type": "string",
+            "description": "The day the newest ticket was raised for, or null.",
+            "format": "date",
+            "nullable": true
+          },
+          "lastTicketKey": {
+            "type": "string",
+            "description": "The key of the newest ticket it raised. Null when it has raised none, or that ticket has been deleted.",
+            "nullable": true
+          },
+          "lastFailure": {
+            "type": "string",
+            "description": "Why the ticket that is due could not be raised at the last try, such as a full Triage column. It is tried again every hour. Null once a ticket is raised.",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "When it was set up, in UTC.",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "When its ticket, its rule or whether it is on was last changed, in UTC.",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A ticket schedule: a team's instruction to raise the same ticket again and again, such as on the first working day of each month. Each ticket lands in the team's Triage."
+      },
+      "TicketScheduleCadence": {
+        "enum": [
+          "Weekly",
+          "Monthly"
+        ],
+        "type": "string"
+      },
+      "TicketScheduleCreate": {
+        "required": [
+          "ticket",
+          "rule"
+        ],
+        "type": "object",
+        "properties": {
+          "ticket": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TicketScheduleTicketCreate"
+              }
+            ],
+            "description": "What each ticket starts with."
+          },
+          "rule": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TicketScheduleRule"
+              }
+            ],
+            "description": "The days it raises a ticket on."
+          }
+        },
+        "additionalProperties": false,
+        "description": "A new ticket schedule. It is on from the moment it is made."
+      },
+      "TicketScheduleMonthDay": {
+        "enum": [
+          "FirstWorkingDay",
+          "LastWorkingDay",
+          "DayOfMonth",
+          "Weekday"
+        ],
+        "type": "string"
+      },
+      "TicketSchedulePage": {
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TicketSchedule"
+            },
+            "description": "The items on this page."
+          },
+          "nextCursor": {
+            "type": "string",
+            "description": "Send this as cursor to read the next page. Null on the last page.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A team's ticket schedules, oldest first. All of them come on one page."
+      },
+      "TicketScheduleRule": {
+        "required": [
+          "cadence",
+          "startsOn"
+        ],
+        "type": "object",
+        "properties": {
+          "cadence": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TicketScheduleCadence"
+              }
+            ],
+            "description": "Whether it counts weeks or months."
+          },
+          "every": {
+            "type": "integer",
+            "description": "Every how many weeks or months, from 1 to 12. 3 months is quarterly and 12 is yearly. 1 when left out.",
+            "format": "int32"
+          },
+          "startsOn": {
+            "type": "string",
+            "description": "The day the count starts from. Nothing is raised before it.",
+            "format": "date"
+          },
+          "monthDay": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TicketScheduleMonthDay"
+              }
+            ],
+            "description": "Monthly only: how the day in the month is chosen. DayOfMonth needs a dayOfMonth. Weekday needs a weekday and a weekOfMonth.",
+            "nullable": true
+          },
+          "dayOfMonth": {
+            "type": "integer",
+            "description": "The day of the month, from 1 to 31. A shorter month uses its last day.",
+            "format": "int32",
+            "nullable": true
+          },
+          "weekday": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DayOfWeek"
+              }
+            ],
+            "description": "The weekday, for Weekly and for a monthDay of Weekday.",
+            "nullable": true
+          },
+          "weekOfMonth": {
+            "type": "integer",
+            "description": "Which of the month's weekdays it is: 1 to 4 for the first to the fourth, or -1 for the last.",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "The days a ticket schedule raises a ticket on, in the team's time zone. A Weekly rule needs a weekday. A Monthly one needs a monthDay, and what that monthDay asks for."
+      },
+      "TicketScheduleSubTicket": {
+        "required": [
+          "title"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "What the step is, in a few words."
+          },
+          "description": {
+            "type": "string",
+            "description": "More about the step.",
+            "nullable": true
+          },
+          "subTicketType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SubTicketType"
+              }
+            ],
+            "description": "What kind of small work it is. Task when left out. A ticket schedule cannot hold a Suggestion."
+          }
+        },
+        "additionalProperties": false,
+        "description": "A sub ticket each ticket is raised with."
+      },
+      "TicketScheduleTicket": {
+        "required": [
+          "title",
+          "summary",
+          "descriptionHtml",
+          "ticketType",
+          "subType",
+          "effortEngDays",
+          "customFields",
+          "subTickets"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "What the ticket delivers, in a few words."
+          },
+          "summary": {
+            "type": "string",
+            "description": "A line or two of plain text saying what the ticket is about."
+          },
+          "descriptionHtml": {
+            "type": "string",
+            "description": "The description as HTML."
+          },
+          "ticketType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TicketType"
+              }
+            ],
+            "description": "Why the ticket exists."
+          },
+          "subType": {
+            "type": "string",
+            "description": "The kind within the ticket type. Null for the ticket types without one.",
+            "nullable": true
+          },
+          "effortEngDays": {
+            "type": "number",
+            "description": "The effort each ticket is raised with, in eng days, which a plan run holds back for each one still to come. Null raises it unestimated, and a plan run uses the team averages.",
+            "format": "float",
+            "nullable": true
+          },
+          "customFields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TicketCustomField"
+            },
+            "description": "The custom field values each ticket is raised with. One the ticket would no longer carry is left out."
+          },
+          "subTickets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TicketScheduleSubTicket"
+            },
+            "description": "The sub tickets each ticket is raised with, in order."
+          }
+        },
+        "additionalProperties": false,
+        "description": "What each ticket a ticket schedule raises starts with. It is the ticket schedule's own copy."
+      },
+      "TicketScheduleTicketCreate": {
+        "required": [
+          "title",
+          "ticketType"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "What the ticket delivers, in a few words. Up to 300 characters."
+          },
+          "summary": {
+            "type": "string",
+            "description": "A line or two of plain text saying what the ticket is about.",
+            "nullable": true
+          },
+          "descriptionHtml": {
+            "type": "string",
+            "description": "The description as HTML. Anything unsafe is taken out.",
+            "nullable": true
+          },
+          "ticketType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TicketType"
+              }
+            ],
+            "description": "Why the ticket exists."
+          },
+          "subType": {
+            "type": "string",
+            "description": "Required for ProductQuality (Defect or ChangeRequest), Feature (POC, MVP or Improvement) and Technical (TechOther, TechFoundations, TechDebt or TechInvestment). Leave it out for the other ticket types.",
+            "nullable": true
+          },
+          "effortEngDays": {
+            "type": "number",
+            "description": "The effort each ticket is raised with, in eng days, up to 1000. Leave it out to raise tickets unestimated.",
+            "format": "float",
+            "nullable": true
+          },
+          "customFields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomFieldValue"
+            },
+            "description": "Custom field values. A Required custom field may be left out, and each ticket raised then asks for it.",
+            "nullable": true
+          },
+          "subTickets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TicketScheduleSubTicket"
+            },
+            "description": "The sub tickets each ticket is raised with, in order. Up to 50.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "What each ticket a new ticket schedule raises starts with."
+      },
+      "TicketScheduleTicketUpdate": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "What the ticket delivers, in a few words. Up to 300 characters.",
+            "nullable": true
+          },
+          "summary": {
+            "type": "string",
+            "description": "Plain text. An empty string clears it.",
+            "nullable": true
+          },
+          "descriptionHtml": {
+            "type": "string",
+            "description": "HTML. An empty string clears it. Anything unsafe is taken out.",
+            "nullable": true
+          },
+          "ticketType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TicketType"
+              }
+            ],
+            "description": "Why the ticket exists. Changing it to ProductQuality, Feature or Technical needs a subType too.",
+            "nullable": true
+          },
+          "subType": {
+            "type": "string",
+            "description": "The kind within the ticket type.",
+            "nullable": true
+          },
+          "effortEngDays": {
+            "type": "number",
+            "description": "The effort each ticket is raised with, in eng days, up to 1000. 0 raises tickets unestimated.",
+            "format": "float",
+            "nullable": true
+          },
+          "customFields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomFieldValue"
+            },
+            "description": "The custom fields to change. A custom field left out stays as it is, and an empty value clears one.",
+            "nullable": true
+          },
+          "subTickets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TicketScheduleSubTicket"
+            },
+            "description": "The whole new list of sub tickets, in order. An empty list removes them all.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "The fields to change on each ticket from now on. A field left out, or null, stays as it is."
+      },
+      "TicketScheduleUpdate": {
+        "type": "object",
+        "properties": {
+          "isOn": {
+            "type": "boolean",
+            "description": "Turns it on or off. Turned on, it counts from today, so a day that passed while it was off raises nothing.",
+            "nullable": true
+          },
+          "ticket": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TicketScheduleTicketUpdate"
+              }
+            ],
+            "description": "What to change about each ticket from now on.",
+            "nullable": true
+          },
+          "rule": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TicketScheduleRule"
+              }
+            ],
+            "description": "The whole new rule, in place of the old one. A changed rule counts from today.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "The parts to change. A part left out, or null, stays as it is. Tickets already raised never change."
+      },
       "TicketType": {
         "enum": [
           "Investigation",
@@ -3742,6 +4710,12 @@
               "format": "uuid"
             },
             "description": "Everybody the ticket is assigned to from now on. People left out are unassigned, and an empty list unassigns everybody.",
+            "nullable": true
+          },
+          "livePercentage": {
+            "type": "integer",
+            "description": "The share of users who have the ticket's change, a whole number from 0 to 100. A release still under way updates it again at its next rollout wave.",
+            "format": "int32",
             "nullable": true
           },
           "customFields": {

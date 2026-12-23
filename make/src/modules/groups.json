@@ -1,6 +1,6 @@
 [
     {
-        "label": "Webhook events",
+        "label": "Triggers",
         "modules": [
             "newTicket",
             "ticketWorkflowStatusChanged",
@@ -20,11 +20,26 @@
     {
         "label": "Tickets",
         "modules": [
+            "searchTickets",
+            "getTicket",
             "createTicket",
             "updateTicket",
             "moveTicket",
             "addComment",
-            "findTicket"
+            "addSubTicket"
+        ]
+    },
+    {
+        "label": "People and teams",
+        "modules": [
+            "searchPeople",
+            "searchTeams"
+        ]
+    },
+    {
+        "label": "Other",
+        "modules": [
+            "makeApiCall"
         ]
     }
 ]

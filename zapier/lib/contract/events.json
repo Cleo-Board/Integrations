@@ -24,7 +24,7 @@
     "name": "ticket.updated",
     "family": "Tickets",
     "label": "Ticket edited",
-    "description": "A ticket's title, summary, description, ticket type, plan, dates, strictness, projects, tags, product components or custom fields changed, an agent gave it an agent rank, or agent ranks moved it in the backlog.",
+    "description": "A ticket's title, summary, description, ticket type, details, plan, dates, strictness, projects, tags, product components, custom fields or live percentage changed, an agent gave it an agent rank, or agent ranks moved it in the backlog.",
     "publicApi": true
   },
   {

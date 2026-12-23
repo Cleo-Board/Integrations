@@ -14,6 +14,7 @@ module.exports = {
   teamKey: 'chk',
   workflowStatus: 'Triage',
   customStatus: null,
+  livePercentage: 0,
   assigneeIds: ['0199a000-0000-7000-8000-000000000003'],
   parents: [],
   customFields: [],

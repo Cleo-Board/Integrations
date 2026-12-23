@@ -86,7 +86,7 @@ async function runRequest(request, ctx, useBase) {
     const evaluated = processResponse(request, ctx, answer.body, answer);
     last = evaluated;
     if (evaluated.items) items.push(...evaluated.items);
-    const limit = request.response?.limit;
+    const limit = request.response?.limit === undefined ? undefined : Number(evaluate(request.response.limit, ctx));
     if (limit !== undefined && items.length >= limit) {
       items.length = limit;
       break;
@@ -110,13 +110,16 @@ async function send(request, qs, ctx, useBase) {
   for (const [k, v] of Object.entries(prune(evaluate(qs, ctx)))) {
     for (const each of [v].flat()) if (each !== undefined && each !== null) target.searchParams.append(k, String(each));
   }
-  const method = request.method ?? 'GET';
+  const method = evaluate(request.method ?? 'GET', ctx);
   const headers = prune(evaluate(request.headers ?? {}, ctx));
   let body;
   let sent;
   if (request.body !== undefined) {
     sent = prune(evaluate(request.body, ctx));
-    if (request.type === 'urlencoded') {
+    if (request.type === 'text') {
+      // Sent as it is, with the content type the module's headers give.
+      body = typeof sent === 'object' && sent !== null ? JSON.stringify(sent) : sent;
+    } else if (request.type === 'urlencoded') {
       body = new URLSearchParams(Object.entries(sent).map(([k, v]) => [k, String(v)])).toString();
       headers['content-type'] = 'application/x-www-form-urlencoded';
     } else {

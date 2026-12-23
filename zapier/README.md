@@ -66,8 +66,9 @@ switches: Include ticket descriptions and Include comment text.
 - Samples while a Zap is set up come from `GET /webhooks/samples` for the first webhook event picked.
 
 **Actions:** Create Ticket (with the team's custom fields as fields of their own, and assignees from a list), Update
-Ticket, Move Ticket and Add Comment. **Search:** Find Ticket, which finds nothing, rather than failing, when no ticket has
-the key.
+Ticket, Move Ticket, Add Comment and Add Sub Ticket. **Searches:** Find Ticket, by ticket key or id, Find Ticket By Text,
+Find Person By Email (which needs View accounts in Cleo Board) and Find Team. A search finds nothing, rather than failing,
+when there is no match. Zapier takes the first result, so Find Ticket By Text puts the newest change first.
 
 Refusals show Cleo Board's own message. A 401 asks Zapier to refresh the connection. A 429 asks Zapier to try again
 after the seconds in `Retry-After`.
@@ -147,6 +148,7 @@ now. The older `zapier login`, `zapier register` and `zapier push` still work bu
    asks to connect again.
 7. To share it privately: `npx zapier-platform users:add {email} 1.0.0`. To go public: `npx zapier-platform validate`
    must show no publishing tasks, then `npx zapier-platform promote 1.0.0`, which gives the form for Zapier's review.
+8. Once it is in the directory, build the three Zap templates in `../docs/templates.md` and submit each for review.
 
 ## Still to decide
 

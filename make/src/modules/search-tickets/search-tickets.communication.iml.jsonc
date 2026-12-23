@@ -1,0 +1,20 @@
+{
+	"url": "/tickets",
+	"method": "GET",
+	"qs": {
+		"search": "{{parameters.text}}",
+		"team": "{{parameters.team}}",
+		"limit": 100
+	},
+	"response": {
+		"limit": "{{parameters.limit}}",
+		"iterate": "{{body.items}}",
+		"output": "{{item}}"
+	},
+	"pagination": {
+		"qs": {
+			"cursor": "{{body.nextCursor}}"
+		},
+		"condition": "{{body.nextCursor}}"
+	}
+}

@@ -8,8 +8,9 @@ import type {
 } from 'n8n-workflow';
 import { NodeApiError, NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
 
+import { directoryFields, directoryOperations } from './DirectoryDescription';
 import { getCustomFields, getPeople, getTeams } from './shared/listOptions';
-import { cleoBoardRequest, segment } from './shared/transport';
+import { cleoBoardList, cleoBoardRequest, segment } from './shared/transport';
 import { ticketFields, ticketOperations } from './TicketDescription';
 
 export class CleoBoard implements INodeType {
@@ -20,7 +21,8 @@ export class CleoBoard implements INodeType {
 		group: ['output'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
-		description: 'Create, update, move, comment on and find Cleo Board tickets',
+		description:
+			'Create, update, move, comment on and find Cleo Board tickets, and find people and teams',
 		defaults: {
 			name: 'Cleo Board',
 		},
@@ -64,11 +66,17 @@ export class CleoBoard implements INodeType {
 				name: 'resource',
 				type: 'options',
 				noDataExpression: true,
-				options: [{ name: 'Ticket', value: 'ticket' }],
+				options: [
+					{ name: 'Person', value: 'person' },
+					{ name: 'Team', value: 'team' },
+					{ name: 'Ticket', value: 'ticket' },
+				],
 				default: 'ticket',
 			},
 			...ticketOperations,
+			...directoryOperations,
 			...ticketFields,
+			...directoryFields,
 		],
 	};
 
@@ -86,9 +94,9 @@ export class CleoBoard implements INodeType {
 
 		for (let itemIndex = 0; itemIndex < items.length; itemIndex++) {
 			try {
+				const resource = this.getNodeParameter('resource', itemIndex, 'ticket') as string;
 				const operation = this.getNodeParameter('operation', itemIndex) as string;
-				const answer = await runTicketOperation(this, operation, itemIndex);
-				if (answer !== undefined) {
+				for (const answer of await runOperation(this, `${resource}.${operation}`, itemIndex)) {
 					returnData.push({ json: answer, pairedItem: { item: itemIndex } });
 				}
 			} catch (error) {
@@ -111,23 +119,31 @@ export class CleoBoard implements INodeType {
 	}
 }
 
-/** Runs one operation for one item. Answers what Cleo Board sent, or undefined when Find found no ticket. */
-async function runTicketOperation(
+/** Runs one resource's operation for one item. Answers what Cleo Board sent: none when a find found nothing. */
+async function runOperation(
 	context: IExecuteFunctions,
 	operation: string,
 	itemIndex: number,
-): Promise<IDataObject | undefined> {
+): Promise<IDataObject[]> {
 	switch (operation) {
-		case 'create':
-			return await createTicket(context, itemIndex);
-		case 'update':
-			return await updateTicket(context, itemIndex);
-		case 'move':
-			return await moveTicket(context, itemIndex);
-		case 'addComment':
-			return await addComment(context, itemIndex);
-		case 'find':
+		case 'ticket.create':
+			return [await createTicket(context, itemIndex)];
+		case 'ticket.update':
+			return [await updateTicket(context, itemIndex)];
+		case 'ticket.move':
+			return [await moveTicket(context, itemIndex)];
+		case 'ticket.addComment':
+			return [await addComment(context, itemIndex)];
+		case 'ticket.addSubTicket':
+			return [await addSubTicket(context, itemIndex)];
+		case 'ticket.find':
 			return await findTicket(context, itemIndex);
+		case 'ticket.findByText':
+			return await findTicketsByText(context, itemIndex);
+		case 'person.findByEmail':
+			return await findPersonByEmail(context, itemIndex);
+		case 'team.find':
+			return await findTeam(context, itemIndex);
 		default:
 			throw new NodeOperationError(
 				context.getNode(),
@@ -233,10 +249,27 @@ async function addComment(context: IExecuteFunctions, itemIndex: number): Promis
 	return comment;
 }
 
-async function findTicket(
-	context: IExecuteFunctions,
-	itemIndex: number,
-): Promise<IDataObject | undefined> {
+async function addSubTicket(context: IExecuteFunctions, itemIndex: number): Promise<IDataObject> {
+	const ticket = ticketParameter(context, itemIndex);
+	const body: IDataObject = {
+		title: requiredText(context, 'subTicketTitle', 'Give the sub ticket a title.', itemIndex),
+		subTicketType: context.getNodeParameter('subTicketType', itemIndex, 'Task') as string,
+	};
+	const fields = context.getNodeParameter('subTicketFields', itemIndex, {}) as IDataObject;
+	if (hasText(fields.description)) body.description = fields.description;
+	const assignees = idList(fields.assigneeIds);
+	if (assignees !== undefined && assignees.length > 0) body.assigneeIds = assignees;
+
+	const { body: subTicket } = await cleoBoardRequest.call(context, {
+		method: 'POST',
+		path: `/tickets/${segment(ticket)}/sub-tickets`,
+		body,
+		itemIndex,
+	});
+	return subTicket;
+}
+
+async function findTicket(context: IExecuteFunctions, itemIndex: number): Promise<IDataObject[]> {
 	const ticket = ticketParameter(context, itemIndex);
 	const { statusCode, body } = await cleoBoardRequest.call(
 		context,
@@ -244,7 +277,38 @@ async function findTicket(
 		true,
 	);
 	// No ticket has that key or id: Find answers nothing rather than failing.
-	return statusCode === 404 ? undefined : body;
+	return statusCode === 404 ? [] : [body];
+}
+
+async function findTicketsByText(
+	context: IExecuteFunctions,
+	itemIndex: number,
+): Promise<IDataObject[]> {
+	const qs: IDataObject = {
+		search: requiredText(context, 'text', 'Give the text to look for.', itemIndex),
+	};
+	const options = context.getNodeParameter('findOptions', itemIndex, {}) as IDataObject;
+	if (hasText(options.team)) qs.team = options.team.trim();
+	const most = context.getNodeParameter('limit', itemIndex, 50) as number;
+	return await cleoBoardList.call(context, '/tickets', qs, { most, itemIndex });
+}
+
+async function findPersonByEmail(
+	context: IExecuteFunctions,
+	itemIndex: number,
+): Promise<IDataObject[]> {
+	const whenEmpty = 'Give the email address the person signs in with.';
+	const email = requiredText(context, 'email', whenEmpty, itemIndex);
+	return await cleoBoardList.call(context, '/people', { email }, { itemIndex });
+}
+
+async function findTeam(context: IExecuteFunctions, itemIndex: number): Promise<IDataObject[]> {
+	const search = requiredText(context, 'teamText', "Give the team's name or key.", itemIndex);
+	const same = (value: unknown) =>
+		typeof value === 'string' && value.toLowerCase() === search.toLowerCase();
+	const distance = (team: IDataObject) => (same(team.key) ? 0 : same(team.name) ? 1 : 2);
+	const teams = await cleoBoardList.call(context, '/teams', { search }, { itemIndex });
+	return teams.sort((a, b) => distance(a) - distance(b));
 }
 
 function ticketParameter(context: IExecuteFunctions, itemIndex: number): string {

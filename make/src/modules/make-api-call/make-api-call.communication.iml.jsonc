@@ -1,0 +1,25 @@
+{
+	// The typed path always follows the public API address and a slash, so no path can send the connection's token to
+	// another server. Make approves no universal module that could.
+	"url": "{{replace(connection.address, '/(/api/public/v1)?/*$/', emptystring)}}/{{replace(parameters.url, '/^/+/', emptystring)}}",
+	"method": "{{parameters.method}}",
+	"qs": {
+		"{{...}}": "{{toCollection(parameters.qs, 'key', 'value')}}"
+	},
+	"headers": {
+		"{{...}}": "{{toCollection(parameters.headers, 'key', 'value')}}"
+	},
+	"type": "text",
+	"body": "{{parameters.body}}",
+	"response": {
+		"output": {
+			"body": "{{body}}",
+			"headers": "{{headers}}",
+			"statusCode": "{{statusCode}}"
+		}
+	},
+	"log": {
+		// Making a webhook answers with its signing secret.
+		"sanitize": ["request.headers.authorization", "response.body.signingSecret"]
+	}
+}

@@ -33,6 +33,19 @@ export const SUB_TYPES: Record<string, INodePropertyOptions[]> = {
 /** Every sub-type, for Update ticket, where the ticket type may not change. */
 export const ALL_SUB_TYPES: INodePropertyOptions[] = Object.values(SUB_TYPES).flat();
 
+/** Every sub ticket type a person can pick. Suggestion is made by agents only, so it is never offered. */
+export const SUB_TICKET_TYPES: INodePropertyOptions[] = [
+	{ name: 'Bug', value: 'Bug' },
+	{ name: 'Collaboration', value: 'Collaboration' },
+	{ name: 'Development', value: 'Development' },
+	{ name: 'Documentation', value: 'Documentation' },
+	{ name: 'Investigation', value: 'Investigation' },
+	{ name: 'Review', value: 'Review' },
+	{ name: 'Solution Design', value: 'SolutionDesign' },
+	{ name: 'Task', value: 'Task' },
+	{ name: 'Testing', value: 'Testing' },
+];
+
 /** The workflow statuses a ticket can be moved to. Transferring is set by a ticket transfer, so it is never offered. */
 export const WORKFLOW_STATUSES: INodePropertyOptions[] = [
 	{ name: 'Cold Storage', value: 'ColdStorage' },

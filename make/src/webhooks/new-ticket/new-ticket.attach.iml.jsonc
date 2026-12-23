@@ -6,7 +6,7 @@
 		"events": [
 			"ticket.created"
 		],
-		"name": "Make: New ticket",
+		"name": "Make: Watch new tickets",
 		"team": "{{if(parameters.belongsTo === 'team', parameters.team, undefined)}}",
 		"project": "{{if(parameters.belongsTo === 'project', parameters.project, undefined)}}",
 		"orgUnit": "{{if(parameters.belongsTo === 'orgUnit', parameters.orgUnit, undefined)}}",

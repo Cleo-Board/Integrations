@@ -75,9 +75,10 @@
 	{
 		"name": "assigneeIds",
 		"type": "select",
-		"label": "Assignees",
-		"help": "Everybody the ticket is assigned to from now on. People left out are unassigned. Leave it empty to keep the assignees as they are.",
+		"label": "Assignee IDs",
+		"help": "Everybody the ticket is assigned to from now on. People left out are unassigned. Map their ids, or switch Map off to pick people. Leave it empty to keep the assignees as they are.",
 		"multiple": true,
+		"mode": "edit",
 		"options": "rpc://listPeople"
 	},
 	{
@@ -92,8 +93,10 @@
 			{
 				"name": "fieldId",
 				"type": "select",
-				"label": "Custom field",
+				"label": "Custom field ID",
+				"help": "Map the custom field's id, or switch Map off to pick one.",
 				"required": true,
+				"mode": "edit",
 				"options": "rpc://listTicketCustomFields"
 			},
 			{

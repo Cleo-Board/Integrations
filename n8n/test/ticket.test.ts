@@ -3,7 +3,8 @@ import { NodeApiError, NodeOperationError } from 'n8n-workflow';
 import { describe, expect, it } from 'vitest';
 
 import { CleoBoard } from '../nodes/CleoBoard/CleoBoard.node';
-import { problems, requestSchema } from './support/contract';
+import { SUB_TICKET_TYPES } from '../nodes/CleoBoard/shared/vocabulary';
+import { openApi, problems, requestSchema } from './support/contract';
 import { executeContext, fakeConnection, loadOptionsContext } from './support/contexts';
 import {
 	comment,
@@ -290,6 +291,132 @@ describe('Find ticket', () => {
 		await run(cleo, { operation: 'find', ticket: 'eng/142?x' });
 		expect(cleo.calls[0].path).toBe('/tickets/eng%2F142%3Fx');
 		expect(cleo.calls[0].params).toEqual({ ticket: 'eng/142?x' });
+	});
+});
+
+describe('Add sub ticket', () => {
+	const subTicket = {
+		id: ids.comment,
+		ticketId: ids.ticket,
+		title: 'Test on staging',
+		description: '',
+		subTicketType: 'Testing',
+		workflowStatus: 'Selected',
+		assigneeIds: [ids.person],
+		createdById: ids.person,
+		createdAt: '2026-12-15T08:00:00Z',
+	};
+
+	it('adds the sub ticket, and answers it', async () => {
+		const cleo = new FakeCleoBoard().on('POST', '/tickets/{ticket}/sub-tickets', {
+			statusCode: 201,
+			body: subTicket,
+		});
+		const [output] = await run(cleo, {
+			operation: 'addSubTicket',
+			ticket: 'eng-142',
+			subTicketTitle: ' Test on staging ',
+			subTicketType: 'Testing',
+			subTicketFields: { description: '', assigneeIds: [ids.person] },
+		});
+		const [call] = cleo.calls;
+		expect(call.params).toEqual({ ticket: 'eng-142' });
+		expect(call.body).toEqual({
+			title: 'Test on staging',
+			subTicketType: 'Testing',
+			assigneeIds: [ids.person],
+		});
+		expect(problems(requestSchema('POST', '/tickets/{ticket}/sub-tickets'), call.body)).toEqual([]);
+		expect(output).toEqual([{ json: subTicket, pairedItem: { item: 0 } }]);
+	});
+
+	it('offers every sub ticket type but Suggestion, which only agents make', () => {
+		const schema = openApi.components.schemas.SubTicketType as { enum: string[] };
+		expect(SUB_TICKET_TYPES.map((t) => t.value).sort()).toEqual(
+			schema.enum.filter((t) => t !== 'Suggestion').sort(),
+		);
+	});
+});
+
+describe('Find by text', () => {
+	const page = (keys: string[], nextCursor: string | null) => ({
+		statusCode: 200,
+		body: { items: keys.map((key) => ticket({ key })), nextCursor },
+	});
+
+	it('reads pages up to the limit, and pairs every ticket with its item', async () => {
+		const cleo = new FakeCleoBoard().on(
+			'GET',
+			'/tickets',
+			page(['eng-9', 'eng-8'], 'two'),
+			page(['eng-7'], 'three'),
+		);
+		const [output] = await run(cleo, {
+			operation: 'findByText',
+			text: ' refund ',
+			limit: 3,
+			findOptions: { team: 'eng' },
+		});
+		expect(cleo.calls.map((c) => c.qs)).toEqual([
+			{ search: 'refund', team: 'eng', limit: 3 },
+			{ search: 'refund', team: 'eng', limit: 1, cursor: 'two' },
+		]);
+		expect(output.map((o) => o.json.key)).toEqual(['eng-9', 'eng-8', 'eng-7']);
+		expect(output.map((o) => o.pairedItem)).toEqual([{ item: 0 }, { item: 0 }, { item: 0 }]);
+	});
+
+	it('answers no items when no ticket holds the text, and asks for the text when it is empty', async () => {
+		const cleo = new FakeCleoBoard().on('GET', '/tickets', page([], null));
+		expect(await run(cleo, { operation: 'findByText', text: 'nothing', limit: 50 })).toEqual([[]]);
+		await expect(run(cleo, { operation: 'findByText', text: ' ' })).rejects.toThrow(
+			'Give the text to look for.',
+		);
+		expect(cleo.calls).toHaveLength(1);
+	});
+});
+
+describe('Find a person or a team', () => {
+	it('finds the person by the email they sign in with', async () => {
+		const cleo = new FakeCleoBoard().on('GET', '/people', {
+			statusCode: 200,
+			body: { items: [people[0]], nextCursor: null },
+		});
+		const [output] = await run(cleo, {
+			resource: 'person',
+			operation: 'findByEmail',
+			email: ' ada@acme.test ',
+		});
+		expect(cleo.calls[0].qs).toEqual({ email: 'ada@acme.test', limit: 100 });
+		expect(output.map((o) => o.json)).toEqual([people[0]]);
+	});
+
+	it('shows why Cleo Board refused to look up an email', async () => {
+		const message = 'Finding a person by email needs View accounts in Cleo Board.';
+		const cleo = new FakeCleoBoard().on('GET', '/people', {
+			statusCode: 403,
+			body: refusal(message),
+		});
+		const error = await run(cleo, {
+			resource: 'person',
+			operation: 'findByEmail',
+			email: 'ada@acme.test',
+		}).catch((e: unknown) => e);
+		expect((error as NodeApiError).message).toBe(message);
+		expect((error as NodeApiError).context.itemIndex).toBe(0);
+	});
+
+	it('puts the team with exactly that key first, then exactly that name', async () => {
+		const team = (key: string, name: string) => ({ id: key, key, name, summary: '' });
+		const cleo = new FakeCleoBoard().on('GET', '/teams', {
+			statusCode: 200,
+			body: {
+				items: [team('ceng', 'Core engine'), team('e2', 'Eng'), team('eng', 'Platform')],
+				nextCursor: null,
+			},
+		});
+		const [output] = await run(cleo, { resource: 'team', operation: 'find', teamText: 'ENG' });
+		expect(cleo.calls[0].qs).toEqual({ search: 'ENG', limit: 100 });
+		expect(output.map((o) => o.json.name)).toEqual(['Platform', 'Eng', 'Core engine']);
 	});
 });
 

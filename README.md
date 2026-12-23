@@ -18,6 +18,8 @@ Connected AI apps in Cleo Board, holding the Read, Write and Webhooks scopes. Bo
 is not the address people open Cleo Board at. The OAuth clients are built into every Cleo Board server
 (`cleoboard-zapier`, `cleoboard-make`, `cleoboard-n8n`), so nothing is registered.
 
+Ready-made flows for each platform are in [docs/templates.md](docs/templates.md) and `n8n/templates/`.
+
 ## Checks
 
 `.github/workflows/checks.yml` runs on every push to `main`, every pull request and once a day at 06:23 UTC:
@@ -33,6 +35,9 @@ The contract job is what notices a deploy that changed the public API or the web
 runs `node scripts/refresh-contract.mjs` here, updates the apps and pushes. It reads
 `/api/public/v1/openapi.json` and `/api/public/v1/webhook-events.json` signed out, as any tool does, so it needs no
 secret and never reads the Cleoboard App repo.
+
+`.github/workflows/publish-n8n.yml` publishes the n8n package to npm. It starts when `npm run release` in `n8n/` pushes a
+tag such as `n8n-0.2.0`, and runs in the GitHub environment `npm`. Each app's README says how its platform is published.
 
 ### Which server the contract comes from
 

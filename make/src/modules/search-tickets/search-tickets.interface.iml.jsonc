@@ -1,0 +1,149 @@
+[
+	{
+		"name": "id",
+		"label": "Ticket ID",
+		"type": "text"
+	},
+	{
+		"name": "key",
+		"label": "Ticket key",
+		"type": "text"
+	},
+	{
+		"name": "title",
+		"label": "Title",
+		"type": "text"
+	},
+	{
+		"name": "summary",
+		"label": "Summary",
+		"type": "text"
+	},
+	{
+		"name": "descriptionHtml",
+		"label": "Description",
+		"type": "text"
+	},
+	{
+		"name": "ticketType",
+		"label": "Ticket type",
+		"type": "text"
+	},
+	{
+		"name": "subType",
+		"label": "Sub-type",
+		"type": "text"
+	},
+	{
+		"name": "teamId",
+		"label": "Team ID",
+		"type": "text"
+	},
+	{
+		"name": "teamKey",
+		"label": "Team slug",
+		"type": "text"
+	},
+	{
+		"name": "workflowStatus",
+		"label": "Workflow status",
+		"type": "text"
+	},
+	{
+		"name": "customStatus",
+		"label": "Custom status",
+		"type": "text"
+	},
+	{
+		"name": "livePercentage",
+		"label": "Live percentage",
+		"type": "number"
+	},
+	{
+		"name": "assigneeIds",
+		"label": "Assignee IDs",
+		"type": "array",
+		"spec": {
+			"type": "text"
+		}
+	},
+	{
+		"name": "parents",
+		"label": "Parents",
+		"type": "array",
+		"spec": [
+			{
+				"name": "type",
+				"label": "Kind",
+				"type": "text"
+			},
+			{
+				"name": "id",
+				"label": "ID",
+				"type": "text"
+			},
+			{
+				"name": "requestedDate",
+				"label": "Requested date",
+				"type": "text"
+			},
+			{
+				"name": "strictness",
+				"label": "Strictness",
+				"type": "text"
+			}
+		]
+	},
+	{
+		"name": "customFields",
+		"label": "Custom fields",
+		"type": "array",
+		"spec": [
+			{
+				"name": "fieldId",
+				"label": "Custom field ID",
+				"type": "text"
+			},
+			{
+				"name": "name",
+				"label": "Name",
+				"type": "text"
+			},
+			{
+				"name": "value",
+				"label": "Value",
+				"type": "text"
+			}
+		]
+	},
+	{
+		"name": "createdById",
+		"label": "Created by ID",
+		"type": "text"
+	},
+	{
+		"name": "createdAt",
+		"label": "Created at",
+		"type": "date"
+	},
+	{
+		"name": "closedById",
+		"label": "Closed by ID",
+		"type": "text"
+	},
+	{
+		"name": "closedAt",
+		"label": "Closed at",
+		"type": "date"
+	},
+	{
+		"name": "updatedAt",
+		"label": "Updated at",
+		"type": "date"
+	},
+	{
+		"name": "url",
+		"label": "URL",
+		"type": "text"
+	}
+]

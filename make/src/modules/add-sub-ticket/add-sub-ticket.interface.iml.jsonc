@@ -1,0 +1,50 @@
+[
+	{
+		"name": "id",
+		"label": "Sub ticket ID",
+		"type": "text"
+	},
+	{
+		"name": "ticketId",
+		"label": "Ticket ID",
+		"type": "text"
+	},
+	{
+		"name": "title",
+		"label": "Title",
+		"type": "text"
+	},
+	{
+		"name": "description",
+		"label": "Description",
+		"type": "text"
+	},
+	{
+		"name": "subTicketType",
+		"label": "Sub ticket type",
+		"type": "text"
+	},
+	{
+		"name": "workflowStatus",
+		"label": "Workflow status",
+		"type": "text"
+	},
+	{
+		"name": "assigneeIds",
+		"label": "Assignee IDs",
+		"type": "array",
+		"spec": {
+			"type": "text"
+		}
+	},
+	{
+		"name": "createdById",
+		"label": "Created by ID",
+		"type": "text"
+	},
+	{
+		"name": "createdAt",
+		"label": "Created at",
+		"type": "date"
+	}
+]

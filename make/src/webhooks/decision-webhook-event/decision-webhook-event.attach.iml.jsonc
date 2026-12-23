@@ -4,7 +4,7 @@
 	"body": {
 		"url": "{{webhook.url}}",
 		"events": "{{parameters.events}}",
-		"name": "Make: Decision webhook event",
+		"name": "Make: Watch decision logs",
 		"team": "{{if(parameters.belongsTo === 'team', parameters.team, undefined)}}",
 		"project": "{{if(parameters.belongsTo === 'project', parameters.project, undefined)}}",
 		"orgUnit": "{{if(parameters.belongsTo === 'orgUnit', parameters.orgUnit, undefined)}}",

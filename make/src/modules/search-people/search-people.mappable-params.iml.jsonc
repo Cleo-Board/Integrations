@@ -1,0 +1,9 @@
+[
+	{
+		"name": "email",
+		"type": "email",
+		"label": "Email",
+		"help": "The whole email address the person signs in with. The person who connected Cleo Board needs the View accounts permission.",
+		"required": true
+	}
+]

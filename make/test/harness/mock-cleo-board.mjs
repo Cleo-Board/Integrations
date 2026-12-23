@@ -100,6 +100,7 @@ export const ids = {
   field: '0199a000-0000-7000-8000-000000000010',
   field2: '0199a000-0000-7000-8000-000000000011',
   comment: '0199a000-0000-7000-8000-000000000020',
+  subTicket: '0199a000-0000-7000-8000-000000000021',
 };
 
 export function ticket(overrides = {}) {
@@ -115,6 +116,7 @@ export function ticket(overrides = {}) {
     teamKey: 'chk',
     workflowStatus: 'Triage',
     customStatus: null,
+    livePercentage: 0,
     assigneeIds: [],
     parents: [],
     customFields: [],
@@ -156,6 +158,12 @@ export async function startMock() {
     { id: ids.ben, alias: 'ben', name: 'Ben Builder', role: '' },
     { id: '0199a000-0000-7000-8000-000000000009', alias: 'cy', name: 'Cy Checker', role: 'Tester' },
   ];
+  const tickets = [
+    ticket({ key: 'chk-44', title: 'Refund the card' }),
+    ticket({ key: 'chk-43', title: 'Partial refund' }),
+    ticket({ key: 'chk-42' }),
+    ticket({ key: 'chk-41', title: 'Refund by wallet' }),
+  ];
   const customFields = [
     { id: ids.field, name: 'Customer', description: '', fieldType: 'Text', options: [], isRequired: true },
     { id: ids.field2, name: 'Severity', description: 'How bad it is.', fieldType: 'DropDown', options: ['Low', 'High'], isRequired: false },
@@ -166,9 +174,13 @@ export async function startMock() {
       status: 200,
       body: { companyId: ids.company, companyName: 'Acme', personId: ids.person, agentId: null, name: 'Ada Admin', via: 'Make', scopes: state.scopes },
     }),
-    'GET /teams': ({ url }) => page(teams, url),
+    'GET /teams': ({ url }) => page(teams.filter(t => holds(url, t.name, t.key)), url),
     'GET /projects': ({ url }) => page(projects, url),
-    'GET /people': ({ url }) => page(people, url),
+    'GET /people': ({ url }) => {
+      const email = url.searchParams.get('email');
+      return page(email === null ? people : people.filter(p => `${p.alias}@acme.test` === email.toLowerCase()), url);
+    },
+    'GET /tickets': ({ url }) => page(tickets.filter(t => holds(url, t.title, t.summary, t.key)), url),
     'GET /teams/{team}/custom-fields': ({ params, url }) => {
       if (!teams.some(t => t.key === params.team || t.id === params.team)) return error(404, 'Nothing in the company has that key or id.');
       if (!url.searchParams.get('ticketType')) return error(400, 'Name the ticket type.');
@@ -204,6 +216,20 @@ export async function startMock() {
         createdAt: '2026-12-15T08:05:00Z',
         editedAt: null,
         isRemoved: false,
+      },
+    }),
+    'POST /tickets/{ticket}/sub-tickets': ({ body }) => ({
+      status: 201,
+      body: {
+        id: ids.subTicket,
+        ticketId: ids.ticket,
+        title: body.title,
+        description: body.description ?? '',
+        subTicketType: body.subTicketType ?? 'Task',
+        workflowStatus: 'Selected',
+        assigneeIds: body.assigneeIds ?? [],
+        createdById: ids.person,
+        createdAt: '2026-12-15T08:05:00Z',
       },
     }),
     'POST /webhooks': ({ body }) => {
@@ -427,6 +453,12 @@ export async function startMock() {
     },
     close: () => new Promise(resolve => server.close(resolve)),
   };
+}
+
+/** Whether one of the values holds the call's search, as the server matches it. True when the call has none. */
+function holds(url, ...values) {
+  const search = url.searchParams.get('search');
+  return search === null || values.some(v => v?.toLowerCase().includes(search.toLowerCase()));
 }
 
 function pick(object, keys) {

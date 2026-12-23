@@ -1,0 +1,236 @@
+{
+  "name": "Log completed Cleo Board tickets in Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### How it works\nThis workflow is for teams that report on finished work in a spreadsheet. When a ticket on your team moves to Completed in Cleo Board, it writes a row to Google Sheets with the ticket key, title, ticket type, team, assignees, the time it was completed and a link.\n\nThere is one row for each ticket. A ticket that is opened again and completed again updates its row, and so does a webhook event that arrives twice.\n\n### Setup\n1. Install the community node `n8n-nodes-cleoboard`.\n2. In the trigger, choose your Cleo Board credential and your team. You need the right to edit the team.\n3. Make a sheet with these headings in row 1: Ticket key, Title, Ticket type, Team, Assignees, Completed at, Link.\n4. In **Add or update the row**, choose your Google Sheets credential, the spreadsheet and the sheet.\n5. Publish the workflow, move a ticket to Completed and check the row.\n\n### Customization\nSet **Belongs To** in the trigger to Company to log every team, which needs Manage webhooks in Cleo Board. Add a column by adding a field with the same name to **Lay out the row**.\n\n### Limitations\nCompleted at is in UTC. A ticket completed before you publish the workflow is not added. Values are written as plain text, so a title that starts with an equals sign is never run as a formula.",
+        "height": 760,
+        "width": 460
+      },
+      "id": "6839e350-21df-5597-9bd6-e7265c38ab8c",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -520,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Pick out finished tickets\nEvery other change of workflow status stops here.",
+        "height": 320,
+        "width": 420,
+        "color": 7
+      },
+      "id": "0f0f9b81-48a0-5434-a8e7-94f9b5b13f29",
+      "name": "Section 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Write one row for each ticket\nThe ticket key finds the row to update.",
+        "height": 320,
+        "width": 420,
+        "color": 7
+      },
+      "id": "e1f52aed-c593-51e7-9291-8e0077526361",
+      "name": "Section 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "triggerOn": "ticketStatusChanged",
+        "belongsTo": "team",
+        "team": "",
+        "options": {}
+      },
+      "id": "9748376d-3909-5725-87e2-0f7d0864984e",
+      "name": "When a ticket changes workflow status",
+      "type": "n8n-nodes-cleoboard.cleoBoardTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "5b458cb3-c63e-5240-bb80-e324c94712c7"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4d03b86d-5902-5c3c-b327-198fdc05dea0",
+              "leftValue": "={{ $json.data.changes.status.new }}",
+              "rightValue": "Completed",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c46ba8dc-ccec-5ba4-85a9-ef05ffe10fdf",
+      "name": "Only moves to Completed",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3dc450da-b660-5301-97ca-01dbe79f1b49",
+              "name": "Ticket key",
+              "value": "={{ $json.data.ticket.key }}",
+              "type": "string"
+            },
+            {
+              "id": "967eb47e-de81-5904-afeb-0855910672c2",
+              "name": "Title",
+              "value": "={{ $json.data.ticket.title }}",
+              "type": "string"
+            },
+            {
+              "id": "ecaedaf5-0a0d-531c-b6a5-f55c2eaae98a",
+              "name": "Ticket type",
+              "value": "={{ $json.data.ticket.ticketType }}",
+              "type": "string"
+            },
+            {
+              "id": "ea37cd5b-9fd9-539d-bab7-09d440fb34d8",
+              "name": "Team",
+              "value": "={{ $json.data.ticket.team?.name ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "dde457f9-d0e5-5438-a72b-7ac990bd1d72",
+              "name": "Assignees",
+              "value": "={{ ($json.data.ticket.assignees ?? []).map(person => person.name).join(', ') }}",
+              "type": "string"
+            },
+            {
+              "id": "6f042261-bcb4-587b-b4a5-fcfe86480ab3",
+              "name": "Completed at",
+              "value": "={{ $json.data.ticket.closedAt ?? $json.timestamp }}",
+              "type": "string"
+            },
+            {
+              "id": "c7212f31-1906-5b47-be15-a83c41b36936",
+              "name": "Link",
+              "value": "={{ $json.data.ticket.url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "c4f9bd8d-8528-564a-9a2e-d4d3fa3f939f",
+      "name": "Lay out the row",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        500,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "Ticket key"
+          ],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "7e4dba5a-762f-51c5-ac76-861c9ad34949",
+      "name": "Add or update the row",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        720,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "When a ticket changes workflow status": {
+      "main": [
+        [
+          {
+            "node": "Only moves to Completed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only moves to Completed": {
+      "main": [
+        [
+          {
+            "node": "Lay out the row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lay out the row": {
+      "main": [
+        [
+          {
+            "node": "Add or update the row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

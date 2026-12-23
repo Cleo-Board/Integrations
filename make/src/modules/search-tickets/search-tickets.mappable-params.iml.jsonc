@@ -1,0 +1,23 @@
+[
+	{
+		"name": "text",
+		"type": "text",
+		"label": "Text",
+		"help": "The title, summary or ticket key must hold this text as it is written here. Capitals do not matter.",
+		"required": true
+	},
+	{
+		"name": "team",
+		"type": "select",
+		"label": "Team",
+		"help": "Look only at the tickets of this team. Every team when empty. Map a team's key, such as `eng`, or its id.",
+		"options": "rpc://listTeams"
+	},
+	{
+		"name": "limit",
+		"type": "uinteger",
+		"label": "Limit",
+		"help": "The most tickets to find. Leave it empty to find every one.",
+		"default": 10
+	}
+]

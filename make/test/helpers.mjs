@@ -37,12 +37,14 @@ export const isOauthCommunication = spec =>
 /**
  * Every HTTP request to the public API in the app: { where, method, url, request }. Of Sign in with Cleo Board's,
  * only info calls the public API: authorize, token and refresh go to the OAuth addresses, which oauth.test.mjs checks.
+ * The universal module is left out: the person using it types its path, method and body.
  */
 export function requests() {
   const found = [];
   for (const file of codeFiles()) {
     if (!['communication', 'attach', 'detach'].includes(file.key)) continue;
     if (file.type === 'webhook' && file.key === 'communication') continue; // a receiver, not a request
+    if (file.type === 'module' && manifest.components.module[file.id].moduleType === 'universal') continue;
     const spec = readCode(file.path);
     const list = isOauthCommunication(spec) ? [{ ...spec.info, method: spec.info.method ?? 'GET' }] : [spec].flat();
     for (const request of list) {

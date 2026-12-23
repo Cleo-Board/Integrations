@@ -122,23 +122,29 @@ export async function cleoBoardRequest(
 	throw refusal(this, response.statusCode, body, call.itemIndex, authentication);
 }
 
-/** Reads every page of a list call, following nextCursor. */
+/** Reads a list call's pages, following nextCursor, until there are no more or it has as many items as asked for. */
 export async function cleoBoardList(
 	this: CleoBoardContext,
 	path: string,
 	qs: IDataObject = {},
+	{ most = Infinity, itemIndex }: { most?: number; itemIndex?: number } = {},
 ): Promise<IDataObject[]> {
 	const items: IDataObject[] = [];
 	let cursor: string | undefined;
 	// A guard against a cursor that never ends: 100 pages of 100 is far beyond any company.
 	for (let page = 0; page < 100; page++) {
-		const pageQs: IDataObject = { ...qs, limit: 100 };
+		const pageQs: IDataObject = { ...qs, limit: Math.min(100, most - items.length) };
 		if (cursor !== undefined) pageQs.cursor = cursor;
-		const { body } = await cleoBoardRequest.call(this, { method: 'GET', path, qs: pageQs });
+		const { body } = await cleoBoardRequest.call(this, {
+			method: 'GET',
+			path,
+			qs: pageQs,
+			itemIndex,
+		});
 		if (Array.isArray(body.items)) items.push(...(body.items as IDataObject[]));
 		cursor =
 			typeof body.nextCursor === 'string' && body.nextCursor !== '' ? body.nextCursor : undefined;
-		if (cursor === undefined) break;
+		if (cursor === undefined || items.length >= most) break;
 	}
 	return items;
 }

@@ -4,7 +4,7 @@
 // README.md.
 import assert from 'node:assert/strict';
 import { after, afterEach, before, beforeEach, describe, test } from 'node:test';
-import { publicApiEvents } from '../../scripts/contract.mjs';
+import { openApi, publicApiEvents } from '../../scripts/contract.mjs';
 import { catalogSamples, SAMPLES } from '../scripts/generate.mjs';
 import { ids, schemaRef, startMock } from './harness/mock-cleo-board.mjs';
 import {
@@ -83,7 +83,7 @@ describe('personal access token connection', () => {
     for (const address of [`${mock.address}/api/public/v1`, `${mock.address}/api/public/v1/`, mock.address]) {
       mock.reset();
       await testConnection(connectionFor(mock, { address }));
-      await runModule('findTicket', connectionFor(mock, { address }), { ticket: 'chk-42' });
+      await runModule('getTicket', connectionFor(mock, { address }), { ticket: 'chk-42' });
       assert.deepEqual(mock.calls().map(c => c.path), ['/api/public/v1/me', '/api/public/v1/tickets/chk-42'], address);
     }
   });
@@ -116,7 +116,7 @@ for (const kind of CONNECTIONS) {
     });
 
     test('every call carries the connection', async () => {
-      await runModule('findTicket', connection, { ticket: 'chk-42' });
+      await runModule('getTicket', connection, { ticket: 'chk-42' });
       assert.equal(mock.calls()[0].headers.authorization, kind.bearer(connection));
       assert.equal(mock.calls()[0].path, '/api/public/v1/tickets/chk-42');
     });
@@ -190,7 +190,7 @@ for (const kind of CONNECTIONS) {
       }
 
       test('a family trigger sends only the webhook events picked', async () => {
-        const [id] = webhooks.find(([, w]) => w.label === 'Release webhook event');
+        const [id] = webhooks.find(([, w]) => w.label === 'Watch releases');
         const form = defaults(code('webhook', id, 'params'));
         await attach(id, connection, { ...form, events: ['release.created', 'release.go_no_go_recorded'] });
         assert.deepEqual(mock.callsTo('POST /webhooks')[0].body.events, ['release.created', 'release.go_no_go_recorded']);
@@ -261,7 +261,7 @@ for (const kind of CONNECTIONS) {
     });
 
     describe('actions', () => {
-      test('Create ticket sends what was filled in and outputs the ticket', async () => {
+      test('Create a ticket sends what was filled in and outputs the ticket', async () => {
         const ticket = await runModule('createTicket', connection, {
           team: 'chk',
           title: 'Ship the checkout',
@@ -283,12 +283,12 @@ for (const kind of CONNECTIONS) {
         assert.ok(ticket.url.startsWith('https://'));
       });
 
-      test('Create ticket with only what it needs', async () => {
+      test('Create a ticket with only what it needs', async () => {
         await runModule('createTicket', connection, { team: 'eng', title: 'Look into slow pages', ticketType: 'Investigation' });
         assert.deepEqual(mock.callsTo('POST /tickets')[0].body, { team: 'eng', title: 'Look into slow pages', ticketType: 'Investigation' });
       });
 
-      test('Update ticket sends only the fields filled in', async () => {
+      test('Update a ticket sends only the fields filled in', async () => {
         const ticket = await runModule('updateTicket', connection, { ticket: 'chk-42', title: 'Ship guest checkout', assigneeIds: [] });
         const [call] = mock.callsTo('PATCH /tickets/{ticket}');
         assert.equal(call.path, '/api/public/v1/tickets/chk-42');
@@ -296,7 +296,7 @@ for (const kind of CONNECTIONS) {
         assert.equal(ticket.title, 'Ship guest checkout');
       });
 
-      test('Move ticket to Discarded with a discard reason', async () => {
+      test('Move a ticket to Discarded with a discard reason', async () => {
         const ticket = await runModule('moveTicket', connection, {
           ticket: 'chk-42',
           workflowStatus: 'Discarded',
@@ -311,27 +311,105 @@ for (const kind of CONNECTIONS) {
         assert.equal(ticket.workflowStatus, 'Discarded');
       });
 
-      test("Move ticket shows Cleo Board's message when it refuses", async () => {
+      test("Move a ticket shows Cleo Board's message when it refuses", async () => {
         const error = await refusal(runModule('moveTicket', connection, { ticket: 'chk-42', workflowStatus: 'Discarded' }));
         assert.equal(error.message, 'Say why the ticket is discarded.');
         assert.equal(error.type, 'RuntimeError');
       });
 
-      test('Add comment outputs the comment', async () => {
+      test('Add a comment outputs the comment', async () => {
         const comment = await runModule('addComment', connection, { ticket: 'chk-42', contentHtml: '<p>Done on staging.</p>', section: 'RAG' });
         assert.deepEqual(mock.callsTo('POST /tickets/{ticket}/comments')[0].body, { contentHtml: '<p>Done on staging.</p>', section: 'RAG' });
         assert.equal(comment.section, 'RAG');
         assert.equal(comment.id, ids.comment);
       });
 
-      test('Find ticket outputs the ticket, by ticket key or id', async () => {
-        assert.equal((await runModule('findTicket', connection, { ticket: 'chk-42' })).id, ids.ticket);
-        assert.equal((await runModule('findTicket', connection, { ticket: ids.ticket })).key, 'chk-42');
+      test('Get a ticket outputs the ticket, by ticket key or id', async () => {
+        assert.equal((await runModule('getTicket', connection, { ticket: 'chk-42' })).id, ids.ticket);
+        assert.equal((await runModule('getTicket', connection, { ticket: ids.ticket })).key, 'chk-42');
       });
 
-      test('Find ticket says no ticket was found on a 404', async () => {
-        const error = await refusal(runModule('findTicket', connection, { ticket: 'chk-404' }));
+      test('Get a ticket says no ticket was found on a 404', async () => {
+        const error = await refusal(runModule('getTicket', connection, { ticket: 'chk-404' }));
         assert.equal(error.message, 'No ticket found: nothing in the company has that ticket key or id.');
+      });
+
+      test('Add a sub ticket sends what is filled in and outputs the sub ticket', async () => {
+        const subTicket = await runModule('addSubTicket', connection, { ticket: 'chk-42', title: 'Test on staging', subTicketType: 'Testing', assigneeIds: [ids.ben] });
+        assert.deepEqual(mock.callsTo('POST /tickets/{ticket}/sub-tickets')[0].body, { title: 'Test on staging', subTicketType: 'Testing', assigneeIds: [ids.ben] });
+        assert.equal(subTicket.id, ids.subTicket);
+
+        await runModule('addSubTicket', connection, { ticket: 'chk-42', title: 'Book the room' });
+        assert.deepEqual(mock.callsTo('POST /tickets/{ticket}/sub-tickets')[1].body, { title: 'Book the room' });
+      });
+
+      test('Add a sub ticket offers every sub ticket type but Suggestion, which only agents make', () => {
+        const options = code('module', 'addSubTicket', 'mappableParams').find(p => p.name === 'subTicketType').options.map(o => o.value);
+        assert.deepEqual(options, openApi.components.schemas.SubTicketType.enum.filter(t => t !== 'Suggestion'));
+      });
+
+      test('Search tickets pages up to its limit, and outputs nothing when no ticket holds the text', async () => {
+        const found = await runModule('searchTickets', connection, { text: 'refund', team: 'chk', limit: 10 });
+        assert.deepEqual(found.map(t => t.key), ['chk-44', 'chk-43', 'chk-41']);
+        assert.deepEqual(mock.callsTo('GET /tickets').map(c => c.query), [
+          { search: 'refund', team: 'chk', limit: '100' },
+          { search: 'refund', team: 'chk', limit: '100', cursor: '2' },
+        ]);
+        assert.equal((await runModule('searchTickets', connection, { text: 'refund', limit: 1 })).length, 1);
+        // With Limit empty, every ticket is found.
+        assert.equal((await runModule('searchTickets', connection, { text: 'refund' })).length, 3);
+        assert.deepEqual(await runModule('searchTickets', connection, { text: 'invoice', limit: 10 }), []);
+      });
+
+      test('Search people outputs the person, or nothing', async () => {
+        assert.deepEqual((await runModule('searchPeople', connection, { email: 'ben@acme.test' })).map(p => p.id), [ids.ben]);
+        assert.deepEqual(await runModule('searchPeople', connection, { email: 'nobody@acme.test' }), []);
+      });
+
+      test("Search people shows Cleo Board's message when the connection may not read sign-in emails", async () => {
+        const message = 'Finding a person by email needs View accounts in Cleo Board.';
+        mock.answer('GET /people', { status: 403, body: { message } });
+        assert.equal((await refusal(runModule('searchPeople', connection, { email: 'ben@acme.test' }))).message, message);
+      });
+
+      test('Search teams finds by name or key', async () => {
+        assert.deepEqual((await runModule('searchTeams', connection, { text: 'ENG', limit: 10 })).map(t => t.key), ['eng']);
+      });
+
+      test('Make an API call sends what is typed, with the connection, and outputs the whole answer', async () => {
+        const headers = [{ key: 'Content-Type', value: 'application/json' }];
+        const listed = await runModule('makeApiCall', connection, {
+          url: '/api/public/v1/teams', method: 'GET', headers, qs: [{ key: 'search', value: 'ENG' }],
+        });
+        assert.equal(listed.statusCode, 200);
+        assert.deepEqual(listed.body.items.map(t => t.key), ['eng']);
+        assert.match(listed.headers['content-type'], /json/);
+        const [call] = mock.callsTo('GET /teams');
+        assert.deepEqual(call.query, { search: 'ENG' });
+        assert.equal(call.headers.authorization, kind.bearer(connection));
+
+        // The slash is optional, and a body is the JSON text typed or mapped.
+        const body = { team: 'chk', title: 'Ship the checkout', ticketType: 'Support' };
+        const created = await runModule('makeApiCall', connection, {
+          url: 'api/public/v1/tickets', method: 'POST', headers, body: JSON.stringify(body),
+        });
+        assert.equal(created.body.title, 'Ship the checkout');
+        assert.deepEqual(mock.callsTo('POST /tickets')[0].body, body);
+      });
+
+      test('Make an API call never sends the token to another server, whatever path is typed', async () => {
+        const { evaluate } = await import('./harness/iml.mjs');
+        const { url } = code('module', 'makeApiCall', 'communication');
+        for (const typed of ['https://evil.test/x', '//evil.test/x', '@evil.test', '.evil.test', '/../../x', '\\\\evil.test', ':8443/x']) {
+          const sentTo = new URL(evaluate(url, { connection, parameters: { url: typed } }));
+          assert.equal(sentTo.origin, new URL(mock.address).origin, typed);
+        }
+      });
+
+      test("Make an API call shows Cleo Board's message when it is refused", async () => {
+        mock.answer('GET /teams', { status: 403, body: { message: 'Your company switched the public API off.' } });
+        const refused = await refusal(runModule('makeApiCall', connection, { url: '/api/public/v1/teams', method: 'GET' }));
+        assert.equal(refused.message, 'Your company switched the public API off.');
       });
 
       test('a 429 is a rate limit error, and a 503 a connection error Make retries', async () => {
@@ -341,13 +419,13 @@ for (const kind of CONNECTIONS) {
         assert.equal(limited.message, 'Too many calls. Try again in 30 seconds.');
 
         mock.answer('GET /tickets/{ticket}', { status: 503, body: { message: 'Permissions cannot be checked right now.' } });
-        const down = await refusal(runModule('findTicket', connection, { ticket: 'chk-42' }));
+        const down = await refusal(runModule('getTicket', connection, { ticket: 'chk-42' }));
         assert.equal(down.type, 'ConnectionError');
         assert.equal(down.message, 'Permissions cannot be checked right now.');
       });
 
       test('a revoked connection on an action reads as the design says', async () => {
-        const error = await refusal(runModule('findTicket', kind.revoked(connection), { ticket: 'chk-42' }));
+        const error = await refusal(runModule('getTicket', kind.revoked(connection), { ticket: 'chk-42' }));
         assert.equal(error.type, 'InvalidAccessTokenError');
         assert.equal(error.message, CONNECTION_401);
       });

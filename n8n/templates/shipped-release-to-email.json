@@ -1,0 +1,229 @@
+{
+  "name": "Email people when a Cleo Board release ships",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### How it works\nThis workflow is for teams whose support, sales or customers want to know the moment something ships. When a release your team owns becomes Released in Cleo Board, it sends one email from Gmail with the release's name, the date, its owner team and a link.\n\nEach webhook event is acted on once, so nobody gets the same email twice when Cleo Board sends one again.\n\n### Setup\n1. Install the community node `n8n-nodes-cleoboard`.\n2. In the trigger, choose your Cleo Board credential and the team that owns the releases. You need the right to edit the team.\n3. In **Write the email**, replace `your-list@example.com` with the address to send to. Separate more than one with commas.\n4. In **Send the email**, choose your Gmail credential.\n5. Publish the workflow. Ship a small release to a test address first.\n\n### Customization\nSet **Belongs To** in the trigger to Company for every team's releases, which needs Manage webhooks in Cleo Board. Swap Gmail for Send Email, Outlook or Slack, and use the same subject and message.\n\n### Limitations\nThe link opens only for people who can sign in to your company in Cleo Board. The webhook event does not carry the release notes.",
+        "height": 720,
+        "width": 460
+      },
+      "id": "9b962f15-a302-59bb-b493-dfd19d869991",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -520,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Pick out shipped releases\nOther changes of release status, and repeats, stop here.",
+        "height": 320,
+        "width": 640,
+        "color": 7
+      },
+      "id": "b4c89b62-c7b6-5907-a116-bc8068b3b5da",
+      "name": "Section 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Tell people\nThe address, subject and words are all in one node.",
+        "height": 320,
+        "width": 420,
+        "color": 7
+      },
+      "id": "247ce8b9-04f2-52d7-ad69-4a56e6430fcc",
+      "name": "Section 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        680,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "triggerOn": "releaseEvent",
+        "events": [
+          "release.status_changed"
+        ],
+        "belongsTo": "team",
+        "team": "",
+        "options": {}
+      },
+      "id": "a17778c1-a95b-55b3-8a5e-d3e43724902f",
+      "name": "When a release changes status",
+      "type": "n8n-nodes-cleoboard.cleoBoardTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "a1cab320-1d9b-5a33-9d3f-c56543291c72"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4d03b86d-5902-5c3c-b327-198fdc05dea0",
+              "leftValue": "={{ $json.data.changes.status.new }}",
+              "rightValue": "Released",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "aed418bd-ddc6-5d69-8aee-037022d57137",
+      "name": "Only shipped releases",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "dedupeValue": "={{ $json.id }}",
+        "options": {}
+      },
+      "id": "a5ec34dd-4bf4-54f3-b6e0-d3f409dcca70",
+      "name": "Skip a repeated webhook event",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "27e5f1c8-ebc7-5b25-ad29-0a0358dfabd0",
+              "name": "to",
+              "value": "your-list@example.com",
+              "type": "string"
+            },
+            {
+              "id": "16794825-c6ab-5264-a57c-38d9f2d84ab3",
+              "name": "subject",
+              "value": "={{ $json.data.release.name }} has shipped",
+              "type": "string"
+            },
+            {
+              "id": "6d6e510b-0357-5b47-9cd5-d38285caff7f",
+              "name": "message",
+              "value": "=<p><strong>{{ String($json.data.release.name).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;') }}</strong> shipped on {{ DateTime.fromISO($json.timestamp).setLocale('en-GB').toFormat('d MMMM yyyy') }}.</p><p>Owner team: {{ String($json.data.release.ownerTeam?.name ?? 'none').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;') }}</p><p><a href=\"{{ $json.data.release.url }}\">Open the release in Cleo Board</a></p>",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "05d9bbea-2b4d-5ff4-94b8-ee0019b9c64f",
+      "name": "Write the email",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailType": "html",
+        "message": "={{ $json.message }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "5f5a2709-b296-5e89-a01e-6ad96e89d748",
+      "name": "Send the email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        940,
+        0
+      ],
+      "webhookId": "5e46eb7c-5e89-5efb-94d5-88704bf4b7c4"
+    }
+  ],
+  "connections": {
+    "When a release changes status": {
+      "main": [
+        [
+          {
+            "node": "Only shipped releases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only shipped releases": {
+      "main": [
+        [
+          {
+            "node": "Skip a repeated webhook event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip a repeated webhook event": {
+      "main": [
+        [
+          {
+            "node": "Write the email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the email": {
+      "main": [
+        [
+          {
+            "node": "Send the email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

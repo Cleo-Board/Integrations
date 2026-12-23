@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { events, hasCall, openApi, publicApiEvents } from '../../scripts/contract.mjs';
-import { ALT_CONNECTION, CONNECTION } from '../scripts/generate.mjs';
+import { ACTIONS, ALT_CONNECTION, CONNECTION, GROUPS, TRIGGERS } from '../scripts/generate.mjs';
 import { evaluate } from './harness/iml.mjs';
 import { apiPath, eachParam, manifest, readCode, requests } from './helpers.mjs';
 
@@ -98,7 +98,8 @@ test('every webhook event the app offers is in contract/events.json with publicA
 test('every trigger in docs/design.md is here with its webhook events', () => {
   const rows = tableRows('| Trigger | Webhook events |');
   assert.equal(rows.length, 13);
-  for (const [label, eventsCell] of rows) {
+  for (const [name, eventsCell] of rows) {
+    const label = TRIGGERS.find(t => t.design === name)?.label;
     const module = moduleByLabel(label);
     assert.equal(module.moduleType, 'instant_trigger', label);
     const webhook = manifest.components.webhook[module.webhook];
@@ -119,10 +120,8 @@ test('every trigger in docs/design.md is here with its webhook events', () => {
       const labels = Object.fromEntries(events.map(e => [e.name, e.label]));
       for (const o of picker.options) assert.equal(o.label, labels[o.value]);
       const first = publicApiEvents(family)[0].label;
-      assert.equal(
-        module.description.toLowerCase(),
-        `starts when a webhook event about ${module.description.match(/about (.+) happens/)[1].toLowerCase()} happens, such as ${first.toLowerCase()}.`,
-      );
+      assert.match(module.description, /^Triggers when a webhook event occurs related to [^,]+, such as /);
+      assert.ok(module.description.toLowerCase().endsWith(`, such as ${first.toLowerCase()}.`), label);
     } else {
       const expected = [...eventsCell.matchAll(/`([^`]+)`/g)].map(m => m[1]);
       assert.deepEqual(attach.body.events, expected, label);
@@ -146,13 +145,19 @@ test('every trigger in docs/design.md is here with its webhook events', () => {
 
 test('every action in docs/design.md is here, calling what the design says', () => {
   const rows = tableRows('| Action | Call | Inputs |');
-  assert.equal(rows.length, 5);
-  for (const [label, call] of rows) {
+  assert.equal(rows.length, 9);
+  for (const [name, call] of rows) {
+    const label = ACTIONS.find(a => a.design === name)?.label;
     const module = moduleByLabel(label);
     const [, method, path] = /`(\w+) ([^`]+)`/.exec(call);
     const communication = readCode(module.codeFiles.communication);
     assert.equal(communication.method, method, label);
-    assert.equal(apiPath(communication.url).replace(/\{p\}/g, '{}'), path.replace(/\{[^}]+\}/g, '{}'), label);
+    const [address, search] = path.split('?');
+    assert.equal(apiPath(communication.url).replace(/\{p\}/g, '{}'), address.replace(/\{[^}]+\}/g, '{}'), label);
+    // A search names what it searches by, such as ?search=.
+    if (search) {
+      assert.ok(search.replace('=', '') in communication.qs, `${label} searches by ${search}`);
+    }
     // Each input is a parameter, and each parameter of a body call is sent.
     const params = readCode(module.codeFiles.mappableParams);
     if (communication.body) {
@@ -163,10 +168,77 @@ test('every action in docs/design.md is here, calling what the design says', () 
   }
 });
 
+test('there is one universal module, with the label and description Make sets', () => {
+  const universal = Object.values(manifest.components.module).filter(m => m.moduleType === 'universal');
+  assert.deepEqual(universal.map(m => [m.label, m.description]), [
+    [
+      'Make an API call',
+      "Sends a custom API call to Cleo Board. You can use this to call endpoints that aren't covered by existing modules.",
+    ],
+  ]);
+  const [url] = readCode(universal[0].codeFiles.mappableParams);
+  const example = /`\/api\/public\/v1([^`]+)`/.exec(url.help)[1];
+  assert.ok(hasCall('GET', example), `the example path ${example} is in the contract`);
+});
+
+test("every module's label and description follow the formats Make's review asks for", () => {
+  const modules = Object.values(manifest.components.module);
+  const formats = {
+    instant_trigger: [/^Watch (new )?[A-Za-z ]+$/, /^Triggers when an? /],
+    action: [/^(Get|Create|Update|Move|Add) an? [a-z ]+$/, /^(Returns information about a specific|Creates a new|Updates an?|Moves an?|Adds an?) /],
+    search: [/^Search [a-z ]+$/, /^Returns a list of [a-z]+ filtered by /],
+    universal: [/^Make an API call$/, /^Sends a custom API call to Cleo Board\. /],
+  };
+  for (const m of modules) {
+    const [label, description] = formats[m.moduleType];
+    assert.match(m.label, label);
+    assert.match(m.description, description);
+    // The verb of an action's description is its label's, and a search is the only module that returns several items.
+    const { iterate } = readCode(m.codeFiles.communication).response ?? {};
+    assert.equal(Boolean(iterate), m.moduleType === 'search', m.label);
+  }
+  assert.equal(new Set(modules.map(m => m.label)).size, modules.length, 'two modules have the same label');
+  assert.deepEqual(GROUPS.map(g => g.label), ['Triggers', 'Tickets', 'People and teams', 'Other']);
+});
+
+test('a limit people set starts at 10, comes last and may be left empty', () => {
+  const searches = Object.values(manifest.components.module).filter(m => m.moduleType === 'search');
+  const limits = searches.map(m => readCode(m.codeFiles.mappableParams)).filter(params => params.some(p => p.name === 'limit'));
+  assert.equal(limits.length, 2);
+  for (const params of limits) {
+    const limit = params.at(-1);
+    assert.deepEqual([limit.name, limit.default, limit.required, limit.advanced], ['limit', 10, undefined, undefined]);
+  }
+});
+
+test('lists read from Cleo Board start in map mode where a module gets or updates, with ID in their label', () => {
+  let found = 0;
+  for (const [id, m] of Object.entries(manifest.components.module)) {
+    eachParam(readCode(m.codeFiles.mappableParams), param => {
+      if (typeof param.options !== 'string' || !param.options.startsWith('rpc://')) return;
+      const maps = ['read', 'update', 'delete'].includes(m.actionCrud);
+      assert.equal(param.mode, maps ? 'edit' : undefined, `${id} ${param.name}`);
+      assert.equal(/\bIDs?\b/.test(param.label), maps, `${id} ${param.name}`);
+      if (maps) found += 1;
+    });
+  }
+  assert.equal(found, 2);
+});
+
+test('every list and search stops at a limit, which Make asks for before a review', () => {
+  for (const type of ['rpc', 'module']) {
+    for (const [id, component] of Object.entries(manifest.components[type])) {
+      for (const request of [readCode(component.codeFiles.communication)].flat()) {
+        if (request.response?.iterate) assert.ok(request.response.limit, `${type} ${id} has no limit`);
+      }
+    }
+  }
+});
+
 test('the ticket type, sub-type, workflow status and discard reason choices are the design ones and the contract ones', () => {
-  const create = readCode(moduleByLabel('Create ticket').codeFiles.mappableParams);
-  const update = readCode(moduleByLabel('Update ticket').codeFiles.mappableParams);
-  const move = readCode(moduleByLabel('Move ticket').codeFiles.mappableParams);
+  const create = readCode(moduleByLabel('Create a ticket').codeFiles.mappableParams);
+  const update = readCode(moduleByLabel('Update a ticket').codeFiles.mappableParams);
+  const move = readCode(moduleByLabel('Move a ticket').codeFiles.mappableParams);
   const byName = (params, name) => params.find(p => p.name === name);
 
   const ticketTypes = [
@@ -233,6 +305,7 @@ test('the address drops a trailing slash and a trailing /api/public/v1, the same
   const files = [
     manifest.generalCodeFiles.base,
     ...Object.values(manifest.components.connection).map(c => c.codeFiles.communication),
+    manifest.components.module.makeApiCall.codeFiles.communication,
   ];
   const expressions = files.flatMap(path => addressExpressions(readCode(path)));
   assert.ok(expressions.length >= 8, `only ${expressions.length} address expressions found`);
@@ -292,13 +365,17 @@ test("Sign in with Cleo Board calls the OAuth addresses the contract's oauth sch
   assert.deepEqual(readCode(manifest.components.connection[CONNECTION].codeFiles.common), { clientId: 'cleoboard-make' });
 });
 
-test('every interface field of a module that outputs a ticket or comment is in the contract schema', () => {
+test('every interface field of an action or search is in the contract schema', () => {
   for (const [label, schema] of [
-    ['Create ticket', 'Ticket'],
-    ['Update ticket', 'Ticket'],
-    ['Move ticket', 'Ticket'],
-    ['Find ticket', 'Ticket'],
-    ['Add comment', 'Comment'],
+    ['Create a ticket', 'Ticket'],
+    ['Update a ticket', 'Ticket'],
+    ['Move a ticket', 'Ticket'],
+    ['Get a ticket', 'Ticket'],
+    ['Search tickets', 'Ticket'],
+    ['Search people', 'Person'],
+    ['Search teams', 'Team'],
+    ['Add a sub ticket', 'SubTicket'],
+    ['Add a comment', 'Comment'],
   ]) {
     const iface = readCode(moduleByLabel(label).codeFiles.interface);
     assert.deepEqual(iface.map(p => p.name), Object.keys(schemas[schema].properties), label);

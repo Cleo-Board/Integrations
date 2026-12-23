@@ -176,7 +176,10 @@ describe('the words', () => {
   });
 
   it("use Cleo Board's terms: never an issue, a task, a stage or a state", () => {
-    for (const { text } of visibleTexts()) {
+    // Task is the name of a sub ticket type, so it may be a choice and be named as the one used when none is picked.
+    const subTicketType = ({ text, kind }) =>
+      (kind === 'choice' && text === 'Task') || text === 'What kind of small work it is. Task when empty.';
+    for (const { text } of visibleTexts().filter(t => !subTicketType(t))) {
       assert.doesNotMatch(text, /\b(issues?|tasks?|stages?|states?|sprints?)\b/i, text);
     }
   });

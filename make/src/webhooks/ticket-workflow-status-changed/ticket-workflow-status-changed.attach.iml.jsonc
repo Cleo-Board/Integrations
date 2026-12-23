@@ -6,7 +6,7 @@
 		"events": [
 			"ticket.status_changed"
 		],
-		"name": "Make: Ticket workflow status changed",
+		"name": "Make: Watch ticket workflow status changes",
 		"team": "{{if(parameters.belongsTo === 'team', parameters.team, undefined)}}",
 		"project": "{{if(parameters.belongsTo === 'project', parameters.project, undefined)}}",
 		"orgUnit": "{{if(parameters.belongsTo === 'orgUnit', parameters.orgUnit, undefined)}}",

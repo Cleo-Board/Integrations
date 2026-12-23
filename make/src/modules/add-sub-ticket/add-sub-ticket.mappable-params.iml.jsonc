@@ -1,0 +1,48 @@
+[
+	{
+		"name": "ticket",
+		"type": "text",
+		"label": "Ticket key",
+		"help": "The ticket key, such as `eng-142`, or the ticket's id.",
+		"required": true
+	},
+	{
+		"name": "title",
+		"type": "text",
+		"label": "Title",
+		"help": "What has to be done, in a few words.",
+		"required": true
+	},
+	{
+		"name": "subTicketType",
+		"type": "select",
+		"label": "Sub ticket type",
+		"help": "What kind of small work it is. Task when empty.",
+		"options": [
+			{ "label": "Task", "value": "Task" },
+			{ "label": "Bug", "value": "Bug" },
+			{ "label": "Development", "value": "Development" },
+			{ "label": "Testing", "value": "Testing" },
+			{ "label": "Solution design", "value": "SolutionDesign" },
+			{ "label": "Documentation", "value": "Documentation" },
+			{ "label": "Collaboration", "value": "Collaboration" },
+			{ "label": "Investigation", "value": "Investigation" },
+			{ "label": "Review", "value": "Review" }
+		]
+	},
+	{
+		"name": "description",
+		"type": "text",
+		"label": "Description",
+		"help": "More about the work.",
+		"multiline": true
+	},
+	{
+		"name": "assigneeIds",
+		"type": "select",
+		"label": "Assignees",
+		"help": "The people to assign the sub ticket to.",
+		"multiple": true,
+		"options": "rpc://listPeople"
+	}
+]

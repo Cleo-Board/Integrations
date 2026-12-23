@@ -25,7 +25,7 @@ test('a sample of ticket.created loads', { skip }, async () => {
   assert.equal(sample.type, 'ticket.created');
 });
 
-test('New ticket switches on and off', { skip }, async () => {
+test('Watch new tickets switches on and off', { skip }, async () => {
   const form = defaults(code('webhook', 'newTicket', 'params'));
   const kept = await attach('newTicket', connection, form, { id: 1, url: 'https://example.com/cleo-board-make-live-test' });
   assert.ok(kept.externalHookId);

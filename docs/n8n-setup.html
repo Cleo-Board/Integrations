@@ -115,7 +115,7 @@
       <span>Cleo Board</span>
     </div>
     <h1>Connect Cleo Board to n8n</h1>
-    <p>Start an n8n workflow when something happens in Cleo Board, and create, update, move, comment on and find tickets from any workflow.</p>
+    <p>Start an n8n workflow when something happens in Cleo Board, and create, update, move, comment on and find tickets, add sub tickets, and find people and teams, from any workflow.</p>
   </div>
 </header>
 
@@ -221,6 +221,13 @@
         <li>Select <strong>Execute workflow</strong>, then create a ticket on that team in Cleo Board within two minutes. The workflow runs once and the comment appears on the ticket.</li>
         <li>Publish the workflow (activate it, on older n8n). From now on it runs for every new ticket on the team.</li>
       </ol>
+      <h3>Ready-made workflows</h3>
+      <p>Download one, then choose <strong>Import from file</strong> in a new workflow's menu. Each says how to set it up in a note on the canvas.</p>
+      <ul>
+        <li><a href="https://github.com/Cleo-Board/Integrations/blob/main/n8n/templates/form-to-ticket.json">Form to ticket</a>: a form anybody can fill in becomes a ticket. Asking for the same thing twice adds a comment instead.</li>
+        <li><a href="https://github.com/Cleo-Board/Integrations/blob/main/n8n/templates/completed-ticket-to-sheet.json">Completed ticket to sheet</a>: one row in Google Sheets for each ticket that moves to Completed.</li>
+        <li><a href="https://github.com/Cleo-Board/Integrations/blob/main/n8n/templates/shipped-release-to-email.json">Shipped release to email</a>: an email from Gmail when a release ships.</li>
+      </ul>
     </section>
 
     <section id="reference">
@@ -250,7 +257,11 @@
             <tr><td>Update</td><td>Changes a ticket's title, summary, description, ticket type, sub-type, assignees or custom fields. Assignees replaces everybody assigned.</td></tr>
             <tr><td>Move</td><td>Moves a ticket to a workflow status, and a custom status inside it. Moving to Discarded needs a discard reason.</td></tr>
             <tr><td>Add Comment</td><td>Adds a comment to a ticket, in the General discussion section unless you name another, or as a reply to a comment.</td></tr>
+            <tr><td>Add Sub Ticket</td><td>Adds a sub ticket to a ticket, with a title and a sub ticket type.</td></tr>
             <tr><td>Find</td><td>Gives back the ticket with a ticket key, or nothing when there is none.</td></tr>
+            <tr><td>Find by Text</td><td>Finds tickets whose title, summary or ticket key holds the text, the newest change first.</td></tr>
+            <tr><td>Find by Email, under Person</td><td>Finds the person who signs in with that email. The person connected needs <strong>View accounts</strong> in Cleo Board, and the email itself is never given back.</td></tr>
+            <tr><td>Find, under Team</td><td>Finds a team by its name or key.</td></tr>
           </tbody>
         </table>
       </div>

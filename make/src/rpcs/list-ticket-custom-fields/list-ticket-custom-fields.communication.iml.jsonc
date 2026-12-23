@@ -18,6 +18,7 @@
 			"subType": "{{ifempty(temp.subType, undefined)}}"
 		},
 		"response": {
+			"limit": 500,
 			"iterate": "{{body.items}}",
 			"output": {
 				"label": "{{item.name}}{{if(item.isRequired, ' (required)', emptystring)}}",

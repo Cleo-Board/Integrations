@@ -4,7 +4,7 @@
 	"body": {
 		"url": "{{webhook.url}}",
 		"events": "{{parameters.events}}",
-		"name": "Make: Work Exchange webhook event",
+		"name": "Make: Watch Work Exchange",
 		"team": "{{if(parameters.belongsTo === 'team', parameters.team, undefined)}}",
 		"project": "{{if(parameters.belongsTo === 'project', parameters.project, undefined)}}",
 		"orgUnit": "{{if(parameters.belongsTo === 'orgUnit', parameters.orgUnit, undefined)}}",

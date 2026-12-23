@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const { describe, it } = require('node:test');
 
-const { App, appTester, authData, cleoBoard, rejects, ticket } = require('./support');
+const { App, appTester, authData, cleoBoard, contract, rejects, ticket } = require('./support');
 
 const perform = (kind, key, inputData) => appTester(App[kind][key].operation.perform, { authData, inputData });
 const fields = (kind, key, inputData) => appTester(App[kind][key].operation.inputFields, { authData, inputData });
@@ -292,5 +292,95 @@ describe('Find ticket', () => {
   it('asks for a ticket key when none is given', async () => {
     const error = await rejects(perform('searches', 'find_ticket', { ticket: '' }));
     assert.equal(error.message, 'Give a ticket key, such as eng-142, or a ticket id.');
+  });
+});
+
+describe('Add sub ticket', () => {
+  it('adds the sub ticket and answers with it whole', async () => {
+    const subTicket = require('../lib/samples/sub-ticket');
+    const sent = expectBody('post', '/tickets/eng-142/sub-tickets', 201, subTicket);
+    const result = await perform('creates', 'add_sub_ticket', {
+      ticket: 'eng-142',
+      title: 'Test guest checkout on staging',
+      subTicketType: 'Testing',
+      description: 'Pay once by card and once by wallet.',
+      assigneeIds: ['0199a000-0000-7000-8000-000000000003'],
+    });
+    assert.deepEqual(result, subTicket);
+    assert.deepEqual(sent, {
+      title: 'Test guest checkout on staging',
+      subTicketType: 'Testing',
+      description: 'Pay once by card and once by wallet.',
+      assigneeIds: ['0199a000-0000-7000-8000-000000000003'],
+    });
+  });
+
+  it('leaves the sub ticket type to Cleo Board, Task, when empty, and empty fields out', async () => {
+    const sent = expectBody('post', '/tickets/eng-142/sub-tickets', 201, require('../lib/samples/sub-ticket'));
+    await perform('creates', 'add_sub_ticket', { ticket: 'eng-142', title: 'Book the room', subTicketType: '', description: '', assigneeIds: [] });
+    assert.deepEqual(sent, { title: 'Book the room' });
+  });
+
+  it('offers every sub ticket type the contract has but Suggestion, which only agents make', async () => {
+    const { openApi } = await contract();
+    const offered = App.creates.add_sub_ticket.operation.inputFields.find(f => f.key === 'subTicketType').choices.map(c => c.value);
+    assert.deepEqual(offered, openApi.components.schemas.SubTicketType.enum.filter(t => t !== 'Suggestion'));
+  });
+});
+
+describe('Find ticket by text', () => {
+  it('finds tickets holding the text, in the order Cleo Board answers', async () => {
+    const newest = ticket({ key: 'chk-9' });
+    const older = ticket({ key: 'chk-2' });
+    cleoBoard().get('/tickets').query({ search: 'guest checkout', limit: 25, team: 'chk' }).reply(200, { items: [newest, older], nextCursor: 'more' });
+    const found = await perform('searches', 'find_ticket_by_text', { text: ' guest checkout ', team: 'chk' });
+    assert.deepEqual(found.map(t => t.key), ['chk-9', 'chk-2']);
+  });
+
+  it('finds nothing, without an error, when no ticket holds it', async () => {
+    cleoBoard().get('/tickets').query({ search: 'nothing', limit: 25 }).reply(200, { items: [], nextCursor: null });
+    assert.deepEqual(await perform('searches', 'find_ticket_by_text', { text: 'nothing', team: '' }), []);
+  });
+
+  it('asks for the text rather than finding every ticket', async () => {
+    const error = await rejects(perform('searches', 'find_ticket_by_text', { text: ' ' }));
+    assert.equal(error.message, 'Give the text to look for.');
+  });
+});
+
+describe('Find person by email', () => {
+  const person = require('../lib/samples/person');
+
+  it('finds the person by the email they sign in with', async () => {
+    cleoBoard().get('/people').query({ email: 'ben@acme.test' }).reply(200, { items: [person], nextCursor: null });
+    assert.deepEqual(await perform('searches', 'find_person_by_email', { email: ' ben@acme.test ' }), [person]);
+  });
+
+  it("shows Cleo Board's message when the connection may not read sign-in emails", async () => {
+    const message = 'Finding a person by email needs View accounts in Cleo Board.';
+    cleoBoard().get('/people').query({ email: 'ben@acme.test' }).reply(403, { message });
+    const error = await rejects(perform('searches', 'find_person_by_email', { email: 'ben@acme.test' }));
+    assert.equal(error.message, message);
+  });
+
+  it('asks for the email rather than finding everybody', async () => {
+    const error = await rejects(perform('searches', 'find_person_by_email', { email: '' }));
+    assert.equal(error.message, 'Give the email address the person signs in with.');
+  });
+});
+
+describe('Find team', () => {
+  const team = (key, name) => ({ ...require('../lib/samples/team'), id: `team-${name}`, key, name });
+
+  it('puts the exact key first, then the exact name, from every page', async () => {
+    cleoBoard().get('/teams').query({ search: 'ENG', limit: 100 }).reply(200, { items: [team('ceng', 'Core engine'), team('e2', 'Eng')], nextCursor: 'two' });
+    cleoBoard().get('/teams').query({ search: 'ENG', limit: 100, cursor: 'two' }).reply(200, { items: [team('eng', 'Platform')], nextCursor: null });
+    const found = await perform('searches', 'find_team', { text: 'ENG' });
+    assert.deepEqual(found.map(t => t.name), ['Platform', 'Eng', 'Core engine']);
+  });
+
+  it('asks for a name or key when none is given', async () => {
+    const error = await rejects(perform('searches', 'find_team', {}));
+    assert.equal(error.message, "Give the team's name or key.");
   });
 });

@@ -55,6 +55,7 @@ const assigneesField = ({ replaces }) => ({
   required: false,
   list: true,
   dynamic: 'person_list.id.label',
+  search: 'find_person_by_email.id',
   helpText: replaces
     ? 'Everybody the ticket is assigned to from now on. People left out are unassigned. Leave empty to keep the assignees as they are.'
     : 'The people to assign the ticket to.',

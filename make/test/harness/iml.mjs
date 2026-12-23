@@ -20,6 +20,8 @@ const FUNCTIONS = {
   map: (array, key) => (Array.isArray(array) ? array.map(item => get(item, key)) : []),
   contains: (container, value) =>
     Array.isArray(container) ? container.includes(value) : typeof container === 'string' && container.includes(value),
+  toCollection: (array, key, value) =>
+    Array.isArray(array) ? Object.fromEntries(array.map(item => [get(item, key), get(item, value)])) : undefined,
   first: array => (Array.isArray(array) ? array[0] : undefined),
   join: (array, separator) => (Array.isArray(array) ? array.join(separator) : undefined),
   length: value => (value === undefined || value === null ? 0 : value.length),
@@ -72,7 +74,10 @@ export function evaluate(value, context) {
   if (typeof value === 'string') return evaluateString(value, context);
   if (Array.isArray(value)) return value.map(v => evaluate(v, context));
   if (value && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, evaluate(v, context)]));
+    // The key {{...}} spreads its collection into the object, as Make documents for its universal module.
+    return Object.fromEntries(
+      Object.entries(value).flatMap(([k, v]) => (k === '{{...}}' ? Object.entries(evaluate(v, context) ?? {}) : [[k, evaluate(v, context)]])),
+    );
   }
   return value;
 }

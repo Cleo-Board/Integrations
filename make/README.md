@@ -1,7 +1,7 @@
 # Cleo Board for Make
 
 The Cleo Board custom app for [Make](https://www.make.com): instant triggers on Cleo Board webhook events, and modules
-that create, update, move, comment on and find tickets. It calls the public API and nothing else, as
+that create, update, move, comment on and find tickets, add sub tickets, and find people and teams. It calls the public API and nothing else, as
 `../docs/design.md` sets out. `src/README.md` is the readme Make shows people who use the app.
 
 ## What it offers
@@ -11,11 +11,15 @@ that create, update, move, comment on and find tickets. It calls the public API 
   for the public API address, such as `https://api.staging.cleoboard.com`, and drop a trailing slash and a trailing
   `/api/public/v1`, so the address the Information Center shows can be pasted as it is. Both are tested with
   `GET /me` and named `{name} at {companyName}`.
-- **Instant triggers**, each with its own webhook: New ticket, Ticket workflow status changed, New comment, and a
-  webhook event trigger for each event family (Ticket, Comment, Project, Portfolio, Release, Decision, Approval, Work
-  Exchange, Dependency and Product). Switching one on calls `POST /webhooks` and keeps the webhook's id. Switching it
-  off calls `DELETE /webhooks/{id}`. Every bundle is the webhook event whole, and `ping` is dropped.
-- **Actions**: Create ticket, Update ticket, Move ticket and Add comment. **Search**: Find ticket.
+- **Instant triggers**, each with its own webhook: Watch new tickets, Watch ticket workflow status changes, Watch new
+  comments, and one for each event family (Watch tickets, comments, projects, portfolios, releases, decision logs,
+  approval proposals, Work Exchange, dependencies and products). Switching one on calls `POST /webhooks` and keeps the
+  webhook's id. Switching it off calls `DELETE /webhooks/{id}`. Every bundle is the webhook event whole, and `ping` is
+  dropped.
+- **Actions**: Get a ticket, Create a ticket, Update a ticket, Move a ticket, Add a comment and Add a sub ticket.
+  **Searches**: Search tickets, Search people (by email, which needs View accounts in Cleo Board) and Search teams.
+- **Make an API call**, the universal module: any call in the public API, typed as a path such as `/api/public/v1/teams`.
+  The path always follows the public API address, so the connection's token goes to no other server.
 - **RPCs** behind the lists: teams, projects and people, a new ticket's custom fields, a ticket's custom fields, and
   the sample of a webhook event.
 
@@ -29,7 +33,7 @@ make/
     general/             base: address, bearer header (access token or personal access token), errors
     connections/         sign-in: Sign in with Cleo Board, personal-access-token: the alternative connection
     webhooks/            one per trigger: parameters, attach, detach, receiver
-    modules/             the triggers, actions and search, and groups.json
+    modules/             the triggers, actions and searches, and groups.json
     rpcs/                the lists and the sample
     README.md            the readme shown in Make
   test/                  npm test, with the editor's JSON schemas in test/schemas
@@ -80,7 +84,10 @@ Make cannot do these as `docs/design.md` asks, so the app does the nearest thing
 - **Switching off when the webhook is gone.** Make treats every HTTP error as an error, so a 404 from `DELETE` cannot
   count as success. Detach first lists the token's own webhooks (`GET /webhooks`, at most 25), and deletes only when
   the id is still there. A token already revoked still fails with 401.
-- **Find ticket on a 404.** A search module cannot turn an HTTP error into no result, so a 404 stops the module with
+- **Names.** Make's review sets the formats of module labels and descriptions, such as Watch new tickets, Get a ticket
+  and Search teams, so they are not the names in the design. `scripts/generate.mjs` holds both, and
+  `test/contract.test.mjs` checks the formats.
+- **Find ticket on a 404.** Get a ticket cannot turn an HTTP error into no result, so a 404 stops the module with
   "No ticket found: nothing in the company has that ticket key or id." The readme tells people to add an error handler
   that ignores it.
 - **Team, project or org unit.** One select, Belongs to (Company, Team, Project, Org unit), with the matching field
@@ -111,7 +118,9 @@ These follow Make's documentation, or an app Make exported, but were not run in 
   nested select under Belongs to, the grouped sub-type select, the RPC options inside a custom field list, and the
   connection's name from `metadata`.
 - Detach reading `webhook.externalHookId` from attach's `data`, and listing then deleting in one detach.
-- Make's own review: it may ask for its naming habits, such as Watch new tickets and Create a ticket.
+- Make's own review, and what it asks for beyond its published rules.
+- `{{...}}` with `toCollection` in Make an API call, and `type` `text` sending the body as typed. Both are copied from
+  Make's own example of a universal module.
 - Sign in with Cleo Board, which needs a person at a browser:
   - The redirect address. The app sends `oauth.localRedirectUri`, which Make documents as
     `https://www.make.com/oauth/cb/app` on its own servers, in every zone. That is one of the two addresses
@@ -144,6 +153,7 @@ A person with the Cleo Board account on Make does this. Nothing here logs in to 
 5. Set the icon with Edit icon, from `../assets/cleo-board-icon-512x512.png`.
 6. Try every module in a scenario with each connection, starting with the list under What only Make can show.
 7. Ask Make to review and publish the app, linking to the public API section of the Information Center.
+8. Once it is public, build the three scenario templates in `../docs/templates.md` and ask Make to approve each.
 
 `../docs/make-setup.html` is the setup page for people at a company connecting Cleo Board to Make. The source is in
 [Cleo-Board/Integrations](https://github.com/Cleo-Board/Integrations), and support is at support@cleoboard.com.

@@ -49,6 +49,19 @@ const DISCARD_REASONS = [
   choice('Duplicate', 'Duplicate'),
 ];
 
+/** Every sub ticket type a person can pick. Suggestion is made by agents only, so it is never offered. */
+const SUB_TICKET_TYPES = [
+  choice('Task', 'Task'),
+  choice('Bug', 'Bug'),
+  choice('Development', 'Development'),
+  choice('Testing', 'Testing'),
+  choice('SolutionDesign', 'Solution design'),
+  choice('Documentation', 'Documentation'),
+  choice('Collaboration', 'Collaboration'),
+  choice('Investigation', 'Investigation'),
+  choice('Review', 'Review'),
+];
+
 const TICKET_KEY_HELP = 'The ticket key, such as eng-142, or the ticket id.';
 
 /** Every sub-type of every ticket type, for when the ticket type is not known yet. */
@@ -68,6 +81,14 @@ function has(value) {
   return value !== undefined && value !== null && !(typeof value === 'string' && value.trim() === '');
 }
 
+/** A search's text without the spaces around it. Refuses an empty one, which would find everything. */
+function required(z, value, message) {
+  if (!has(value)) {
+    throw new z.errors.Error(message, 'MissingValue', 400);
+  }
+  return String(value).trim();
+}
+
 /** A list field's values: an array, or text split on commas when a person typed or mapped several into one. */
 function listOf(value) {
   if (!has(value)) {
@@ -80,6 +101,7 @@ function listOf(value) {
 module.exports = {
   choice,
   DISCARD_REASONS,
+  SUB_TICKET_TYPES,
   SUB_TYPES,
   TICKET_KEY_HELP,
   TICKET_TYPES,
@@ -88,4 +110,5 @@ module.exports = {
   has,
   isOn,
   listOf,
+  required,
 };

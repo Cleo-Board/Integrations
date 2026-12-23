@@ -2,7 +2,7 @@
   "ticket.created": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "ticket.created",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -56,7 +56,7 @@
   "ticket.status_changed": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "ticket.status_changed",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -110,7 +110,7 @@
   "ticket.assignees_changed": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "ticket.assignees_changed",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -169,7 +169,7 @@
   "ticket.updated": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "ticket.updated",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -223,7 +223,7 @@
   "ticket.blocked": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "ticket.blocked",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -277,7 +277,7 @@
   "ticket.unblocked": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "ticket.unblocked",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -331,7 +331,7 @@
   "ticket.transferred": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "ticket.transferred",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -391,7 +391,7 @@
   "ticket.rag_posted": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "ticket.rag_posted",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -445,7 +445,7 @@
   "ticket.pull_request_linked": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "ticket.pull_request_linked",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -499,7 +499,7 @@
   "ticket.deleted": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "ticket.deleted",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -552,7 +552,7 @@
   "ticket.entered_filter": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "ticket.entered_filter",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -601,7 +601,7 @@
   "ticket.left_filter": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "ticket.left_filter",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -650,7 +650,7 @@
   "comment.created": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "comment.created",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -713,7 +713,7 @@
   "comment.edited": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "comment.edited",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -776,7 +776,7 @@
   "comment.deleted": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "comment.deleted",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -838,7 +838,7 @@
   "project.created": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "project.created",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -884,7 +884,7 @@
   "project.updated": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "project.updated",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -925,7 +925,7 @@
   "project.dates_changed": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "project.dates_changed",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -974,7 +974,7 @@
   "project.phase_added": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "project.phase_added",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -1023,7 +1023,7 @@
   "project.phase_removed": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "project.phase_removed",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -1072,7 +1072,7 @@
   "project.portfolio_changed": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "project.portfolio_changed",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -1121,7 +1121,7 @@
   "project.rag_posted": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "project.rag_posted",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -1167,7 +1167,7 @@
   "portfolio.created": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "portfolio.created",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -1203,7 +1203,7 @@
   "portfolio.updated": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "portfolio.updated",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -1239,7 +1239,7 @@
   "release.created": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "release.created",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -1261,7 +1261,7 @@
         "id": "0199a000-0000-7000-8000-00000000000b",
         "key": "checkout-3-2",
         "name": "Checkout 3.2",
-        "status": "Planned",
+        "status": "Planning",
         "targetDate": "2026-11-20",
         "ownerTeam": {
           "id": "0199a000-0000-7000-8000-000000000004",
@@ -1280,7 +1280,7 @@
   "release.status_changed": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "release.status_changed",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -1302,7 +1302,7 @@
         "id": "0199a000-0000-7000-8000-00000000000b",
         "key": "checkout-3-2",
         "name": "Checkout 3.2",
-        "status": "Planned",
+        "status": "ScopeLocked",
         "targetDate": "2026-11-20",
         "ownerTeam": {
           "id": "0199a000-0000-7000-8000-000000000004",
@@ -1312,8 +1312,8 @@
       },
       "changes": {
         "status": {
-          "old": "Backlog",
-          "new": "InProgress"
+          "old": "Planning",
+          "new": "ScopeLocked"
         }
       }
     }
@@ -1321,7 +1321,7 @@
   "release.milestone_reached": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "release.milestone_reached",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -1343,7 +1343,7 @@
         "id": "0199a000-0000-7000-8000-00000000000b",
         "key": "checkout-3-2",
         "name": "Checkout 3.2",
-        "status": "Planned",
+        "status": "ScopeLocked",
         "targetDate": "2026-11-20",
         "ownerTeam": {
           "id": "0199a000-0000-7000-8000-000000000004",
@@ -1367,7 +1367,7 @@
   "release.go_no_go_recorded": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "release.go_no_go_recorded",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -1389,7 +1389,7 @@
         "id": "0199a000-0000-7000-8000-00000000000b",
         "key": "checkout-3-2",
         "name": "Checkout 3.2",
-        "status": "Planned",
+        "status": "ScopeLocked",
         "targetDate": "2026-11-20",
         "ownerTeam": {
           "id": "0199a000-0000-7000-8000-000000000004",
@@ -1408,7 +1408,7 @@
   "release.deployment_recorded": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "release.deployment_recorded",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -1430,7 +1430,7 @@
         "id": "0199a000-0000-7000-8000-00000000000b",
         "key": "checkout-3-2",
         "name": "Checkout 3.2",
-        "status": "Planned",
+        "status": "ScopeLocked",
         "targetDate": "2026-11-20",
         "ownerTeam": {
           "id": "0199a000-0000-7000-8000-000000000004",
@@ -1449,7 +1449,7 @@
   "release.notes_published": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "release.notes_published",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -1471,7 +1471,7 @@
         "id": "0199a000-0000-7000-8000-00000000000b",
         "key": "checkout-3-2",
         "name": "Checkout 3.2",
-        "status": "Planned",
+        "status": "ScopeLocked",
         "targetDate": "2026-11-20",
         "ownerTeam": {
           "id": "0199a000-0000-7000-8000-000000000004",
@@ -1490,7 +1490,7 @@
   "release.scope_added": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "release.scope_added",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -1537,7 +1537,7 @@
         "id": "0199a000-0000-7000-8000-00000000000b",
         "key": "checkout-3-2",
         "name": "Checkout 3.2",
-        "status": "Planned",
+        "status": "ScopeLocked",
         "targetDate": "2026-11-20",
         "ownerTeam": {
           "id": "0199a000-0000-7000-8000-000000000004",
@@ -1548,7 +1548,7 @@
       "changes": {
         "scope": {
           "old": null,
-          "new": "Committed"
+          "new": "Blocking"
         }
       }
     }
@@ -1556,7 +1556,7 @@
   "release.scope_removed": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "release.scope_removed",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -1603,7 +1603,7 @@
         "id": "0199a000-0000-7000-8000-00000000000b",
         "key": "checkout-3-2",
         "name": "Checkout 3.2",
-        "status": "Planned",
+        "status": "ScopeLocked",
         "targetDate": "2026-11-20",
         "ownerTeam": {
           "id": "0199a000-0000-7000-8000-000000000004",
@@ -1613,7 +1613,7 @@
       },
       "changes": {
         "scope": {
-          "old": "Committed",
+          "old": "Blocking",
           "new": null
         }
       }
@@ -1622,7 +1622,7 @@
   "release.deployment_planned": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "release.deployment_planned",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -1644,7 +1644,7 @@
         "id": "0199a000-0000-7000-8000-00000000000b",
         "key": "checkout-3-2",
         "name": "Checkout 3.2",
-        "status": "Planned",
+        "status": "ScopeLocked",
         "targetDate": "2026-11-20",
         "ownerTeam": {
           "id": "0199a000-0000-7000-8000-000000000004",
@@ -1663,7 +1663,7 @@
   "release.deployment_plan_changed": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "release.deployment_plan_changed",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -1685,7 +1685,7 @@
         "id": "0199a000-0000-7000-8000-00000000000b",
         "key": "checkout-3-2",
         "name": "Checkout 3.2",
-        "status": "Planned",
+        "status": "ScopeLocked",
         "targetDate": "2026-11-20",
         "ownerTeam": {
           "id": "0199a000-0000-7000-8000-000000000004",
@@ -1704,7 +1704,7 @@
   "release.waves_moved": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "release.waves_moved",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -1726,7 +1726,7 @@
         "id": "0199a000-0000-7000-8000-00000000000b",
         "key": "checkout-3-2",
         "name": "Checkout 3.2",
-        "status": "Planned",
+        "status": "ScopeLocked",
         "targetDate": "2026-11-20",
         "ownerTeam": {
           "id": "0199a000-0000-7000-8000-000000000004",
@@ -1745,7 +1745,7 @@
   "release.wave_call_opened": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "release.wave_call_opened",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -1767,7 +1767,7 @@
         "id": "0199a000-0000-7000-8000-00000000000b",
         "key": "checkout-3-2",
         "name": "Checkout 3.2",
-        "status": "Planned",
+        "status": "ScopeLocked",
         "targetDate": "2026-11-20",
         "ownerTeam": {
           "id": "0199a000-0000-7000-8000-000000000004",
@@ -1786,7 +1786,7 @@
   "release.wave_call_due": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "release.wave_call_due",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -1808,7 +1808,7 @@
         "id": "0199a000-0000-7000-8000-00000000000b",
         "key": "checkout-3-2",
         "name": "Checkout 3.2",
-        "status": "Planned",
+        "status": "ScopeLocked",
         "targetDate": "2026-11-20",
         "ownerTeam": {
           "id": "0199a000-0000-7000-8000-000000000004",
@@ -1827,7 +1827,7 @@
   "decision.reply_added": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "decision.reply_added",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -1863,7 +1863,7 @@
   "decision.concluded": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "decision.concluded",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -1899,7 +1899,7 @@
   "approval.step_submitted": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "approval.step_submitted",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -1937,7 +1937,7 @@
   "approval.step_approved": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "approval.step_approved",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -1975,7 +1975,7 @@
   "approval.changes_requested": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "approval.changes_requested",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -2013,7 +2013,7 @@
   "approval.rejected": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "approval.rejected",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -2051,7 +2051,7 @@
   "approval.completed": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "approval.completed",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -2092,7 +2092,7 @@
   "transfer.created": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "transfer.created",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -2157,7 +2157,7 @@
   "transfer.answered": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "transfer.answered",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -2227,7 +2227,7 @@
   "planning_request.created": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "planning_request.created",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -2292,7 +2292,7 @@
   "planning_request.answered": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "planning_request.answered",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -2362,7 +2362,7 @@
   "project_team_request.created": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "project_team_request.created",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -2419,7 +2419,7 @@
   "project_team_request.answered": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "project_team_request.answered",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -2481,7 +2481,7 @@
   "dependency.added": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "dependency.added",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -2548,7 +2548,7 @@
   "dependency.resolved": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "dependency.resolved",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -2610,7 +2610,7 @@
   "product.component_added": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "product.component_added",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -2646,7 +2646,7 @@
   "product.component_changed": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "product.component_changed",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -2687,7 +2687,7 @@
   "product.component_removed": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "product.component_removed",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -2723,7 +2723,7 @@
   "product.proposal_status_changed": {
     "id": "evt_0199a000000070008000000000000016",
     "type": "product.proposal_status_changed",
-    "schemaVersion": 3,
+    "schemaVersion": 4,
     "timestamp": "2026-10-30T09:00:00Z",
     "companyId": "0199a000-0000-7000-8000-000000000001",
     "sample": true,
@@ -2754,8 +2754,8 @@
       },
       "changes": {
         "status": {
-          "old": "Backlog",
-          "new": "InProgress"
+          "old": "Draft",
+          "new": "Review"
         }
       }
     }

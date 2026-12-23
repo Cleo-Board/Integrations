@@ -165,7 +165,7 @@ describe('refreshing', () => {
     assert.equal(mock.callsTo(`POST ${OAUTH.tokenPath}`)[1].form.refresh_token, first.data.refreshToken);
 
     // The module after it calls with the newest access token.
-    await runModule('findTicket', { ...parameters, ...second.data }, { ticket: 'chk-42' });
+    await runModule('getTicket', { ...parameters, ...second.data }, { ticket: 'chk-42' });
     assert.equal(mock.callsTo('GET /tickets/{ticket}')[0].headers.authorization, `Bearer ${second.data.accessToken}`);
   });
 
@@ -181,7 +181,7 @@ describe('refreshing', () => {
   test('revoking the app in Cleo Board ends the connection', async () => {
     const { data, connection } = await signIn(parameters);
     mock.revokeAll();
-    const call = await refusal(runModule('findTicket', connection, { ticket: 'chk-42' }));
+    const call = await refusal(runModule('getTicket', connection, { ticket: 'chk-42' }));
     assert.equal(call.message, NOT_ACCEPTED);
     const refresh = await refusal(refreshIfDue(parameters, data, new Date(Date.parse(data.expires))));
     assert.equal(refresh.message, ENDED);

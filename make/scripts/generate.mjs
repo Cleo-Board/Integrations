@@ -3,10 +3,10 @@
 // - the 13 webhooks and their instant triggers, with each family's webhook events read from contract/events.json
 //   (leaving out those with publicApi: false) and each trigger's output interface built from the samples and the body
 //   schema in contract/webhook-events.json,
-// - the output interfaces and samples of the ticket and comment modules, from contract/openapi-v1.json,
+// - the output interfaces and samples of the ticket, comment, sub ticket, person and team modules, from contract/openapi-v1.json,
 // - modules/groups.json and makecomapp.json, keeping the origins already in makecomapp.json.
 //
-// The two connections, base, RPCs and the communication and inputs of the ticket and comment modules are written by
+// The two connections, base, RPCs and the communication and inputs of the ticket, comment, sub ticket, person and team modules are written by
 // hand.
 //
 //   node scripts/generate.mjs           write the files
@@ -33,30 +33,39 @@ const CONNECTIONS = {
   [ALT_CONNECTION]: { label: 'Personal access token', connectionType: 'basic' },
 };
 
-// The triggers docs/design.md lists, in its order.
+// The triggers docs/design.md lists, in its order. `design` is the name there. Labels and descriptions follow the formats
+// Make's review asks for: Watch [items] and "Triggers when", then [Verb] a/an [item] for an action and Search [items] and
+// "Returns a list of" for a search.
 export const TRIGGERS = [
-  { id: 'newTicket', label: 'New ticket', events: ['ticket.created'], description: "Starts when a ticket is raised on a team's board." },
-  { id: 'ticketWorkflowStatusChanged', label: 'Ticket workflow status changed', events: ['ticket.status_changed'], description: 'Starts when a ticket moves to another workflow status.' },
-  { id: 'newComment', label: 'New comment', events: ['comment.created'], description: 'Starts when somebody comments on a ticket, project or decision log.' },
-  { id: 'ticketWebhookEvent', label: 'Ticket webhook event', family: 'Tickets', about: 'tickets' },
-  { id: 'commentWebhookEvent', label: 'Comment webhook event', family: 'Comments', about: 'comments' },
-  { id: 'projectWebhookEvent', label: 'Project webhook event', family: 'Projects', about: 'projects' },
-  { id: 'portfolioWebhookEvent', label: 'Portfolio webhook event', family: 'Portfolios', about: 'portfolios' },
-  { id: 'releaseWebhookEvent', label: 'Release webhook event', family: 'Releases', about: 'releases' },
-  { id: 'decisionWebhookEvent', label: 'Decision webhook event', family: 'Decisions', about: 'decision logs' },
-  { id: 'approvalWebhookEvent', label: 'Approval webhook event', family: 'Approvals', about: 'approval proposals' },
-  { id: 'workExchangeWebhookEvent', label: 'Work Exchange webhook event', family: 'Work exchange', about: 'Work Exchange' },
-  { id: 'dependencyWebhookEvent', label: 'Dependency webhook event', family: 'Dependencies', about: 'dependencies' },
-  { id: 'productWebhookEvent', label: 'Product webhook event', family: 'Products', about: 'products' },
+  { id: 'newTicket', design: 'New ticket', label: 'Watch new tickets', events: ['ticket.created'], description: 'Triggers when a new ticket is created.' },
+  { id: 'ticketWorkflowStatusChanged', design: 'Ticket workflow status changed', label: 'Watch ticket workflow status changes', events: ['ticket.status_changed'], description: 'Triggers when a ticket moves to another workflow status.' },
+  { id: 'newComment', design: 'New comment', label: 'Watch new comments', events: ['comment.created'], description: 'Triggers when a new comment is added to a ticket, project or decision log.' },
+  { id: 'ticketWebhookEvent', design: 'Ticket webhook event', label: 'Watch tickets', family: 'Tickets', about: 'a ticket' },
+  { id: 'commentWebhookEvent', design: 'Comment webhook event', label: 'Watch comments', family: 'Comments', about: 'a comment' },
+  { id: 'projectWebhookEvent', design: 'Project webhook event', label: 'Watch projects', family: 'Projects', about: 'a project' },
+  { id: 'portfolioWebhookEvent', design: 'Portfolio webhook event', label: 'Watch portfolios', family: 'Portfolios', about: 'a portfolio' },
+  { id: 'releaseWebhookEvent', design: 'Release webhook event', label: 'Watch releases', family: 'Releases', about: 'a release' },
+  { id: 'decisionWebhookEvent', design: 'Decision webhook event', label: 'Watch decision logs', family: 'Decisions', about: 'a decision log' },
+  { id: 'approvalWebhookEvent', design: 'Approval webhook event', label: 'Watch approval proposals', family: 'Approvals', about: 'an approval proposal' },
+  { id: 'workExchangeWebhookEvent', design: 'Work Exchange webhook event', label: 'Watch Work Exchange', family: 'Work exchange', about: 'Work Exchange' },
+  { id: 'dependencyWebhookEvent', design: 'Dependency webhook event', label: 'Watch dependencies', family: 'Dependencies', about: 'a dependency' },
+  { id: 'productWebhookEvent', design: 'Product webhook event', label: 'Watch products', family: 'Products', about: 'a product' },
 ];
 
-// The actions and the search, written by hand apart from their interface and samples.
+// The actions, the searches and the universal module, written by hand apart from their interface and samples. They are in
+// the order Make asks for within a group: read, create, update.
 export const ACTIONS = [
-  { id: 'createTicket', label: 'Create ticket', moduleType: 'action', actionCrud: 'create', output: 'Ticket', description: "Creates a ticket on a team's board. It lands in Triage, like every new ticket." },
-  { id: 'updateTicket', label: 'Update ticket', moduleType: 'action', actionCrud: 'update', output: 'Ticket', description: 'Changes the fields you fill in on a ticket and leaves the rest as they are.' },
-  { id: 'moveTicket', label: 'Move ticket', moduleType: 'action', actionCrud: 'update', output: 'Ticket', description: 'Moves a ticket to another workflow status.' },
-  { id: 'addComment', label: 'Add comment', moduleType: 'action', actionCrud: 'create', output: 'Comment', description: "Comments on a ticket, in one of its discussion sections." },
-  { id: 'findTicket', label: 'Find ticket', moduleType: 'search', actionCrud: null, output: 'Ticket', description: 'Finds a ticket by its ticket key or id.' },
+  { id: 'searchTickets', design: 'Find ticket by text', label: 'Search tickets', moduleType: 'search', actionCrud: null, output: 'Ticket', description: 'Returns a list of tickets filtered by words in their title, summary or ticket key, the last changed first.' },
+  { id: 'getTicket', design: 'Find ticket', label: 'Get a ticket', moduleType: 'action', actionCrud: 'read', output: 'Ticket', description: 'Returns information about a specific ticket by its ticket key or id.' },
+  { id: 'createTicket', design: 'Create ticket', label: 'Create a ticket', moduleType: 'action', actionCrud: 'create', output: 'Ticket', description: "Creates a new ticket on a team's board. It lands in Triage, like every new ticket." },
+  { id: 'updateTicket', design: 'Update ticket', label: 'Update a ticket', moduleType: 'action', actionCrud: 'update', output: 'Ticket', description: 'Updates a ticket. The fields you leave empty stay as they are.' },
+  { id: 'moveTicket', design: 'Move ticket', label: 'Move a ticket', moduleType: 'action', actionCrud: 'update', output: 'Ticket', description: 'Moves a ticket to another workflow status.' },
+  { id: 'addComment', design: 'Add comment', label: 'Add a comment', moduleType: 'action', actionCrud: 'create', output: 'Comment', description: 'Adds a comment to a ticket, in one of its discussion sections.' },
+  { id: 'addSubTicket', design: 'Add sub ticket', label: 'Add a sub ticket', moduleType: 'action', actionCrud: 'create', output: 'SubTicket', description: 'Adds a sub ticket to a ticket.' },
+  { id: 'searchPeople', design: 'Find person by email', label: 'Search people', moduleType: 'search', actionCrud: null, output: 'Person', group: 'People and teams', description: 'Returns a list of people filtered by the email address they sign in with, such as to assign a ticket to somebody.' },
+  { id: 'searchTeams', design: 'Find team', label: 'Search teams', moduleType: 'search', actionCrud: null, output: 'Team', group: 'People and teams', description: 'Returns a list of teams filtered by their name or key.' },
+  // Make reviews only an app with a universal module, and sets its label and description.
+  { id: 'makeApiCall', label: 'Make an API call', moduleType: 'universal', actionCrud: null, output: null, group: 'Other', description: "Sends a custom API call to Cleo Board. You can use this to call endpoints that aren't covered by existing modules." },
 ];
 
 export const RPCS = [
@@ -69,8 +78,10 @@ export const RPCS = [
 ];
 
 export const GROUPS = [
-  { label: 'Webhook events', modules: TRIGGERS.map(t => t.id) },
-  { label: 'Tickets', modules: ACTIONS.map(a => a.id) },
+  { label: 'Triggers', modules: TRIGGERS.map(t => t.id) },
+  { label: 'Tickets', modules: ACTIONS.filter(a => !a.group).map(a => a.id) },
+  { label: 'People and teams', modules: ACTIONS.filter(a => a.group === 'People and teams').map(a => a.id) },
+  { label: 'Other', modules: ACTIONS.filter(a => a.group === 'Other').map(a => a.id) },
 ];
 
 /** The webhook events a trigger is sent, as webhook event names. */
@@ -81,7 +92,7 @@ export function triggerEvents(trigger) {
 export function triggerDescription(trigger) {
   if (trigger.description) return trigger.description;
   const first = publicApiEvents(trigger.family)[0];
-  return `Starts when a webhook event about ${trigger.about} happens, such as ${lowerFirst(first.label)}.`;
+  return `Triggers when a webhook event occurs related to ${trigger.about}, such as ${lowerFirst(first.label)}.`;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -429,7 +440,7 @@ function triggerSamples(trigger) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Output interfaces and samples of the ticket and comment modules, from the OpenAPI document.
+// Output interfaces and samples of the ticket, comment, sub ticket, person and team modules, from the OpenAPI document.
 
 const SCHEMA_LABELS = {
   Ticket: {
@@ -455,6 +466,14 @@ const SCHEMA_LABELS = {
     createdAt: 'Written at',
     isRemoved: 'Removed',
   },
+  SubTicket: {
+    id: 'Sub ticket ID',
+    ticketId: 'Ticket ID',
+    assigneeIds: 'Assignee IDs',
+    createdById: 'Created by ID',
+  },
+  Person: { id: 'Person ID' },
+  Team: { id: 'Team ID', key: 'Team slug', isProjectTeam: "A project's own team" },
 };
 
 function resolveRef(schema) {
@@ -489,6 +508,12 @@ function openApiType(schema) {
   return 'any';
 }
 
+const API_CALL_INTERFACE = [
+  { name: 'body', label: 'Body', type: 'any' },
+  { name: 'headers', label: 'Headers', type: 'collection' },
+  { name: 'statusCode', label: 'Status code', type: 'number' },
+];
+
 // What Make shows before a module has run. The tests check both against the OpenAPI document.
 export const SAMPLES = {
   Ticket: {
@@ -503,6 +528,7 @@ export const SAMPLES = {
     teamKey: 'chk',
     workflowStatus: 'Triage',
     customStatus: null,
+    livePercentage: 0,
     assigneeIds: ['0199a000-0000-7000-8000-000000000003'],
     parents: [],
     customFields: [{ fieldId: '0199a000-0000-7000-8000-000000000010', name: 'Customer', value: 'Northwind' }],
@@ -524,6 +550,25 @@ export const SAMPLES = {
     createdAt: '2026-12-15T08:05:00Z',
     editedAt: null,
     isRemoved: false,
+  },
+  SubTicket: {
+    id: '0199a000-0000-7000-8000-000000000021',
+    ticketId: '0199a000-0000-7000-8000-000000000006',
+    title: 'Test guest checkout on staging',
+    description: 'Pay once by card and once by wallet.',
+    subTicketType: 'Testing',
+    workflowStatus: 'Selected',
+    assigneeIds: ['0199a000-0000-7000-8000-000000000003'],
+    createdById: '0199a000-0000-7000-8000-000000000002',
+    createdAt: '2026-12-15T08:05:00Z',
+  },
+  Person: { id: '0199a000-0000-7000-8000-000000000003', alias: 'ben', name: 'Ben Builder', role: 'Engineer' },
+  Team: {
+    id: '0199a000-0000-7000-8000-000000000004',
+    key: 'chk',
+    name: 'Checkout',
+    summary: 'Everything between the basket and the receipt.',
+    isProjectTeam: false,
   },
 };
 
@@ -626,8 +671,9 @@ export function generatedFiles() {
   }
 
   for (const a of ACTIONS) {
-    put(codeFile('module', a.id, 'interface'), schemaSpec(a.output));
-    put(codeFile('module', a.id, 'samples'), SAMPLES[a.output]);
+    // The universal module's answer is whatever the call answers, so it has no schema and no sample.
+    put(codeFile('module', a.id, 'interface'), a.output ? schemaSpec(a.output) : API_CALL_INTERFACE);
+    put(codeFile('module', a.id, 'samples'), a.output ? SAMPLES[a.output] : {});
   }
 
   put('modules/groups.json', GROUPS);

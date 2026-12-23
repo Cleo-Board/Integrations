@@ -130,7 +130,7 @@ and the app says so.
 
 ## Actions
 
-Each uses a call the public API already has, so it needs the Write scope (Find ticket needs Read).
+Each uses a call the public API already has, so it needs the Write scope (the four that find something need Read).
 
 | Action | Call | Inputs |
 |---|---|---|
@@ -138,7 +138,11 @@ Each uses a call the public API already has, so it needs the Write scope (Find t
 | Update ticket | `PATCH /tickets/{ticket}` | Ticket key, then any of: title, summary, description, ticket type, sub-type, assignees (replaces everyone), custom fields |
 | Move ticket | `POST /tickets/{ticket}/move` | Ticket key, workflow status, custom status (a column label, optional), discard reason (required for Discarded), discard note |
 | Add comment | `POST /tickets/{ticket}/comments` | Ticket key, comment (HTML), discussion section (General when empty), reply to comment id |
+| Add sub ticket | `POST /tickets/{ticket}/sub-tickets` | Ticket key, title, sub ticket type, description (HTML), assignees |
 | Find ticket | `GET /tickets/{ticket}` | Ticket key or id. A 404 is "no ticket found", not an error |
+| Find ticket by text | `GET /tickets?search=` | Text in the title, summary or ticket key, and a team if the search is for one team. The newest change comes first |
+| Find person by email | `GET /people?email=` | The email the person signs in with. Needs View accounts in Cleo Board, and the answer never holds the email |
+| Find team | `GET /teams?search=` | Text in the team's name or key |
 
 - **Ticket types** are shown as Investigation, Product quality, Feature, Technical, Action item and Support, and sent as
   `Investigation`, `ProductQuality`, `Feature`, `Technical`, `ActionItem`, `Support`.
@@ -152,8 +156,16 @@ Each uses a call the public API already has, so it needs the Write scope (Find t
   `isRequired`, `fieldType` and `options`. Where the platform builds fields from a call, offer each as its own field
   (a list for DropDown and RadioButtons, a switch for Checkbox, a date for Date and DateTime). Otherwise take a list of
   custom field id and value. Values are sent as `customFields: [{ fieldId, value }]`, always as text.
-- **Output**: what Cleo Board answered, whole: the ticket for create, update, move and find, the comment for Add comment.
+- **Output**: what Cleo Board answered, whole: the ticket for create, update, move and find, the comment for Add comment,
+  the sub ticket for Add sub ticket, and the person or team for the other two. A search that finds nothing is not an error.
   The ticket's `url` opens it in Cleo Board.
+
+## Templates
+
+Three flows are ready made on every platform: form response to ticket, completed ticket to sheet, and shipped release to
+email. `templates.md` holds what a person builds in Zapier's and Make's editors, and `n8n/templates/` the n8n
+workflows. All of them filter on `data.changes.status.new`, because shipping a release can send two webhook events that
+both carry the release as it is by then.
 
 ## Errors and limits
 
@@ -180,7 +192,8 @@ Each app's `npm test`:
 
 ## Publishing
 
-Done by a person with the Cleo Board account on each platform, as each app's README sets out. Every app's listing links
+Done by a person with the Cleo Board account on each platform, as each app's README sets out. The n8n package is
+published by `.github/workflows/publish-n8n.yml`, started by a tag such as `n8n-0.2.0`. Every app's listing links
 to the public API section of the Information Center, and asks for the Read, Write and Webhooks scopes.
 
 ## Where each platform differs
@@ -194,6 +207,7 @@ detail.
 | The 401 sentence for a connection | Rarely shown: Zapier turns every 401 into a refresh first, so a revoked connection reads "Cleo Board ended this connection. Connect again." from the refresh | As designed | As designed |
 | Refresh on a 401 or before `expires_in` runs out | On a 401 | Only before the token runs out, in its last five minutes. A 401 stops the scenario | Only on a 401, so the first call after an hour is sent twice |
 | `resource` on the token request | As designed | As designed | Not sent, which the design allows |
+| Names of triggers, actions and searches | As designed | Make's own formats, which its review requires: Watch new tickets, Create a ticket, Get a ticket (Find ticket), Search tickets (Find ticket by text), Search people and Search teams. The webhook takes the module's name, such as `Make: Watch new tickets` | As designed |
 | Sentence case labels | Trigger, action and search titles in title case, because Zapier's publishing checks require it. Fields, help and errors stay sentence case | As designed | Parameter and option names in title case, because n8n's strict lint, which its review requires, refuses sentence case |
 | Team, project and org unit as three inputs | As designed | One Belongs to choice (Company, Team, Project, Org unit) | One Belongs to choice (Company, Team, Project, Org unit) |
 | Webhook events all picked by default | Optional, and empty means every event of the family | As designed | As designed |
@@ -202,6 +216,7 @@ detail.
 | Sample data | As designed | As designed | None: n8n has no way for a webhook trigger to fetch samples |
 | Deduplication on `id` | Not confirmed for REST hooks, so a retried delivery may run the Zap twice | None. `id` is in every bundle to filter on | None. The README adds n8n's Remove Duplicates node on `id` |
 | Custom fields offered as fields | On Create ticket. Update ticket only when the ticket key is typed rather than mapped | A list of custom field and value | A list of custom field and value |
-| Find ticket returns nothing on 404 | As designed | Stops with "No ticket found", so the scenario needs an error handler to ignore it | As designed |
+| Find ticket returns nothing on 404 | As designed | Get a ticket stops with "No ticket found", so the scenario needs an error handler to ignore it | As designed |
+| A call no action covers | Not offered | **Make an API call**, the universal module Make asks of every app it reviews. The path is always under the public API address, so the token cannot be sent anywhere else | n8n's own HTTP Request node, with the Cleo Board credential |
 | 429 waits Retry-After | As designed | Make retries on its own schedule | Waits at most 60 seconds, once |
 | Connection labelled `{name} at {companyName}` | As designed | As designed | n8n names credentials itself |

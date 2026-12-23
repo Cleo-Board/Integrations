@@ -1,0 +1,13 @@
+{
+	"url": "/tickets/{{parameters.ticket}}/sub-tickets",
+	"method": "POST",
+	"body": {
+		"title": "{{parameters.title}}",
+		"subTicketType": "{{parameters.subTicketType}}",
+		"description": "{{parameters.description}}",
+		"assigneeIds": "{{parameters.assigneeIds}}"
+	},
+	"response": {
+		"output": "{{body}}"
+	}
+}

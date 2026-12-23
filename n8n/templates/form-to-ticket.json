@@ -1,0 +1,339 @@
+{
+  "name": "Create Cleo Board tickets from form submissions without duplicates",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### How it works\nThis workflow is for teams that take requests from people who do not use Cleo Board. Somebody fills in an n8n form, and the request lands in the team's Triage as a Support ticket, with the words they wrote and their email.\n\nBefore it creates anything, it looks for an open ticket on that team with the same title. When there is one, it adds the request to that ticket as a comment instead, so ten people asking for the same thing make one ticket and not ten.\n\n### Setup\n1. Install the community node `n8n-nodes-cleoboard`.\n2. In the three Cleo Board nodes, choose your Cleo Board credential.\n3. In **Choose the team**, replace `your-team-slug` with your team's slug, such as `eng`.\n4. Publish the workflow and share the form's production address. Anybody with the address can send a request, so turn on the form's Basic Auth if it should not be open.\n5. Send the same request twice. The first makes a ticket, and the second adds a comment to it.\n\n### Customization\nAdd questions to the form and put their answers in the description. Change the ticket type in **Create the ticket**. A team whose tickets need custom fields has to fill those in there too.\n\n### Limitations\nOnly the same title counts as the same request, whatever its capitals.",
+        "height": 780,
+        "width": 460
+      },
+      "id": "3314e201-3f1b-511f-a6e2-90d89e0bf0c8",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -520,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Take the request\nThe form asks, and one node holds the team to change.",
+        "height": 320,
+        "width": 420,
+        "color": 7
+      },
+      "id": "835cd587-939e-5ac7-81a9-06869786b898",
+      "name": "Section 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Look for the same request\nA closed ticket does not count, so an old request can be raised again.",
+        "height": 320,
+        "width": 640,
+        "color": 7
+      },
+      "id": "ca69e214-a76c-59a7-a868-a54f87d9de8d",
+      "name": "Section 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Add to it or create it",
+        "height": 540,
+        "width": 260,
+        "color": 7
+      },
+      "id": "56259adf-82bb-5529-847e-78d143cb1184",
+      "name": "Section 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1180,
+        -240
+      ]
+    },
+    {
+      "parameters": {
+        "formTitle": "Ask the team",
+        "formDescription": "Tell us what you need. Each request becomes a ticket.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Title",
+              "placeholder": "What you need, in a few words",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "What do you need?",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Your email",
+              "fieldType": "email",
+              "placeholder": "name@example.com",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6c962a88-5e78-5a75-bcbe-49fdc6ccc3e2",
+      "name": "When a request is submitted",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "71e9cdef-d8a1-5596-8d4c-eb88d068b91f"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2b7f4f57-513e-5356-82ad-62ded3968543",
+              "name": "team",
+              "value": "your-team-slug",
+              "type": "string"
+            },
+            {
+              "id": "69547911-4ed8-56ca-8a16-19dcc701c0b8",
+              "name": "Title",
+              "value": "={{ $json.Title.trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "0845c8f1-cbe4-5129-b9a5-8dcbb704f148",
+      "name": "Choose the team",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "ticket",
+        "operation": "findByText",
+        "text": "={{ $json.Title }}",
+        "findOptions": {
+          "team": "={{ $json.team }}"
+        },
+        "limit": 50
+      },
+      "id": "f27c07b4-d383-50fd-bb7b-71d1193553c9",
+      "name": "Find tickets with this title",
+      "type": "n8n-nodes-cleoboard.cleoBoard",
+      "typeVersion": 1,
+      "position": [
+        500,
+        0
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1ffd0771-3d9e-5582-b45b-23ed20567930",
+              "leftValue": "={{ String($json.title ?? '').trim().toLowerCase() }}",
+              "rightValue": "={{ $('Choose the team').first().json.Title.toLowerCase() }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "cf1a48ef-ec97-5835-b6ae-3625d3d30cc1",
+              "leftValue": "={{ !['Completed', 'Discarded'].includes($json.workflowStatus) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "095ef08c-9ab4-5292-96c3-7e8402b6c975",
+      "name": "Keep open tickets with this title",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        0
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8f349d8d-e6ca-518a-b090-f558b7cfde4b",
+              "leftValue": "={{ $json.key ?? '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "34c4ef50-30b2-562f-ba7c-aeb9c3438bd3",
+      "name": "Is one already open?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        940,
+        0
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "ticket",
+        "operation": "addComment",
+        "ticket": "={{ $json.key }}",
+        "comment": "=<p>Asked for again by {{ String($('Choose the team').first().json['Your email']).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;') }}.</p><p>{{ String($('Choose the team').first().json['What do you need?']).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replace(/\\r?\\n/g, '<br>') }}</p>"
+      },
+      "id": "1489c3d0-750f-5d8e-ba48-621030dfe831",
+      "name": "Comment on the open ticket",
+      "type": "n8n-nodes-cleoboard.cleoBoard",
+      "typeVersion": 1,
+      "position": [
+        1220,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "ticket",
+        "operation": "create",
+        "team": "={{ $('Choose the team').first().json.team }}",
+        "title": "={{ $('Choose the team').first().json.Title }}",
+        "ticketType": "Support",
+        "additionalFields": {
+          "summary": "=Asked for by {{ $('Choose the team').first().json['Your email'] }} on the request form.",
+          "descriptionHtml": "=<p>{{ String($('Choose the team').first().json['What do you need?']).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replace(/\\r?\\n/g, '<br>') }}</p><p>Asked for by {{ String($('Choose the team').first().json['Your email']).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;') }}.</p>"
+        }
+      },
+      "id": "8df2c252-aa18-5dcf-b712-d751e5d698f2",
+      "name": "Create the ticket",
+      "type": "n8n-nodes-cleoboard.cleoBoard",
+      "typeVersion": 1,
+      "position": [
+        1220,
+        120
+      ]
+    }
+  ],
+  "connections": {
+    "When a request is submitted": {
+      "main": [
+        [
+          {
+            "node": "Choose the team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choose the team": {
+      "main": [
+        [
+          {
+            "node": "Find tickets with this title",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find tickets with this title": {
+      "main": [
+        [
+          {
+            "node": "Keep open tickets with this title",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep open tickets with this title": {
+      "main": [
+        [
+          {
+            "node": "Is one already open?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is one already open?": {
+      "main": [
+        [
+          {
+            "node": "Comment on the open ticket",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create the ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

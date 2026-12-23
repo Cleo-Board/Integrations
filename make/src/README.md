@@ -23,10 +23,11 @@ Public API section explains connections and scopes.
 Each trigger makes a webhook in Cleo Board when you create it in Make, named `Make:` and the trigger's name, and
 deletes it when you delete it. Your company's webhook pages show it.
 
-- **New ticket**, **Ticket workflow status changed** and **New comment** start on that one webhook event.
-- **Ticket**, **Comment**, **Project**, **Portfolio**, **Release**, **Decision**, **Approval**, **Work Exchange**,
-  **Dependency** and **Product webhook event** start on the webhook events of that family you pick. All of them are
-  picked to begin with.
+- **Watch new tickets**, **Watch ticket workflow status changes** and **Watch new comments** start on that one webhook
+  event.
+- **Watch tickets**, **Watch comments**, **Watch projects**, **Watch portfolios**, **Watch releases**, **Watch decision
+  logs**, **Watch approval proposals**, **Watch Work Exchange**, **Watch dependencies** and **Watch products** start on
+  the webhook events of that family you pick. All of them are picked to begin with.
 
 For every trigger you choose what the webhook belongs to: the whole company, a team, a project or an org unit. A
 webhook is sent only the webhook events about what it belongs to. Making one for the company needs Manage webhooks in
@@ -42,12 +43,19 @@ yourself.
 
 ## Actions
 
-- **Create ticket**: a ticket on a team's board, in Triage like every new ticket.
-- **Update ticket**: changes only the fields you fill in. Assignees replace everybody assigned before.
-- **Move ticket**: to another workflow status, with a discard reason when you move it to Discarded.
-- **Add comment**: in a ticket's General discussion section, or the one you name.
-- **Find ticket**: by ticket key, such as `eng-142`, or id. When no ticket has that ticket key or id the module stops
+- **Create a ticket**: a ticket on a team's board, in Triage like every new ticket.
+- **Update a ticket**: changes only the fields you fill in. Assignees replace everybody assigned before.
+- **Move a ticket**: to another workflow status, with a discard reason when you move it to Discarded.
+- **Add a comment**: in a ticket's General discussion section, or the one you name.
+- **Add a sub ticket**: on a ticket, with a title and a sub ticket type.
+- **Search tickets**: tickets whose title, summary or ticket key holds the text, the newest change first.
+- **Search people**: the person who signs in with that email. Needs View accounts in Cleo Board.
+- **Search teams**: teams whose name or key holds the text.
+- **Get a ticket**: by ticket key, such as `eng-142`, or id. When no ticket has that ticket key or id the module stops
   with an error, so add an error handler that ignores it if your scenario should carry on.
+
+**Make an API call** makes any call in the public API that no other module covers. Type the path after your public API
+address, such as `/api/public/v1/teams`. The Information Center lists every call under Public API.
 
 Custom fields are a list of custom field and value, each value written as text.
 

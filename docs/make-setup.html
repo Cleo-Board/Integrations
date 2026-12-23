@@ -97,7 +97,7 @@
   <div class="inner">
     <p class="brand">Cleo Board</p>
     <h1>Connect Cleo Board to Make</h1>
-    <p>Start Make scenarios when something happens in Cleo Board, and let scenarios create, update, move, comment on and find tickets.</p>
+    <p>Start Make scenarios when something happens in Cleo Board, and let scenarios create, update, move, comment on and find tickets, add sub tickets, and find people and teams.</p>
   </div>
 </header>
 
@@ -156,10 +156,10 @@
     <p>This scenario thanks whoever raises a ticket on your team, with a comment on the new ticket.</p>
     <ol>
       <li>In Make, create a new scenario.</li>
-      <li>Add the Cleo Board module <strong>New ticket</strong>, and choose your connection.</li>
+      <li>Add the Cleo Board module <strong>Watch new tickets</strong>, and choose your connection.</li>
       <li>Add a webhook when the module asks for one. Under <strong>Belongs to</strong>, choose <strong>Team</strong> and pick your team, so the scenario hears only about that team's tickets. Save. Make makes the webhook in Cleo Board for you.</li>
-      <li>Add a second module after it: Cleo Board, <strong>Add comment</strong>.</li>
-      <li>In <strong>Ticket key</strong>, map <strong>Data</strong>, <strong>Ticket</strong>, <strong>Ticket key</strong> from New ticket.</li>
+      <li>Add a second module after it: Cleo Board, <strong>Add a comment</strong>.</li>
+      <li>In <strong>Ticket key</strong>, map <strong>Data</strong>, <strong>Ticket</strong>, <strong>Ticket key</strong> from Watch new tickets.</li>
       <li>In <strong>Comment</strong>, write <em>Thanks, we have it.</em> Leave <strong>Discussion section</strong> empty to use General.</li>
       <li>Save the scenario and switch it on.</li>
       <li>Raise a ticket on that team in Cleo Board. Within moments the comment appears in the ticket's General discussion section.</li>
@@ -174,15 +174,20 @@
           <tr><th>Module</th><th>What it does</th></tr>
         </thead>
         <tbody>
-          <tr><td>New ticket</td><td>Starts when a ticket is raised on a team's board.</td></tr>
-          <tr><td>Ticket workflow status changed</td><td>Starts when a ticket moves to another workflow status.</td></tr>
-          <tr><td>New comment</td><td>Starts when somebody comments on a ticket, project or decision log.</td></tr>
-          <tr><td>Ticket, Comment, Project, Portfolio, Release, Decision, Approval, Work Exchange, Dependency and Product webhook event</td><td>Each starts on the webhook events you pick from its family, such as release created or dependency added. The whole family is picked to begin with.</td></tr>
-          <tr><td>Create ticket</td><td>Creates a ticket on a team's board. It lands in Triage, like every new ticket.</td></tr>
-          <tr><td>Update ticket</td><td>Changes the fields you fill in and leaves the rest. Assignees you give replace everybody assigned before.</td></tr>
-          <tr><td>Move ticket</td><td>Moves a ticket to another workflow status, with a discard reason when you move it to Discarded.</td></tr>
-          <tr><td>Add comment</td><td>Comments on a ticket, in its General discussion section or the one you name.</td></tr>
-          <tr><td>Find ticket</td><td>Finds a ticket by its ticket key, such as <code>eng-142</code>, or its id.</td></tr>
+          <tr><td>Watch new tickets</td><td>Starts when a ticket is raised on a team's board.</td></tr>
+          <tr><td>Watch ticket workflow status changes</td><td>Starts when a ticket moves to another workflow status.</td></tr>
+          <tr><td>Watch new comments</td><td>Starts when somebody comments on a ticket, project or decision log.</td></tr>
+          <tr><td>Watch tickets, Watch comments, Watch projects, Watch portfolios, Watch releases, Watch decision logs, Watch approval proposals, Watch Work Exchange, Watch dependencies and Watch products</td><td>Each starts on the webhook events you pick from its family, such as release created or dependency added. The whole family is picked to begin with.</td></tr>
+          <tr><td>Create a ticket</td><td>Creates a ticket on a team's board. It lands in Triage, like every new ticket.</td></tr>
+          <tr><td>Update a ticket</td><td>Changes the fields you fill in and leaves the rest. Assignees you give replace everybody assigned before.</td></tr>
+          <tr><td>Move a ticket</td><td>Moves a ticket to another workflow status, with a discard reason when you move it to Discarded.</td></tr>
+          <tr><td>Add a comment</td><td>Comments on a ticket, in its General discussion section or the one you name.</td></tr>
+          <tr><td>Add a sub ticket</td><td>Adds a sub ticket to a ticket, with a title and a sub ticket type.</td></tr>
+          <tr><td>Get a ticket</td><td>Finds a ticket by its ticket key, such as <code>eng-142</code>, or its id.</td></tr>
+          <tr><td>Search tickets</td><td>Finds tickets whose title, summary or ticket key holds the text, the newest change first. Limit sets how many, 10 to begin with. Leave it empty for every one.</td></tr>
+          <tr><td>Search people</td><td>Finds the person who signs in with that email. The person connected needs <strong>View accounts</strong> in Cleo Board, and the email itself is never given back.</td></tr>
+          <tr><td>Search teams</td><td>Finds a team by its name or key.</td></tr>
+          <tr><td>Make an API call</td><td>Makes any call in the public API that no other module covers. Type the path after your public API address, such as <code>/api/public/v1/teams</code>.</td></tr>
         </tbody>
       </table>
     </div>
@@ -192,7 +197,7 @@
   <section id="what-you-will-see">
     <h2>What you will see in Cleo Board</h2>
     <ul>
-      <li><strong>A webhook for each trigger</strong>, on the Webhooks page of what it belongs to. It is named after the trigger, such as <em>Make: New ticket</em>, and reads "Made through the public API with Make".</li>
+      <li><strong>A webhook for each trigger</strong>, on the Webhooks page of what it belongs to. It is named after the trigger, such as <em>Make: Watch new tickets</em>, and reads "Made through the public API with Make".</li>
       <li><strong>The connection</strong>, on <strong>My account</strong>, <strong>Connected AI apps</strong>: a connection made with Sign in with Cleo Board shows as an app, and a personal access token by its name. Revoking either there stops the connection and deletes the webhooks it made.</li>
       <li><strong>Your changes</strong>: tickets and comments a scenario makes or changes show in change history as yours, followed by "via" and the app or token that made them.</li>
     </ul>
@@ -222,7 +227,7 @@
           <tr><td>This connection lacks the Webhooks scope, which triggers need.</td><td>Connect again and keep <strong>Webhooks</strong> ticked, or use a personal access token with the Read, Write and Webhooks scopes.</td></tr>
           <tr><td>Cleo Board is getting too many calls. Make tries again later.</td><td>Nothing: Make waits and runs the scenario again. If it happens often, spread your scenarios out or have them do less on each run.</td></tr>
           <tr><td>This address did not answer as Cleo Board's public API.</td><td>Use the public API address the Information Center shows under Public API, not the address you open Cleo Board at.</td></tr>
-          <tr><td>No ticket found: nothing in the company has that ticket key or id.</td><td>Find ticket stops when no ticket matches. If the scenario should carry on, add an error handler to the module that ignores the error.</td></tr>
+          <tr><td>No ticket found: nothing in the company has that ticket key or id.</td><td>Get a ticket stops when no ticket matches. If the scenario should carry on, add an error handler to the module that ignores the error.</td></tr>
         </tbody>
       </table>
     </div>
@@ -233,7 +238,7 @@
     <ul>
       <li><strong>Keep each trigger's address private.</strong> Cleo Board signs every webhook event, but Make cannot check the signature, so anybody who learns a trigger's Make address could send it something.</li>
       <li><strong>A change can start a scenario twice</strong> if Cleo Board sends a webhook event again. Every webhook event has an id, the same each time it is sent, so filter on it where that matters.</li>
-      <li><strong>Find ticket stops with an error</strong> when no ticket matches, instead of returning nothing.</li>
+      <li><strong>Get a ticket stops with an error</strong> when no ticket matches, instead of returning nothing.</li>
       <li><strong>Custom fields</strong> are a list of a custom field and its value, written as text.</li>
       <li><strong>When Cleo Board is busy</strong>, Make waits on its own schedule before trying again.</li>
       <li><strong>Webhooks made through the public API are limited</strong> to 25 for each personal access token or connected app, and 200 for a company.</li>

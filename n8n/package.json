@@ -52,6 +52,19 @@
 			"dist/nodes/CleoBoardTrigger/CleoBoardTrigger.node.js"
 		]
 	},
+	"release-it": {
+		"git": {
+			"tagName": "n8n-${version}",
+			"tagMatch": "n8n-[0-9]*",
+			"commitMessage": "Release n8n-nodes-cleoboard ${version}"
+		},
+		"github": {
+			"releaseName": "n8n-nodes-cleoboard ${version}"
+		}
+	},
+	"auto-changelog": {
+		"tagPrefix": "n8n-"
+	},
 	"devDependencies": {
 		"@n8n/node-cli": "^1.6.5",
 		"eslint": "9.32.0",

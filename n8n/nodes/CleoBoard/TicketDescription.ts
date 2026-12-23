@@ -3,6 +3,7 @@ import type { INodeProperties } from 'n8n-workflow';
 import {
 	ALL_SUB_TYPES,
 	DISCARD_REASONS,
+	SUB_TICKET_TYPES,
 	SUB_TYPES,
 	TICKET_TYPES,
 	WORKFLOW_STATUSES,
@@ -25,6 +26,12 @@ export const ticketOperations: INodeProperties[] = [
 				action: 'Add a comment to a ticket',
 			},
 			{
+				name: 'Add Sub Ticket',
+				value: 'addSubTicket',
+				description: 'Add a sub ticket to a ticket',
+				action: 'Add a sub ticket to a ticket',
+			},
+			{
 				name: 'Create',
 				value: 'create',
 				description: "Create a ticket in a team's Triage",
@@ -35,6 +42,13 @@ export const ticketOperations: INodeProperties[] = [
 				value: 'find',
 				description: 'Find a ticket by its ticket key or ID',
 				action: 'Find a ticket',
+			},
+			{
+				name: 'Find by Text',
+				value: 'findByText',
+				description:
+					'Find tickets by words in their title, summary or ticket key, the last changed first',
+				action: 'Find tickets by text',
 			},
 			{
 				name: 'Move',
@@ -66,7 +80,7 @@ const subTypeFields: INodeProperties[] = Object.entries(SUB_TYPES).map(([ticketT
 }));
 
 export const ticketFields: INodeProperties[] = [
-	// Every operation but Create names the ticket.
+	// Every operation but Create and Find by Text names the ticket.
 	{
 		displayName: 'Ticket Key',
 		name: 'ticket',
@@ -74,7 +88,9 @@ export const ticketFields: INodeProperties[] = [
 		required: true,
 		default: '',
 		placeholder: 'eng-142',
-		displayOptions: { show: { ...ticket, operation: ['addComment', 'find', 'move', 'update'] } },
+		displayOptions: {
+			show: { ...ticket, operation: ['addComment', 'addSubTicket', 'find', 'move', 'update'] },
+		},
 		description: "The ticket key, such as eng-142, or the ticket's ID",
 	},
 
@@ -330,6 +346,93 @@ export const ticketFields: INodeProperties[] = [
 				default: '',
 				description:
 					'The ID of the comment to reply to. Left empty, the comment starts a new thread.',
+			},
+		],
+	},
+
+	// Add sub ticket
+	{
+		displayName: 'Title',
+		name: 'subTicketTitle',
+		type: 'string',
+		required: true,
+		default: '',
+		displayOptions: { show: { ...ticket, operation: ['addSubTicket'] } },
+		description: 'What has to be done, in a few words',
+	},
+	{
+		displayName: 'Sub Ticket Type',
+		name: 'subTicketType',
+		type: 'options',
+		options: SUB_TICKET_TYPES,
+		default: 'Task',
+		displayOptions: { show: { ...ticket, operation: ['addSubTicket'] } },
+		description: 'What kind of small work it is',
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'subTicketFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: { show: { ...ticket, operation: ['addSubTicket'] } },
+		options: [
+			{
+				displayName: 'Assignee Names or IDs',
+				name: 'assigneeIds',
+				type: 'multiOptions',
+				typeOptions: { loadOptionsMethod: 'getPeople' },
+				default: [],
+				description:
+					'The people to assign the sub ticket to. Choose from the list, or specify IDs using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+			},
+			{
+				displayName: 'Description',
+				name: 'description',
+				type: 'string',
+				typeOptions: { rows: 4 },
+				default: '',
+				description: 'More about the work',
+			},
+		],
+	},
+
+	// Find by text
+	{
+		displayName: 'Text',
+		name: 'text',
+		type: 'string',
+		required: true,
+		default: '',
+		displayOptions: { show: { ...ticket, operation: ['findByText'] } },
+		description:
+			'The title, summary or ticket key must hold this text as it is written here. Capitals do not matter.',
+	},
+	{
+		displayName: 'Limit',
+		name: 'limit',
+		type: 'number',
+		typeOptions: { minValue: 1 },
+		default: 50,
+		displayOptions: { show: { ...ticket, operation: ['findByText'] } },
+		description: 'Max number of results to return',
+	},
+	{
+		displayName: 'Options',
+		name: 'findOptions',
+		type: 'collection',
+		placeholder: 'Add Option',
+		default: {},
+		displayOptions: { show: { ...ticket, operation: ['findByText'] } },
+		options: [
+			{
+				displayName: 'Team Name or ID',
+				name: 'team',
+				type: 'options',
+				typeOptions: { loadOptionsMethod: 'getTeams' },
+				default: '',
+				description:
+					'Look only at the tickets of this team, by its key or ID. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
 			},
 		],
 	},
