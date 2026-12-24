@@ -4834,7 +4834,7 @@
           },
           "orgUnit": {
             "type": "string",
-            "description": "Make it belong to this org unit, so it is sent only what is about the org unit and those below it: its slug or id.",
+            "description": "Make it belong to this org unit, so it is sent only what is about the org unit and those below it: its alias or id.",
             "nullable": true
           },
           "includeDescription": {
