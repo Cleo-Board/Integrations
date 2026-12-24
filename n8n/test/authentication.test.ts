@@ -29,6 +29,7 @@ import {
 	ticket,
 	webhook,
 } from './support/fakeCleoBoard';
+import { newSecret } from './support/sign';
 
 const WAYS = [
 	['oAuth2', 'cleoBoardOAuth2Api'],
@@ -52,7 +53,7 @@ function answeringCleoBoard(): FakeCleoBoard {
 		.on('POST', '/tickets/{ticket}/comments', { statusCode: 201, body: comment() })
 		.on('POST', '/webhooks', {
 			statusCode: 201,
-			body: { ...webhook({ url: N8N_URL }), signingSecret: 'whsec_dGVzdA==' },
+			body: { ...webhook({ url: N8N_URL }), signingSecret: newSecret() },
 		})
 		.on('GET', '/webhooks/{webhookId}', { statusCode: 200, body: webhook({ url: N8N_URL }) })
 		.on('DELETE', '/webhooks/{webhookId}', { statusCode: 204 });

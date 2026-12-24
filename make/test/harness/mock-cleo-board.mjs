@@ -260,7 +260,7 @@ export async function startMock() {
         createdAtUtc: '2026-12-15T08:00:00Z',
       };
       state.webhooks.set(id, webhook);
-      return { status: 201, body: { ...webhook, signingSecret: 'whsec_dGVzdA==' } };
+      return { status: 201, body: { ...webhook, signingSecret: `whsec_${randomBytes(24).toString('base64')}` } };
     },
     'GET /webhooks': () => ({ status: 200, body: { items: [...state.webhooks.values()] } }),
     'GET /webhooks/{webhookId}': ({ params }) =>
