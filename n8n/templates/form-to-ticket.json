@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "### How it works\nThis workflow is for teams that take requests from people who do not use Cleo Board. Somebody fills in an n8n form, and the request lands in the team's Triage as a Support ticket, with the words they wrote and their email.\n\nBefore it creates anything, it looks for an open ticket on that team with the same title. When there is one, it adds the request to that ticket as a comment instead, so ten people asking for the same thing make one ticket and not ten.\n\n### Setup\n1. Install the community node `n8n-nodes-cleoboard`.\n2. In the three Cleo Board nodes, choose your Cleo Board credential.\n3. In **Choose the team**, replace `your-team-slug` with your team's slug, such as `eng`.\n4. Publish the workflow and share the form's production address. Anybody with the address can send a request, so turn on the form's Basic Auth if it should not be open.\n5. Send the same request twice. The first makes a ticket, and the second adds a comment to it.\n\n### Customization\nAdd questions to the form and put their answers in the description. Change the ticket type in **Create the ticket**. A team whose tickets need custom fields has to fill those in there too.\n\n### Limitations\nOnly the same title counts as the same request, whatever its capitals.",
+        "content": "### How it works\nThis workflow is for teams that take requests from people who do not use Cleo Board. Somebody fills in an n8n form, and the request lands in the team's Triage as a Support ticket, with the words they wrote and their email.\n\nBefore it creates anything, it looks for an open ticket on that team with the same title. When there is one, it adds the request to that ticket as a comment instead, so ten people asking for the same thing make one ticket and not ten.\n\n### Setup\n1. Install the community node `n8n-nodes-cleoboard`.\n2. In the three Cleo Board nodes, choose your Cleo Board credential.\n3. In **Choose the team**, replace `your-team-alias` with your team's alias, such as `eng`.\n4. Publish the workflow and share the form's production address. Anybody with the address can send a request, so turn on the form's Basic Auth if it should not be open.\n5. Send the same request twice. The first makes a ticket, and the second adds a comment to it.\n\n### Customization\nAdd questions to the form and put their answers in the description. Change the ticket type in **Create the ticket**. A team whose tickets need custom fields has to fill those in there too.\n\n### Limitations\nOnly the same title counts as the same request, whatever its capitals.",
         "height": 780,
         "width": 460
       },
@@ -107,7 +107,7 @@
             {
               "id": "2b7f4f57-513e-5356-82ad-62ded3968543",
               "name": "team",
-              "value": "your-team-slug",
+              "value": "your-team-alias",
               "type": "string"
             },
             {

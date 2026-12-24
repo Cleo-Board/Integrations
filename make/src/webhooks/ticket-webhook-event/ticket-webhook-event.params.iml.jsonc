@@ -120,7 +120,7 @@
 						"type": "text",
 						"label": "Org unit",
 						"required": true,
-						"help": "The org unit's slug, such as `payments`."
+						"help": "The org unit's alias, such as `payments`."
 					}
 				]
 			}

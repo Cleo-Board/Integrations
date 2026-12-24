@@ -41,7 +41,7 @@
 	},
 	{
 		"name": "teamKey",
-		"label": "Team slug",
+		"label": "Team alias",
 		"type": "text"
 	},
 	{

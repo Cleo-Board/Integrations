@@ -50,7 +50,7 @@ API directly.
 | New Comment | `comment.created` |
 | Ticket, Comment, Project, Portfolio, Release, Decision, Approval, Work Exchange, Dependency and Product Webhook Event | The webhook events of that family picked from a list, every one when none is picked |
 
-Each trigger takes an optional team, project (both from lists) or org unit slug, at most one of the three, and two
+Each trigger takes an optional team, project (both from lists) or org unit alias, at most one of the three, and two
 switches: Include ticket descriptions and Include comment text.
 
 - Switching a Zap on makes a webhook with `POST /webhooks`, named `Zapier: {trigger}` (such as `Zapier: New ticket`),

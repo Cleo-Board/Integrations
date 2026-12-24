@@ -81,7 +81,7 @@ the public API can be sent. `ticket.entered_filter` and `ticket.left_filter` are
 filter, which the public API cannot set.
 
 - **Belongs To**: the company, a team (a list from `GET /teams`), a project (a list from `GET /projects`) or an org unit
-  (its slug, typed). The webhook is sent only webhook events about what it belongs to. One for the company needs Manage
+  (its alias, typed). The webhook is sent only webhook events about what it belongs to. One for the company needs Manage
   webhooks in Cleo Board. One for a team, project or org unit needs the right to edit it, and the company's webhook
   settings must let the people who run it create webhooks.
 - **Options**: Include Comment Text and Include Ticket Descriptions, both off by default.

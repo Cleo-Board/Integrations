@@ -78,7 +78,7 @@
 					},
 					{
 						"name": "key",
-						"label": "Ticket key or slug",
+						"label": "Ticket key or alias",
 						"type": "text"
 					},
 					{

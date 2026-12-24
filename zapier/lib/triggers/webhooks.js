@@ -82,7 +82,7 @@ function belongsToFields() {
       label: 'Org unit',
       type: 'string',
       required: false,
-      helpText: `The org unit's slug, for only webhook events about it and the org units below it. ${BELONGS_TO_HELP}`,
+      helpText: `The org unit's alias, for only webhook events about it and the org units below it. ${BELONGS_TO_HELP}`,
     },
     {
       key: 'includeDescription',
