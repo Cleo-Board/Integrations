@@ -6,7 +6,7 @@
 	},
 	{
 		"name": "key",
-		"label": "Team slug",
+		"label": "Team alias",
 		"type": "text"
 	},
 	{

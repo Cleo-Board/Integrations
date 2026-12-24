@@ -349,7 +349,7 @@
         <li><strong>A webhook event can arrive twice.</strong> Each has the same <code>id</code> every time it is sent. To act on each once, put n8n's Remove Duplicates node after the trigger, set to Remove Items Processed in Previous Executions, Value Is New, on <code>{{ $json.id }}</code>.</li>
         <li><strong>No sample data.</strong> The trigger cannot fetch an example webhook event while you build. Select <strong>Listen for test event</strong> and make a real change in Cleo Board. Cleo Board's Send test button sends a ping, which the trigger ignores.</li>
         <li><strong>No ticket filter.</strong> A trigger can be narrowed to a team, project or org unit, but not by Find conditions. Use n8n's Filter or If node after it. For the same reason, the ticket entered filter and ticket left filter webhook events are not offered.</li>
-        <li><strong>An org unit is typed,</strong> as its slug, under Belongs To.</li>
+        <li><strong>An org unit is typed,</strong> as its alias, under Belongs To.</li>
         <li><strong>Custom fields are a list of custom field and value,</strong> each value written as text: a number as <code>12.5</code>, a checkbox as <code>true</code> or <code>false</code>, a date as <code>2026-12-15</code>, a date and time in UTC as <code>2026-12-15T08:00:00Z</code>, and a choice as one of its options. Each custom field says how in the list.</li>
         <li><strong>A 429 is tried once more,</strong> after at most 60 seconds.</li>
         <li><strong>Calls:</strong> 120 a minute for one person's connection or token, and 600 a minute for n8n across everybody in a company.</li>

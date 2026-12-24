@@ -156,14 +156,14 @@ export class CleoBoardTrigger implements INodeType {
 					'The project the webhook belongs to. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
 			},
 			{
-				displayName: 'Org Unit Slug',
+				displayName: 'Org Unit Alias',
 				name: 'orgUnit',
 				type: 'string',
 				required: true,
 				default: '',
 				placeholder: 'platform',
 				displayOptions: { show: { belongsTo: ['orgUnit'] } },
-				description: "The org unit's slug, as its page address in Cleo Board shows it",
+				description: "The org unit's alias, as its page address in Cleo Board shows it",
 			},
 			{
 				displayName: 'Options',
@@ -324,7 +324,7 @@ function belongsTo(context: IHookFunctions): IDataObject {
 	if (owner === 'company') return {};
 	const value = String(context.getNodeParameter(owner, '') ?? '').trim();
 	if (value === '') {
-		const what = owner === 'orgUnit' ? "the org unit's slug" : `the ${owner}`;
+		const what = owner === 'orgUnit' ? "the org unit's alias" : `the ${owner}`;
 		throw new NodeOperationError(context.getNode(), `Choose ${what} the webhook belongs to.`);
 	}
 	return { [owner]: value };

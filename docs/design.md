@@ -83,7 +83,7 @@ description is "Starts when a webhook event about {family} happens, such as {fir
 | Webhook events (family triggers only) | Yes, all of the family picked by default | `events` |
 | Team (a list from `GET /teams`, showing name and key) | No | `team` (the team's key, or its id when it has none) |
 | Project (a list from `GET /projects`) | No | `project` (the project's id) |
-| Org unit (its slug, typed) | No | `orgUnit` |
+| Org unit (its alias, typed) | No | `orgUnit` |
 | Include ticket descriptions | No, off | `includeDescription` |
 | Include comment text | No, off | `includeCommentText` |
 
