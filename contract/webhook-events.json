@@ -875,6 +875,40 @@
                   }
                 }
               },
+              "movedEntity": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "Portfolio",
+                          "Project",
+                          "Team",
+                          "OrgUnit"
+                        ]
+                      },
+                      {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              },
               "url": {
                 "type": [
                   "string",
@@ -1240,7 +1274,7 @@
     {
       "key": "approval",
       "label": "Approvals",
-      "description": "Approval workflows: steps submitted, approved and sent back, and proposals rejected or completed."
+      "description": "Approval steps submitted, approved and sent back, and approval proposals rejected or completed. The title, the approval step's name and the approver's note travel only to a company webhook."
     },
     {
       "key": "workExchange",
@@ -17622,6 +17656,40 @@
                       }
                     }
                   },
+                  "movedEntity": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "type": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "anyOf": [
+                          {
+                            "enum": [
+                              "Portfolio",
+                              "Project",
+                              "Team",
+                              "OrgUnit"
+                            ]
+                          },
+                          {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        ]
+                      },
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      }
+                    }
+                  },
                   "url": {
                     "type": [
                       "string",
@@ -17688,6 +17756,7 @@
             },
             "note": null,
             "createdEntity": null,
+            "movedEntity": null,
             "url": "https://app.example.com/proposals/0199a000-0000-7000-8000-00000000000f"
           },
           "changes": {}
@@ -17971,6 +18040,40 @@
                       }
                     }
                   },
+                  "movedEntity": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "type": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "anyOf": [
+                          {
+                            "enum": [
+                              "Portfolio",
+                              "Project",
+                              "Team",
+                              "OrgUnit"
+                            ]
+                          },
+                          {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        ]
+                      },
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      }
+                    }
+                  },
                   "url": {
                     "type": [
                       "string",
@@ -18037,6 +18140,7 @@
             },
             "note": null,
             "createdEntity": null,
+            "movedEntity": null,
             "url": "https://app.example.com/proposals/0199a000-0000-7000-8000-00000000000f"
           },
           "changes": {}
@@ -18320,6 +18424,40 @@
                       }
                     }
                   },
+                  "movedEntity": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "type": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "anyOf": [
+                          {
+                            "enum": [
+                              "Portfolio",
+                              "Project",
+                              "Team",
+                              "OrgUnit"
+                            ]
+                          },
+                          {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        ]
+                      },
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      }
+                    }
+                  },
                   "url": {
                     "type": [
                       "string",
@@ -18386,6 +18524,7 @@
             },
             "note": "The budget needs a second quote.",
             "createdEntity": null,
+            "movedEntity": null,
             "url": "https://app.example.com/proposals/0199a000-0000-7000-8000-00000000000f"
           },
           "changes": {}
@@ -18669,6 +18808,40 @@
                       }
                     }
                   },
+                  "movedEntity": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "type": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "anyOf": [
+                          {
+                            "enum": [
+                              "Portfolio",
+                              "Project",
+                              "Team",
+                              "OrgUnit"
+                            ]
+                          },
+                          {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        ]
+                      },
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      }
+                    }
+                  },
                   "url": {
                     "type": [
                       "string",
@@ -18735,6 +18908,7 @@
             },
             "note": "The budget needs a second quote.",
             "createdEntity": null,
+            "movedEntity": null,
             "url": "https://app.example.com/proposals/0199a000-0000-7000-8000-00000000000f"
           },
           "changes": {}
@@ -18745,7 +18919,7 @@
       "type": "approval.completed",
       "family": "approval",
       "label": "Proposal completed",
-      "description": "The last step was approved and the proposed portfolio, project, team or ticket now exists.",
+      "description": "The last step was approved. The proposed portfolio, project, team or ticket now exists, or what it proposed to move has moved.",
       "filters": [
         "teams",
         "projects",
@@ -19018,6 +19192,40 @@
                       }
                     }
                   },
+                  "movedEntity": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "type": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "anyOf": [
+                          {
+                            "enum": [
+                              "Portfolio",
+                              "Project",
+                              "Team",
+                              "OrgUnit"
+                            ]
+                          },
+                          {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        ]
+                      },
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      }
+                    }
+                  },
                   "url": {
                     "type": [
                       "string",
@@ -19041,7 +19249,7 @@
         },
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "approval.completed",
-        "description": "The last step was approved and the proposed portfolio, project, team or ticket now exists.",
+        "description": "The last step was approved. The proposed portfolio, project, team or ticket now exists, or what it proposed to move has moved.",
         "required": [
           "id",
           "type",
@@ -19087,6 +19295,7 @@
               "type": "Project",
               "id": "0199a000-0000-7000-8000-000000000008"
             },
+            "movedEntity": null,
             "url": "https://app.example.com/proposals/0199a000-0000-7000-8000-00000000000f"
           },
           "changes": {}
