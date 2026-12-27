@@ -139,6 +139,7 @@ Each uses a call the public API already has, so it needs the Write scope (the fo
 | Move ticket | `POST /tickets/{ticket}/move` | Ticket key, workflow status, custom status (a column label, optional), discard reason (required for Discarded), discard note |
 | Add comment | `POST /tickets/{ticket}/comments` | Ticket key, comment (HTML), discussion section (General when empty), reply to comment id |
 | Add sub ticket | `POST /tickets/{ticket}/sub-tickets` | Ticket key, title, sub ticket type, description (HTML), assignees |
+| Report repository deployment | `POST /repository-deployments` | Team (list), repository, commit, tickets (a list of ticket keys), pull requests (a list of web addresses or numbers), environment, status, live percentage, title, web address, deployed at |
 | Find ticket | `GET /tickets/{ticket}` | Ticket key or id. A 404 is "no ticket found", not an error |
 | Find ticket by text | `GET /tickets?search=` | Text in the title, summary or ticket key, and a team if the search is for one team. The newest change comes first |
 | Find person by email | `GET /people?email=` | The email the person signs in with. Needs View accounts in Cleo Board, and the answer never holds the email |
@@ -152,12 +153,20 @@ Each uses a call the public API already has, so it needs the Write scope (the fo
 - **Workflow statuses** for Move ticket: Cold Storage, Triage, Backlog, Selected, In Progress, Completed and Discarded
   (`ColdStorage`, `Triage`, `Backlog`, `Selected`, `InProgress`, `Completed`, `Discarded`). Transferring is never offered.
 - **Discard reasons**: Won't do and Duplicate (`WontDo`, `Duplicate`).
+- **Report repository deployment** tells Cleo Board that a company's own system deployed something, so the completed
+  tickets in it go live. Every input is optional on the form, because which are needed depends on the others: the team
+  unless the person holds Manage inbound webhooks, the repository for a commit or a pull request number, and at least one
+  commit, ticket or pull request. Cleo Board refuses the rest with a message that says what is missing. An empty input is
+  left out, so Cleo Board uses production, Success, 100 and now. A live percentage of 0 is sent. Statuses are Success,
+  Failure and Rolled back (`Success`, `Failure`, `RolledBack`). A time with no time zone is read in the platform's own.
 - **Custom fields**: `GET /teams/{team}/custom-fields?ticketType=&subType=` lists a new ticket's custom fields, with
   `isRequired`, `fieldType` and `options`. Where the platform builds fields from a call, offer each as its own field
   (a list for DropDown and RadioButtons, a switch for Checkbox, a date for Date and DateTime). Otherwise take a list of
   custom field id and value. Values are sent as `customFields: [{ fieldId, value }]`, always as text.
 - **Output**: what Cleo Board answered, whole: the ticket for create, update, move and find, the comment for Add comment,
-  the sub ticket for Add sub ticket, and the person or team for the other two. A search that finds nothing is not an error.
+  the sub ticket for Add sub ticket, the repository deployment for Report repository deployment, and the person or team for
+  the other two. A search that finds nothing is not an error. A repository deployment's `ticketKeys` is empty in the answer,
+  because Cleo Board works through it a few seconds later, and its `problem` says why it moves no ticket.
   The ticket's `url` opens it in Cleo Board.
 
 ## Templates
@@ -207,7 +216,7 @@ detail.
 | The 401 sentence for a connection | Rarely shown: Zapier turns every 401 into a refresh first, so a revoked connection reads "Cleo Board ended this connection. Connect again." from the refresh | As designed | As designed |
 | Refresh on a 401 or before `expires_in` runs out | On a 401 | Only before the token runs out, in its last five minutes. A 401 stops the scenario | Only on a 401, so the first call after an hour is sent twice |
 | `resource` on the token request | As designed | As designed | Not sent, which the design allows |
-| Names of triggers, actions and searches | As designed | Make's own formats, which its review requires: Watch new tickets, Create a ticket, Get a ticket (Find ticket), Search tickets (Find ticket by text), Search people and Search teams. The webhook takes the module's name, such as `Make: Watch new tickets` | As designed |
+| Names of triggers, actions and searches | As designed | Make's own formats, which its review requires: Watch new tickets, Create a ticket, Get a ticket (Find ticket), Search tickets (Find ticket by text), Report a repository deployment, Search people and Search teams. The webhook takes the module's name, such as `Make: Watch new tickets` | As designed |
 | Sentence case labels | Trigger, action and search titles in title case, because Zapier's publishing checks require it. Fields, help and errors stay sentence case | As designed | Parameter and option names in title case, because n8n's strict lint, which its review requires, refuses sentence case |
 | Team, project and org unit as three inputs | As designed | One Belongs to choice (Company, Team, Project, Org unit) | One Belongs to choice (Company, Team, Project, Org unit) |
 | Webhook events all picked by default | Optional, and empty means every event of the family | As designed | As designed |

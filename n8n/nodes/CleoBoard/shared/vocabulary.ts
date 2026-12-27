@@ -57,6 +57,13 @@ export const WORKFLOW_STATUSES: INodePropertyOptions[] = [
 	{ name: 'Discarded', value: 'Discarded' },
 ];
 
+/** How a repository deployment went. */
+export const REPOSITORY_DEPLOYMENT_STATUSES: INodePropertyOptions[] = [
+	{ name: 'Success', value: 'Success' },
+	{ name: 'Failure', value: 'Failure' },
+	{ name: 'Rolled Back', value: 'RolledBack' },
+];
+
 export const DISCARD_REASONS: INodePropertyOptions[] = [
 	{ name: "Won't Do", value: 'WontDo' },
 	{ name: 'Duplicate', value: 'Duplicate' },

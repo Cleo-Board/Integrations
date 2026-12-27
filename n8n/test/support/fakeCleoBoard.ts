@@ -51,6 +51,7 @@ export const ROUTES: Array<{ method: string; template: string }> = [
 	{ method: 'POST', template: '/tickets/{ticket}/move' },
 	{ method: 'POST', template: '/tickets/{ticket}/comments' },
 	{ method: 'POST', template: '/tickets/{ticket}/sub-tickets' },
+	{ method: 'POST', template: '/repository-deployments' },
 	{ method: 'POST', template: '/webhooks' },
 	{ method: 'GET', template: '/webhooks/{webhookId}' },
 	{ method: 'DELETE', template: '/webhooks/{webhookId}' },
@@ -227,6 +228,7 @@ export const ids = {
 	field: '0b8f5a8e-3c55-4d0e-9a51-6f4f0d0c0010',
 	requiredField: '0b8f5a8e-3c55-4d0e-9a51-6f4f0d0c0011',
 	webhook: '0b8f5a8e-3c55-4d0e-9a51-6f4f0d0c0012',
+	repositoryDeployment: '0b8f5a8e-3c55-4d0e-9a51-6f4f0d0c0013',
 };
 
 export const caller = {
@@ -325,6 +327,25 @@ export function comment(overrides: IDataObject = {}): IDataObject {
 		createdAt: '2026-12-18T10:00:00Z',
 		editedAt: null,
 		isRemoved: false,
+		...overrides,
+	};
+}
+
+export function repositoryDeployment(overrides: IDataObject = {}): IDataObject {
+	return {
+		id: ids.repositoryDeployment,
+		teamId: ids.team,
+		repository: 'acme/checkout',
+		commit: '4f2a9c1d7e6b8a3f5c0d9e8b7a6f5e4d3c2b1a09',
+		environment: 'production',
+		status: 'Success',
+		livePercentage: 100,
+		title: 'Checkout 1.42.0',
+		url: 'https://deploy.example.com/checkout/1.42.0',
+		deployedAt: '2026-12-18T09:00:00Z',
+		receivedAt: '2026-12-18T09:00:04Z',
+		problem: null,
+		ticketKeys: [],
 		...overrides,
 	};
 }

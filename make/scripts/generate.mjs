@@ -62,6 +62,7 @@ export const ACTIONS = [
   { id: 'moveTicket', design: 'Move ticket', label: 'Move a ticket', moduleType: 'action', actionCrud: 'update', output: 'Ticket', description: 'Moves a ticket to another workflow status.' },
   { id: 'addComment', design: 'Add comment', label: 'Add a comment', moduleType: 'action', actionCrud: 'create', output: 'Comment', description: 'Adds a comment to a ticket, in one of its discussion sections.' },
   { id: 'addSubTicket', design: 'Add sub ticket', label: 'Add a sub ticket', moduleType: 'action', actionCrud: 'create', output: 'SubTicket', description: 'Adds a sub ticket to a ticket.' },
+  { id: 'reportRepositoryDeployment', design: 'Report repository deployment', label: 'Report a repository deployment', moduleType: 'action', actionCrud: 'create', output: 'RepositoryDeployment', group: 'Repository deployments', description: 'Reports a repository deployment your own system made, so the completed tickets in it go live.' },
   { id: 'searchPeople', design: 'Find person by email', label: 'Search people', moduleType: 'search', actionCrud: null, output: 'Person', group: 'People and teams', description: 'Returns a list of people filtered by the email address they sign in with, such as to assign a ticket to somebody.' },
   { id: 'searchTeams', design: 'Find team', label: 'Search teams', moduleType: 'search', actionCrud: null, output: 'Team', group: 'People and teams', description: 'Returns a list of teams filtered by their name or key.' },
   // Make reviews only an app with a universal module, and sets its label and description.
@@ -80,6 +81,7 @@ export const RPCS = [
 export const GROUPS = [
   { label: 'Triggers', modules: TRIGGERS.map(t => t.id) },
   { label: 'Tickets', modules: ACTIONS.filter(a => !a.group).map(a => a.id) },
+  { label: 'Repository deployments', modules: ACTIONS.filter(a => a.group === 'Repository deployments').map(a => a.id) },
   { label: 'People and teams', modules: ACTIONS.filter(a => a.group === 'People and teams').map(a => a.id) },
   { label: 'Other', modules: ACTIONS.filter(a => a.group === 'Other').map(a => a.id) },
 ];
@@ -440,7 +442,7 @@ function triggerSamples(trigger) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Output interfaces and samples of the ticket, comment, sub ticket, person and team modules, from the OpenAPI document.
+// Output interfaces and samples of the ticket, comment, sub ticket, repository deployment, person and team modules, from the OpenAPI document.
 
 const SCHEMA_LABELS = {
   Ticket: {
@@ -472,6 +474,7 @@ const SCHEMA_LABELS = {
     assigneeIds: 'Assignee IDs',
     createdById: 'Created by ID',
   },
+  RepositoryDeployment: { id: 'Repository deployment ID', teamId: 'Team ID', url: 'Web address' },
   Person: { id: 'Person ID' },
   Team: { id: 'Team ID', key: 'Team alias', isProjectTeam: "A project's own team" },
 };
@@ -561,6 +564,21 @@ export const SAMPLES = {
     assigneeIds: ['0199a000-0000-7000-8000-000000000003'],
     createdById: '0199a000-0000-7000-8000-000000000002',
     createdAt: '2026-12-15T08:05:00Z',
+  },
+  RepositoryDeployment: {
+    id: '0199a000-0000-7000-8000-000000000022',
+    teamId: '0199a000-0000-7000-8000-000000000004',
+    repository: 'acme/checkout',
+    commit: '4f2a9c1d7e6b8a3f5c0d9e8b7a6f5e4d3c2b1a09',
+    environment: 'production',
+    status: 'Success',
+    livePercentage: 100,
+    title: 'Checkout 1.42.0',
+    url: 'https://deploy.example.com/checkout/1.42.0',
+    deployedAt: '2026-12-15T08:00:00Z',
+    receivedAt: '2026-12-15T08:00:04Z',
+    problem: null,
+    ticketKeys: [],
   },
   Person: { id: '0199a000-0000-7000-8000-000000000003', alias: 'ben', name: 'Ben Builder', role: 'Engineer' },
   Team: {

@@ -69,7 +69,7 @@ function parameterReader(parameters: IDataObject) {
 export function executeContext(
 	connection: Connection,
 	itemParameters: IDataObject[],
-	{ continueOnFail = false } = {},
+	{ continueOnFail = false, timezone = 'UTC' } = {},
 ) {
 	const items: INodeExecutionData[] = itemParameters.map((_, i) => ({ json: { item: i } }));
 	const context = {
@@ -78,6 +78,7 @@ export function executeContext(
 		getNodeParameter: (name: string, itemIndex: number, fallback?: unknown) =>
 			parameterReader(itemParameters[itemIndex])(name, fallback),
 		continueOnFail: () => continueOnFail,
+		getTimezone: () => timezone,
 	};
 	return context as typeof context & IExecuteFunctions;
 }

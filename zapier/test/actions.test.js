@@ -328,6 +328,73 @@ describe('Add sub ticket', () => {
   });
 });
 
+describe('Report repository deployment', () => {
+  const reported = require('../lib/samples/repository-deployment');
+
+  it('reports it and answers with it whole', async () => {
+    const sent = expectBody('post', '/repository-deployments', 201, reported);
+    const result = await perform('creates', 'report_repository_deployment', {
+      team: 'chk',
+      repository: ' acme/checkout ',
+      commit: reported.commit,
+      tickets: ['chk-42', 'chk-43'],
+      pullRequests: '57, https://github.com/acme/checkout/pull/58',
+      environment: 'eu',
+      status: 'RolledBack',
+      livePercentage: '0',
+      title: 'Checkout 1.42.0',
+      url: 'https://deploy.example.com/checkout/1.42.0',
+      deployedAt: '2026-12-15T09:00:00+01:00',
+    });
+    assert.deepEqual(result, reported);
+    assert.deepEqual(sent, {
+      team: 'chk',
+      repository: 'acme/checkout',
+      commit: reported.commit,
+      tickets: ['chk-42', 'chk-43'],
+      pullRequests: ['57', 'https://github.com/acme/checkout/pull/58'],
+      environment: 'eu',
+      status: 'RolledBack',
+      livePercentage: 0,
+      title: 'Checkout 1.42.0',
+      url: 'https://deploy.example.com/checkout/1.42.0',
+      deployedAt: '2026-12-15T09:00:00+01:00',
+    });
+    const { openApi } = await contract();
+    const takes = Object.keys(openApi.components.schemas.RepositoryDeploymentCreate.properties);
+    assert.deepEqual(Object.keys(sent).sort(), takes.sort(), 'the action fills every field the call takes');
+    assert.deepEqual(Object.keys(reported), Object.keys(openApi.components.schemas.RepositoryDeployment.properties));
+  });
+
+  it('leaves empty fields to Cleo Board: production, Success, 100 and now', async () => {
+    const sent = expectBody('post', '/repository-deployments', 201, reported);
+    await perform('creates', 'report_repository_deployment', {
+      team: 'chk', repository: '', commit: ' ', tickets: ['chk-42'], pullRequests: [], environment: '', status: '', livePercentage: '', title: '', url: '', deployedAt: '',
+    });
+    assert.deepEqual(sent, { team: 'chk', tickets: ['chk-42'] });
+  });
+
+  it('refuses a live percentage that is not a whole number from 0 to 100', async () => {
+    for (const livePercentage of ['half', '12.5', -1, 101]) {
+      const error = await rejects(perform('creates', 'report_repository_deployment', { tickets: ['chk-42'], livePercentage }));
+      assert.equal(error.message, 'Give the live percentage as a whole number from 0 to 100.');
+    }
+  });
+
+  it("shows Cleo Board's message when it names nothing deployed", async () => {
+    const message = 'It names no commit, pull request or ticket, so it moves nothing.';
+    cleoBoard().post('/repository-deployments').reply(400, { message });
+    const error = await rejects(perform('creates', 'report_repository_deployment', { team: 'chk' }));
+    assert.equal(error.message, message);
+  });
+
+  it('offers every status the contract has', async () => {
+    const { openApi } = await contract();
+    const offered = App.creates.report_repository_deployment.operation.inputFields.find(f => f.key === 'status').choices.map(c => c.value);
+    assert.deepEqual(offered, openApi.components.schemas.RepositoryDeploymentStatus.enum);
+  });
+});
+
 describe('Find ticket by text', () => {
   it('finds tickets holding the text, in the order Cleo Board answers', async () => {
     const newest = ticket({ key: 'chk-9' });

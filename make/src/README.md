@@ -1,6 +1,7 @@
 # Cleo Board
 
-Start scenarios from Cleo Board webhook events, and create, update, move, comment on and find Cleo Board tickets.
+Start scenarios from Cleo Board webhook events, and create, update, move, comment on and find Cleo Board tickets,
+and report repository deployments.
 
 ## Connect
 
@@ -48,6 +49,9 @@ yourself.
 - **Move a ticket**: to another workflow status, with a discard reason when you move it to Discarded.
 - **Add a comment**: in a ticket's General discussion section, or the one you name.
 - **Add a sub ticket**: on a ticket, with a title and a sub ticket type.
+- **Report a repository deployment**: tells Cleo Board that your own system deployed something, by its commit, ticket keys
+  or pull requests, so the completed tickets in it go live. Needs you to own the team, or to hold Manage inbound webhooks
+  in Cleo Board. The tickets change a few seconds later, and **Problem** says why when none of them will.
 - **Search tickets**: tickets whose title, summary or ticket key holds the text, the newest change first.
 - **Search people**: the person who signs in with that email. Needs View accounts in Cleo Board.
 - **Search teams**: teams whose name or key holds the text.

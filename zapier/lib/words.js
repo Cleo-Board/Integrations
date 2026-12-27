@@ -62,6 +62,13 @@ const SUB_TICKET_TYPES = [
   choice('Review', 'Review'),
 ];
 
+/** How a repository deployment went. */
+const REPOSITORY_DEPLOYMENT_STATUSES = [
+  choice('Success', 'Success'),
+  choice('Failure', 'Failure'),
+  choice('RolledBack', 'Rolled back'),
+];
+
 const TICKET_KEY_HELP = 'The ticket key, such as eng-142, or the ticket id.';
 
 /** Every sub-type of every ticket type, for when the ticket type is not known yet. */
@@ -101,6 +108,7 @@ function listOf(value) {
 module.exports = {
   choice,
   DISCARD_REASONS,
+  REPOSITORY_DEPLOYMENT_STATUSES,
   SUB_TICKET_TYPES,
   SUB_TYPES,
   TICKET_KEY_HELP,

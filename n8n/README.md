@@ -102,7 +102,7 @@ Executions, Value Is New, deduped on `{{ $json.id }}`.
 
 ### Cleo Board
 
-One action node with the Ticket, Person and Team resources. Ticket:
+One action node with the Ticket, Repository Deployment, Person and Team resources. Ticket:
 
 | Operation | Call | Gives back |
 |---|---|---|
@@ -113,6 +113,8 @@ One action node with the Ticket, Person and Team resources. Ticket:
 | Add Sub Ticket | `POST /tickets/{ticket}/sub-tickets` | The sub ticket |
 | Find | `GET /tickets/{ticket}` | The ticket, or no items when no ticket has that ticket key or id |
 | Find by Text | `GET /tickets?search=` | The tickets whose title, summary or ticket key holds the text, the newest change first |
+
+Repository Deployment has **Report** (`POST /repository-deployments`), which gives back the repository deployment.
 
 Person has **Find by Email** (`GET /people?email=`), which needs View accounts in Cleo Board, and Team has **Find**
 (`GET /teams?search=`), by name or key. Both give no items when nothing matches.
@@ -125,6 +127,11 @@ Person has **Find by Email** (`GET /people?email=`), which needs View accounts i
   optionally a custom status and a discard note.
 - **Add Comment** takes a ticket key and the comment (HTML), and optionally a discussion section (General when empty)
   and the id of the comment it replies to.
+- **Report** takes a team, and what was deployed: a commit with its repository, ticket keys, pull requests, or any of them
+  together. Optionally also an environment, status, live percentage, title, web address and when it was deployed, which is
+  read in the workflow's time zone when it names none. The person whose credential this is needs to own the team, or to
+  hold Manage inbound webhooks. The tickets change a few seconds later, so `ticketKeys` is empty in the answer, and
+  `problem` says why when none will.
 - **Custom Fields** is a list of custom field and value. The custom field list comes from
   `GET /teams/{team}/custom-fields` for the ticket's team, ticket type and sub-type, marking the required ones and
   naming the field type and the options of each. For Update it reads the ticket first, so type the ticket key before

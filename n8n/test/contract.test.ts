@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { CleoBoardApi } from '../credentials/CleoBoardApi.credentials';
 import {
 	DISCARD_REASONS,
+	REPOSITORY_DEPLOYMENT_STATUSES,
 	TICKET_TYPES,
 	WORKFLOW_STATUSES,
 } from '../nodes/CleoBoard/shared/vocabulary';
@@ -17,6 +18,7 @@ import {
 	customFields,
 	people,
 	projects,
+	repositoryDeployment,
 	ROUTES,
 	teams,
 	ticket,
@@ -97,6 +99,12 @@ describe('the values the package sends', () => {
 	it('names discard reasons as the contract does', () => {
 		expect(values(DISCARD_REASONS)).toEqual(schemas.DiscardReasonType.enum);
 	});
+
+	it('names repository deployment statuses as the contract does', () => {
+		expect(values(REPOSITORY_DEPLOYMENT_STATUSES)).toEqual(
+			schemas.RepositoryDeploymentStatus.enum,
+		);
+	});
 });
 
 describe("the fake Cleo Board's answers", () => {
@@ -113,6 +121,7 @@ describe("the fake Cleo Board's answers", () => {
 		['PATCH', '/tickets/{ticket}', 200, ticket()],
 		['POST', '/tickets/{ticket}/move', 200, ticket()],
 		['POST', '/tickets/{ticket}/comments', 201, comment()],
+		['POST', '/repository-deployments', 201, repositoryDeployment()],
 		['POST', '/webhooks', 201, { ...webhook(), signingSecret: 'whsec_x' }],
 		['GET', '/webhooks/{webhookId}', 200, webhook()],
 	])('%s %s %i is shaped as the contract says', (method, template, status, body) => {

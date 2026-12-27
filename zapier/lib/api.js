@@ -19,6 +19,7 @@ const CALLS = {
   moveTicket: ['POST', '/tickets/{ticket}/move'],
   addComment: ['POST', '/tickets/{ticket}/comments'],
   addSubTicket: ['POST', '/tickets/{ticket}/sub-tickets'],
+  createRepositoryDeployment: ['POST', '/repository-deployments'],
   createWebhook: ['POST', '/webhooks'],
   deleteWebhook: ['DELETE', '/webhooks/{webhookId}'],
   listSamples: ['GET', '/webhooks/samples'],

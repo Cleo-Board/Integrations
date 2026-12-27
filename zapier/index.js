@@ -14,6 +14,7 @@ const updateTicket = require('./lib/creates/update-ticket');
 const moveTicket = require('./lib/creates/move-ticket');
 const addComment = require('./lib/creates/add-comment');
 const addSubTicket = require('./lib/creates/add-sub-ticket');
+const reportRepositoryDeployment = require('./lib/creates/report-repository-deployment');
 const findTicket = require('./lib/searches/find-ticket');
 const findTicketByText = require('./lib/searches/find-ticket-by-text');
 const findPersonByEmail = require('./lib/searches/find-person-by-email');
@@ -37,6 +38,6 @@ module.exports = {
   },
 
   triggers: byKey([...hookTriggers, teamList, projectList, personList]),
-  creates: byKey([createTicket, updateTicket, moveTicket, addComment, addSubTicket]),
+  creates: byKey([createTicket, updateTicket, moveTicket, addComment, addSubTicket, reportRepositoryDeployment]),
   searches: byKey([findTicket, findTicketByText, findPersonByEmail, findTeam]),
 };

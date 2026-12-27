@@ -1,0 +1,70 @@
+[
+	{
+		"name": "id",
+		"label": "Repository deployment ID",
+		"type": "text"
+	},
+	{
+		"name": "teamId",
+		"label": "Team ID",
+		"type": "text"
+	},
+	{
+		"name": "repository",
+		"label": "Repository",
+		"type": "text"
+	},
+	{
+		"name": "commit",
+		"label": "Commit",
+		"type": "text"
+	},
+	{
+		"name": "environment",
+		"label": "Environment",
+		"type": "text"
+	},
+	{
+		"name": "status",
+		"label": "Status",
+		"type": "text"
+	},
+	{
+		"name": "livePercentage",
+		"label": "Live percentage",
+		"type": "number"
+	},
+	{
+		"name": "title",
+		"label": "Title",
+		"type": "text"
+	},
+	{
+		"name": "url",
+		"label": "Web address",
+		"type": "text"
+	},
+	{
+		"name": "deployedAt",
+		"label": "Deployed at",
+		"type": "date"
+	},
+	{
+		"name": "receivedAt",
+		"label": "Received at",
+		"type": "date"
+	},
+	{
+		"name": "problem",
+		"label": "Problem",
+		"type": "text"
+	},
+	{
+		"name": "ticketKeys",
+		"label": "Ticket keys",
+		"type": "array",
+		"spec": {
+			"type": "text"
+		}
+	}
+]

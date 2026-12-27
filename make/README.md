@@ -1,8 +1,9 @@
 # Cleo Board for Make
 
 The Cleo Board custom app for [Make](https://www.make.com): instant triggers on Cleo Board webhook events, and modules
-that create, update, move, comment on and find tickets, add sub tickets, and find people and teams. It calls the public API and nothing else, as
-`../docs/design.md` sets out. `src/README.md` is the readme Make shows people who use the app.
+that create, update, move, comment on and find tickets, add sub tickets, report repository
+deployments, and find people and teams. It calls the public API and nothing else, as `../docs/design.md` sets out.
+`src/README.md` is the readme Make shows people who use the app.
 
 ## What it offers
 
@@ -16,7 +17,8 @@ that create, update, move, comment on and find tickets, add sub tickets, and fin
   approval proposals, Work Exchange, dependencies and products). Switching one on calls `POST /webhooks` and keeps the
   webhook's id. Switching it off calls `DELETE /webhooks/{id}`. Every bundle is the webhook event whole, and `ping` is
   dropped.
-- **Actions**: Get a ticket, Create a ticket, Update a ticket, Move a ticket, Add a comment and Add a sub ticket.
+- **Actions**: Get a ticket, Create a ticket, Update a ticket, Move a ticket, Add a comment, Add a sub ticket and
+  Report a repository deployment.
   **Searches**: Search tickets, Search people (by email, which needs View accounts in Cleo Board) and Search teams.
 - **Make an API call**, the universal module: any call in the public API, typed as a path such as `/api/public/v1/teams`.
   The path always follows the public API address, so the connection's token goes to no other server.

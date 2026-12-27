@@ -348,6 +348,31 @@ for (const kind of CONNECTIONS) {
         assert.deepEqual(options, openApi.components.schemas.SubTicketType.enum.filter(t => t !== 'Suggestion'));
       });
 
+      test('Report a repository deployment sends what is filled in and outputs the repository deployment', async () => {
+        const commit = '4f2a9c1d7e6b8a3f5c0d9e8b7a6f5e4d3c2b1a09';
+        const filled = {
+          team: 'chk', repository: 'acme/checkout', commit, tickets: ['chk-42', 'chk-43'], pullRequests: ['57'], environment: 'eu', status: 'RolledBack',
+          livePercentage: 0, title: 'Checkout 1.42.0', url: 'https://deploy.example.com/checkout/1.42.0',
+        };
+        const reported = await runModule('reportRepositoryDeployment', connection, { ...filled, deployedAt: new Date('2026-12-15T08:00:00Z') });
+        assert.deepEqual(mock.callsTo('POST /repository-deployments')[0].body, { ...filled, deployedAt: '2026-12-15T08:00:00.000Z' });
+        assert.equal(reported.id, ids.repositoryDeployment);
+        assert.equal(reported.livePercentage, 0);
+
+        await runModule('reportRepositoryDeployment', connection, { team: 'chk', tickets: ['chk-42'] });
+        assert.deepEqual(mock.callsTo('POST /repository-deployments')[1].body, { team: 'chk', tickets: ['chk-42'] });
+      });
+
+      test("Report a repository deployment shows Cleo Board's message when it names nothing deployed", async () => {
+        const error = await refusal(runModule('reportRepositoryDeployment', connection, { team: 'chk' }));
+        assert.equal(error.message, 'It names no commit, pull request or ticket, so it moves nothing.');
+      });
+
+      test('Report a repository deployment offers every status the contract has', () => {
+        const options = code('module', 'reportRepositoryDeployment', 'mappableParams').find(p => p.name === 'status').options.map(o => o.value);
+        assert.deepEqual(options, openApi.components.schemas.RepositoryDeploymentStatus.enum);
+      });
+
       test('Search tickets pages up to its limit, and outputs nothing when no ticket holds the text', async () => {
         const found = await runModule('searchTickets', connection, { text: 'refund', team: 'chk', limit: 10 });
         assert.deepEqual(found.map(t => t.key), ['chk-44', 'chk-43', 'chk-41']);

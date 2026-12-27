@@ -535,6 +535,22 @@
                     "scope": "modules/add-sub-ticket/add-sub-ticket.scope.iml.jsonc"
                 }
             },
+            "reportRepositoryDeployment": {
+                "label": "Report a repository deployment",
+                "description": "Reports a repository deployment your own system made, so the completed tickets in it go live.",
+                "moduleType": "action",
+                "actionCrud": "create",
+                "connection": "signIn",
+                "altConnection": "personalAccessToken",
+                "codeFiles": {
+                    "communication": "modules/report-repository-deployment/report-repository-deployment.communication.iml.jsonc",
+                    "staticParams": "modules/report-repository-deployment/report-repository-deployment.static-params.iml.jsonc",
+                    "mappableParams": "modules/report-repository-deployment/report-repository-deployment.mappable-params.iml.jsonc",
+                    "interface": "modules/report-repository-deployment/report-repository-deployment.interface.iml.jsonc",
+                    "samples": "modules/report-repository-deployment/report-repository-deployment.samples.iml.jsonc",
+                    "scope": "modules/report-repository-deployment/report-repository-deployment.scope.iml.jsonc"
+                }
+            },
             "searchPeople": {
                 "label": "Search people",
                 "description": "Returns a list of people filtered by the email address they sign in with, such as to assign a ticket to somebody.",

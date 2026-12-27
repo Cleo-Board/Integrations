@@ -135,7 +135,7 @@ test('help text and descriptions are sentences that end with a full stop', () =>
 test('the setup page and the readme name every module, as Make shows it', () => {
   const page = readFileSync(join(appDir, '..', '..', 'docs', 'make-setup.html'), 'utf8');
   const readme = readText(manifest.generalCodeFiles.readme).replace(/\s+/g, ' ');
-  const cells = [...page.matchAll(/<tr><td>((?:Watch|Get|Create|Update|Move|Add|Search|Make) [^<]*)<\/td>/g)];
+  const cells = [...page.matchAll(/<tr><td>((?:Watch|Get|Create|Update|Move|Add|Report|Search|Make) [^<]*)<\/td>/g)];
   const listed = cells.flatMap(([, cell]) => cell.split(/, | and (?=Watch )/));
   const labels = Object.values(manifest.components.module).map(m => m.label);
   assert.deepEqual([...listed].sort(), [...labels].sort());

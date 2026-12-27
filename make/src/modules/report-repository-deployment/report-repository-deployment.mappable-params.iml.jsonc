@@ -1,0 +1,85 @@
+[
+	{
+		"name": "team",
+		"type": "select",
+		"label": "Team",
+		"help": "Only this team's tickets go live. Map a team's key, such as `eng`, or its id. Leave it empty for every team's tickets, which needs Manage inbound webhooks in Cleo Board.",
+		"options": "rpc://listTeams"
+	},
+	{
+		"name": "repository",
+		"type": "text",
+		"label": "Repository",
+		"help": "The connected repository, such as `acme/checkout`, or its web address. Needed for a commit, and for pull requests given by number."
+	},
+	{
+		"name": "commit",
+		"type": "text",
+		"label": "Commit",
+		"help": "The full id of the deployed commit. The completed tickets whose pull requests it contains go live, when a live rule of the repository counts deployments reported by another system."
+	},
+	{
+		"name": "tickets",
+		"type": "array",
+		"label": "Tickets",
+		"help": "The keys of the tickets it carries, such as `eng-142`. Up to 200.",
+		"spec": {
+			"type": "text",
+			"label": "Ticket key"
+		}
+	},
+	{
+		"name": "pullRequests",
+		"type": "array",
+		"label": "Pull requests",
+		"help": "The pull requests it carries, by web address, or by number in the repository. Up to 200.",
+		"spec": {
+			"type": "text",
+			"label": "Pull request"
+		}
+	},
+	{
+		"name": "environment",
+		"type": "text",
+		"label": "Environment",
+		"help": "Where it was deployed to. Production when empty."
+	},
+	{
+		"name": "status",
+		"type": "select",
+		"label": "Status",
+		"help": "How it went. Success when empty. A failed one changes no ticket.",
+		"options": [
+			{ "label": "Success", "value": "Success" },
+			{ "label": "Failure", "value": "Failure" },
+			{ "label": "Rolled back", "value": "RolledBack" }
+		]
+	},
+	{
+		"name": "livePercentage",
+		"type": "uinteger",
+		"label": "Live percentage",
+		"help": "The share of people it reached, from 0 to 100. 100 when empty.",
+		"validate": {
+			"max": 100
+		}
+	},
+	{
+		"name": "title",
+		"type": "text",
+		"label": "Title",
+		"help": "What it is called where it ran, such as a build number."
+	},
+	{
+		"name": "url",
+		"type": "text",
+		"label": "Web address",
+		"help": "Its page where it ran. Kept only when it starts with https."
+	},
+	{
+		"name": "deployedAt",
+		"type": "date",
+		"label": "Deployed at",
+		"help": "When it was deployed. Now when empty."
+	}
+]

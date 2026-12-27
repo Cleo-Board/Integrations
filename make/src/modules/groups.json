@@ -30,6 +30,12 @@
         ]
     },
     {
+        "label": "Repository deployments",
+        "modules": [
+            "reportRepositoryDeployment"
+        ]
+    },
+    {
         "label": "People and teams",
         "modules": [
             "searchPeople",

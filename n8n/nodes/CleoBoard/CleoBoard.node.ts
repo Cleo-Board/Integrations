@@ -9,6 +9,11 @@ import type {
 import { NodeApiError, NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
 
 import { directoryFields, directoryOperations } from './DirectoryDescription';
+import {
+	repositoryDeploymentFields,
+	repositoryDeploymentOperations,
+} from './RepositoryDeploymentDescription';
+import { toUtc } from './shared/dates';
 import { getCustomFields, getPeople, getTeams } from './shared/listOptions';
 import { cleoBoardList, cleoBoardRequest, segment } from './shared/transport';
 import { ticketFields, ticketOperations } from './TicketDescription';
@@ -22,7 +27,7 @@ export class CleoBoard implements INodeType {
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description:
-			'Create, update, move, comment on and find Cleo Board tickets, and find people and teams',
+			'Create, update, move, comment on and find Cleo Board tickets, report repository deployments, and find people and teams',
 		defaults: {
 			name: 'Cleo Board',
 		},
@@ -68,14 +73,17 @@ export class CleoBoard implements INodeType {
 				noDataExpression: true,
 				options: [
 					{ name: 'Person', value: 'person' },
+					{ name: 'Repository Deployment', value: 'repositoryDeployment' },
 					{ name: 'Team', value: 'team' },
 					{ name: 'Ticket', value: 'ticket' },
 				],
 				default: 'ticket',
 			},
 			...ticketOperations,
+			...repositoryDeploymentOperations,
 			...directoryOperations,
 			...ticketFields,
+			...repositoryDeploymentFields,
 			...directoryFields,
 		],
 	};
@@ -140,6 +148,8 @@ async function runOperation(
 			return await findTicket(context, itemIndex);
 		case 'ticket.findByText':
 			return await findTicketsByText(context, itemIndex);
+		case 'repositoryDeployment.report':
+			return [await reportRepositoryDeployment(context, itemIndex)];
 		case 'person.findByEmail':
 			return await findPersonByEmail(context, itemIndex);
 		case 'team.find':
@@ -267,6 +277,59 @@ async function addSubTicket(context: IExecuteFunctions, itemIndex: number): Prom
 		itemIndex,
 	});
 	return subTicket;
+}
+
+async function reportRepositoryDeployment(
+	context: IExecuteFunctions,
+	itemIndex: number,
+): Promise<IDataObject> {
+	const fields = context.getNodeParameter('deploymentFields', itemIndex, {}) as IDataObject;
+	const body: IDataObject = {};
+	for (const name of ['team', 'repository', 'commit']) {
+		const text = String(context.getNodeParameter(name, itemIndex, '') ?? '').trim();
+		if (text !== '') body[name] = text;
+	}
+	for (const name of ['tickets', 'pullRequests']) {
+		const values = idList(context.getNodeParameter(name, itemIndex, ''));
+		if (values !== undefined && values.length > 0) body[name] = values;
+	}
+	for (const name of ['environment', 'status', 'title', 'url']) {
+		const text = String(fields[name] ?? '').trim();
+		if (text !== '') body[name] = text;
+	}
+
+	const percentage = String(fields.livePercentage ?? '').trim();
+	if (percentage !== '') {
+		const number = Number(percentage);
+		if (!Number.isInteger(number) || number < 0 || number > 100) {
+			throw new NodeOperationError(
+				context.getNode(),
+				'Give the live percentage as a whole number from 0 to 100.',
+				{ itemIndex },
+			);
+		}
+		body.livePercentage = number;
+	}
+
+	const deployedAt = String(fields.deployedAt ?? '').trim();
+	if (deployedAt !== '') {
+		body.deployedAt = toUtc(deployedAt, context.getTimezone());
+		if (body.deployedAt === undefined) {
+			throw new NodeOperationError(
+				context.getNode(),
+				'Give when it was deployed as a date and time, such as 2026-12-15T08:00:00Z.',
+				{ itemIndex },
+			);
+		}
+	}
+
+	const { body: reported } = await cleoBoardRequest.call(context, {
+		method: 'POST',
+		path: '/repository-deployments',
+		body,
+		itemIndex,
+	});
+	return reported;
 }
 
 async function findTicket(context: IExecuteFunctions, itemIndex: number): Promise<IDataObject[]> {

@@ -1,0 +1,20 @@
+{
+	"url": "/repository-deployments",
+	"method": "POST",
+	"body": {
+		"team": "{{parameters.team}}",
+		"repository": "{{parameters.repository}}",
+		"commit": "{{parameters.commit}}",
+		"tickets": "{{parameters.tickets}}",
+		"pullRequests": "{{parameters.pullRequests}}",
+		"environment": "{{parameters.environment}}",
+		"status": "{{parameters.status}}",
+		"livePercentage": "{{parameters.livePercentage}}",
+		"title": "{{parameters.title}}",
+		"url": "{{parameters.url}}",
+		"deployedAt": "{{parameters.deployedAt}}"
+	},
+	"response": {
+		"output": "{{body}}"
+	}
+}

@@ -39,6 +39,8 @@ function defaultErrorType(status) {
 }
 
 function prune(value) {
+  // Make hands a date parameter over as a date, and writes it into the body as UTC text.
+  if (value instanceof Date) return value;
   if (Array.isArray(value)) return value.map(prune);
   if (value && typeof value === 'object') {
     return Object.fromEntries(Object.entries(value).filter(([, v]) => v !== undefined).map(([k, v]) => [k, prune(v)]));

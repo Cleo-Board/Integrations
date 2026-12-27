@@ -66,7 +66,7 @@ switches: Include ticket descriptions and Include comment text.
 - Samples while a Zap is set up come from `GET /webhooks/samples` for the first webhook event picked.
 
 **Actions:** Create Ticket (with the team's custom fields as fields of their own, and assignees from a list), Update
-Ticket, Move Ticket, Add Comment and Add Sub Ticket. **Searches:** Find Ticket, by ticket key or id, Find Ticket By Text,
+Ticket, Move Ticket, Add Comment, Add Sub Ticket and Report Repository Deployment. **Searches:** Find Ticket, by ticket key or id, Find Ticket By Text,
 Find Person By Email (which needs View accounts in Cleo Board) and Find Team. A search finds nothing, rather than failing,
 when there is no match. Zapier takes the first result, so Find Ticket By Text puts the newest change first.
 

@@ -145,7 +145,7 @@ test('every trigger in docs/design.md is here with its webhook events', () => {
 
 test('every action in docs/design.md is here, calling what the design says', () => {
   const rows = tableRows('| Action | Call | Inputs |');
-  assert.equal(rows.length, 9);
+  assert.equal(rows.length, 10);
   for (const [name, call] of rows) {
     const label = ACTIONS.find(a => a.design === name)?.label;
     const module = moduleByLabel(label);
@@ -185,7 +185,7 @@ test("every module's label and description follow the formats Make's review asks
   const modules = Object.values(manifest.components.module);
   const formats = {
     instant_trigger: [/^Watch (new )?[A-Za-z ]+$/, /^Triggers when an? /],
-    action: [/^(Get|Create|Update|Move|Add) an? [a-z ]+$/, /^(Returns information about a specific|Creates a new|Updates an?|Moves an?|Adds an?) /],
+    action: [/^(Get|Create|Update|Move|Add|Report) an? [a-z ]+$/, /^(Returns information about a specific|Creates a new|Updates an?|Moves an?|Adds an?|Reports an?) /],
     search: [/^Search [a-z ]+$/, /^Returns a list of [a-z]+ filtered by /],
     universal: [/^Make an API call$/, /^Sends a custom API call to Cleo Board\. /],
   };
@@ -198,7 +198,7 @@ test("every module's label and description follow the formats Make's review asks
     assert.equal(Boolean(iterate), m.moduleType === 'search', m.label);
   }
   assert.equal(new Set(modules.map(m => m.label)).size, modules.length, 'two modules have the same label');
-  assert.deepEqual(GROUPS.map(g => g.label), ['Triggers', 'Tickets', 'People and teams', 'Other']);
+  assert.deepEqual(GROUPS.map(g => g.label), ['Triggers', 'Tickets', 'Repository deployments', 'People and teams', 'Other']);
 });
 
 test('a limit people set starts at 10, comes last and may be left empty', () => {
@@ -376,6 +376,7 @@ test('every interface field of an action or search is in the contract schema', (
     ['Search teams', 'Team'],
     ['Add a sub ticket', 'SubTicket'],
     ['Add a comment', 'Comment'],
+    ['Report a repository deployment', 'RepositoryDeployment'],
   ]) {
     const iface = readCode(moduleByLabel(label).codeFiles.interface);
     assert.deepEqual(iface.map(p => p.name), Object.keys(schemas[schema].properties), label);

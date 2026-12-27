@@ -101,6 +101,7 @@ export const ids = {
   field2: '0199a000-0000-7000-8000-000000000011',
   comment: '0199a000-0000-7000-8000-000000000020',
   subTicket: '0199a000-0000-7000-8000-000000000021',
+  repositoryDeployment: '0199a000-0000-7000-8000-000000000022',
 };
 
 export function ticket(overrides = {}) {
@@ -232,6 +233,27 @@ export async function startMock() {
         createdAt: '2026-12-15T08:05:00Z',
       },
     }),
+    'POST /repository-deployments': ({ body }) => {
+      if (!body.commit && !body.tickets?.length && !body.pullRequests?.length) return error(400, 'It names no commit, pull request or ticket, so it moves nothing.');
+      return {
+        status: 201,
+        body: {
+          id: ids.repositoryDeployment,
+          teamId: body.team ? ids.team : null,
+          repository: body.repository ?? null,
+          commit: body.commit ?? null,
+          environment: body.environment ?? 'production',
+          status: body.status ?? 'Success',
+          livePercentage: body.livePercentage ?? 100,
+          title: body.title ?? null,
+          url: body.url ?? null,
+          deployedAt: body.deployedAt ?? '2026-12-15T08:00:00Z',
+          receivedAt: '2026-12-15T08:00:04Z',
+          problem: null,
+          ticketKeys: [],
+        },
+      };
+    },
     'POST /webhooks': ({ body }) => {
       if (!state.scopes.includes('pmt.webhooks')) return error(403, 'This personal access token lacks the Webhooks scope.');
       if (['team', 'project', 'orgUnit'].filter(k => body[k] !== undefined && body[k] !== null).length > 1) {
