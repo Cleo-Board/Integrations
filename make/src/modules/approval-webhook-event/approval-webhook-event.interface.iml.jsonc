@@ -163,6 +163,23 @@
 						]
 					},
 					{
+						"name": "movedEntity",
+						"label": "Moved entity",
+						"type": "collection",
+						"spec": [
+							{
+								"name": "type",
+								"label": "Type",
+								"type": "text"
+							},
+							{
+								"name": "id",
+								"label": "ID",
+								"type": "text"
+							}
+						]
+					},
+					{
 						"name": "url",
 						"label": "URL",
 						"type": "text"

@@ -304,7 +304,7 @@
     "name": "approval.completed",
     "family": "Approvals",
     "label": "Proposal completed",
-    "description": "The last step was approved and the proposed portfolio, project, team or ticket now exists.",
+    "description": "The last step was approved. The proposed portfolio, project, team or ticket now exists, or what it proposed to move has moved.",
     "publicApi": true
   },
   {

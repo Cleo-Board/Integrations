@@ -623,6 +623,213 @@
         }
       }
     },
+    "/api/public/v1/repository-deployments": {
+      "post": {
+        "tags": [
+          "Repository deployments"
+        ],
+        "summary": "Report a repository deployment",
+        "description": "Tells Cleo Board that your own system deployed something, so the completed tickets in it go live. Needs you to own the team you name, or to hold Manage inbound webhooks for every team's tickets. The tickets are updated a few seconds after the call.",
+        "operationId": "createRepositoryDeployment",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/RepositoryDeploymentCreate"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RepositoryDeployment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Somebody else changed it at the same moment, or it is in use. Read it again before you try once more.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/v1/repository-deployments/{repositoryDeploymentId}": {
+      "get": {
+        "tags": [
+          "Repository deployments"
+        ],
+        "summary": "Get a repository deployment",
+        "description": "One reported by a call or to a deployment address, with the tickets it moved.",
+        "operationId": "getRepositoryDeployment",
+        "parameters": [
+          {
+            "name": "repositoryDeploymentId",
+            "in": "path",
+            "description": "The repository deployment's id.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The repository deployment's id.",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RepositoryDeployment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing in the company has that key or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/public/v1/teams/{team}/ticket-schedules": {
       "get": {
         "tags": [
@@ -3615,6 +3822,180 @@
           "Releasing",
           "Released",
           "Cancelled"
+        ],
+        "type": "string"
+      },
+      "RepositoryDeployment": {
+        "required": [
+          "id",
+          "teamId",
+          "repository",
+          "commit",
+          "environment",
+          "status",
+          "livePercentage",
+          "title",
+          "url",
+          "deployedAt",
+          "receivedAt",
+          "problem",
+          "ticketKeys"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The repository deployment's id.",
+            "format": "uuid"
+          },
+          "teamId": {
+            "type": "string",
+            "description": "The team whose tickets alone it may move, or null when it may move any team's.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "repository": {
+            "type": "string",
+            "description": "The connected repository it deployed, or null when none was named or it is not connected.",
+            "nullable": true
+          },
+          "commit": {
+            "type": "string",
+            "description": "The full id of the deployed commit, or null when none was named.",
+            "nullable": true
+          },
+          "environment": {
+            "type": "string",
+            "description": "The environment it was deployed to."
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RepositoryDeploymentStatus"
+              }
+            ],
+            "description": "Whether it worked, failed or was rolled back. A failed one moves no ticket."
+          },
+          "livePercentage": {
+            "type": "integer",
+            "description": "The share of users it reached, from 0 to 100.",
+            "format": "int32"
+          },
+          "title": {
+            "type": "string",
+            "description": "What it is called where it ran, such as a build number.",
+            "nullable": true
+          },
+          "url": {
+            "type": "string",
+            "description": "Its page where it ran.",
+            "nullable": true
+          },
+          "deployedAt": {
+            "type": "string",
+            "description": "When it was deployed, in UTC.",
+            "format": "date-time"
+          },
+          "receivedAt": {
+            "type": "string",
+            "description": "When Cleo Board received it, in UTC.",
+            "format": "date-time"
+          },
+          "problem": {
+            "type": "string",
+            "description": "Why it moves no ticket, such as no live rule counting it. Null when nothing is wrong.",
+            "nullable": true
+          },
+          "ticketKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The keys of the tickets whose live percentage it decided, the first 20. Empty until it has been worked through, which takes a few seconds."
+          }
+        },
+        "additionalProperties": false,
+        "description": "A repository deployment: something was deployed to an environment. The live percentage of each completed ticket it is about follows it."
+      },
+      "RepositoryDeploymentCreate": {
+        "type": "object",
+        "properties": {
+          "team": {
+            "type": "string",
+            "description": "The team's key, such as eng, or its id. Its tickets are then the only ones moved. Required unless you hold Manage inbound webhooks.",
+            "nullable": true
+          },
+          "repository": {
+            "type": "string",
+            "description": "The connected repository, such as acme/checkout, or its web address. Needed for a commit and for pull requests named by number.",
+            "nullable": true
+          },
+          "commit": {
+            "type": "string",
+            "description": "The full id of the deployed commit. Every completed ticket whose pull requests it contains goes live, when a live rule of the repository counts deployments reported by another system.",
+            "nullable": true
+          },
+          "environment": {
+            "type": "string",
+            "description": "The environment it was deployed to. Left out, it is production.",
+            "nullable": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RepositoryDeploymentStatus"
+              }
+            ],
+            "description": "Whether it worked. Left out, it is Success.",
+            "nullable": true
+          },
+          "livePercentage": {
+            "type": "integer",
+            "description": "The share of users it reached, from 0 to 100. Left out, it is 100.",
+            "format": "int32",
+            "nullable": true
+          },
+          "tickets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The keys of the tickets it carries, such as eng-142. Up to 200.",
+            "nullable": true
+          },
+          "pullRequests": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The pull requests it carries, by web address, or by number in the repository. Up to 200.",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "description": "What it is called where it ran, such as a build number. Up to 200 characters.",
+            "nullable": true
+          },
+          "url": {
+            "type": "string",
+            "description": "Its page where it ran. Kept only when it starts with https.",
+            "nullable": true
+          },
+          "deployedAt": {
+            "type": "string",
+            "description": "When it was deployed. Left out, it is now.",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A repository deployment to report. Name a commit with its repository, pull requests, tickets, or any of them together."
+      },
+      "RepositoryDeploymentStatus": {
+        "enum": [
+          "Success",
+          "Failure",
+          "RolledBack"
         ],
         "type": "string"
       },

@@ -1929,6 +1929,7 @@
         },
         "note": null,
         "createdEntity": null,
+        "movedEntity": null,
         "url": "https://app.example.com/proposals/0199a000-0000-7000-8000-00000000000f"
       },
       "changes": {}
@@ -1967,6 +1968,7 @@
         },
         "note": null,
         "createdEntity": null,
+        "movedEntity": null,
         "url": "https://app.example.com/proposals/0199a000-0000-7000-8000-00000000000f"
       },
       "changes": {}
@@ -2005,6 +2007,7 @@
         },
         "note": "The budget needs a second quote.",
         "createdEntity": null,
+        "movedEntity": null,
         "url": "https://app.example.com/proposals/0199a000-0000-7000-8000-00000000000f"
       },
       "changes": {}
@@ -2043,6 +2046,7 @@
         },
         "note": "The budget needs a second quote.",
         "createdEntity": null,
+        "movedEntity": null,
         "url": "https://app.example.com/proposals/0199a000-0000-7000-8000-00000000000f"
       },
       "changes": {}
@@ -2084,6 +2088,7 @@
           "type": "Project",
           "id": "0199a000-0000-7000-8000-000000000008"
         },
+        "movedEntity": null,
         "url": "https://app.example.com/proposals/0199a000-0000-7000-8000-00000000000f"
       },
       "changes": {}
