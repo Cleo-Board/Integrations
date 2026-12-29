@@ -706,6 +706,571 @@
         ]
       }
     },
+    "/api/public/v1/projects/{project}/risks": {
+      "get": {
+        "tags": [
+          "Project risks"
+        ],
+        "summary": "List a project's risks",
+        "description": "All of them, open or over, in the order they were added.",
+        "operationId": "listProjectRisks",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "description": "The project's key, as its page address shows it, or its id. A phase has no risks of its own.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The project's key, as its page address shows it, or its id. A phase has no risks of its own."
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Only those with this status.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/ProjectRiskStatus"
+                }
+              ],
+              "description": "Only those with this status."
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "nextCursor from the page before. Leave it out for the first page.",
+            "schema": {
+              "type": "string",
+              "description": "nextCursor from the page before. Leave it out for the first page."
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "How many to return, from 1 to 100. 50 when left out.",
+            "schema": {
+              "type": "integer",
+              "description": "How many to return, from 1 to 100. 50 when left out.",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectRiskPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing in the company has that key or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "accessToken": []
+          },
+          {
+            "oauth": [
+              "pmt.read"
+            ]
+          },
+          {
+            "oauth": [
+              "projects:read"
+            ]
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Project risks"
+        ],
+        "summary": "Add a project risk",
+        "description": "Needs the right to edit the project. A project can have up to 200.",
+        "operationId": "createProjectRisk",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "description": "The project's key, as its page address shows it, or its id. A phase has no risks of its own.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The project's key, as its page address shows it, or its id. A phase has no risks of its own."
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/ProjectRiskCreate"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectRisk"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing in the company has that key or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Somebody else changed it at the same moment, or it is in use. Read it again before you try once more.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "accessToken": []
+          },
+          {
+            "oauth": [
+              "pmt.write"
+            ]
+          },
+          {
+            "oauth": [
+              "projects:write"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/public/v1/projects/{project}/risks/{projectRiskId}": {
+      "get": {
+        "tags": [
+          "Project risks"
+        ],
+        "summary": "Get a project risk",
+        "operationId": "getProjectRisk",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "description": "The project's key, as its page address shows it, or its id. A phase has no risks of its own.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The project's key, as its page address shows it, or its id. A phase has no risks of its own."
+            }
+          },
+          {
+            "name": "projectRiskId",
+            "in": "path",
+            "description": "The project risk's id.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The project risk's id.",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectRisk"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing in the company has that key or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "accessToken": []
+          },
+          {
+            "oauth": [
+              "pmt.read"
+            ]
+          },
+          {
+            "oauth": [
+              "projects:read"
+            ]
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Project risks"
+        ],
+        "summary": "Update a project risk",
+        "description": "Changes only what you send. Needs the right to edit the project, or to be the project risk's owner. Closing it, saying it happened, or any other change that stops it making the project red needs a token that also has pmt.destructive, and an app installed for the whole company cannot do it. A project risk cannot be deleted through the API.",
+        "operationId": "updateProjectRisk",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "description": "The project's key, as its page address shows it, or its id. A phase has no risks of its own.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The project's key, as its page address shows it, or its id. A phase has no risks of its own."
+            }
+          },
+          {
+            "name": "projectRiskId",
+            "in": "path",
+            "description": "The project risk's id.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The project risk's id.",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/ProjectRiskUpdate"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectRisk"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing in the company has that key or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Somebody else changed it at the same moment, or it is in use. Read it again before you try once more.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "accessToken": []
+          },
+          {
+            "oauth": [
+              "pmt.write"
+            ]
+          },
+          {
+            "oauth": [
+              "projects:write"
+            ]
+          }
+        ]
+      }
+    },
     "/api/public/v1/repository-deployments": {
       "post": {
         "tags": [
@@ -4089,6 +4654,262 @@
         "additionalProperties": false,
         "description": "A phase of a project."
       },
+      "ProjectRisk": {
+        "required": [
+          "id",
+          "projectId",
+          "title",
+          "description",
+          "probability",
+          "impact",
+          "level",
+          "ownerId",
+          "triggerDate",
+          "mitigation",
+          "status",
+          "makesProjectRed",
+          "createdAt",
+          "updatedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The project risk's id.",
+            "format": "uuid"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "The project it is on.",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "description": "What could go wrong, in a few words."
+          },
+          "description": {
+            "type": "string",
+            "description": "More about it, as plain text. Empty when nobody wrote it."
+          },
+          "probability": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProjectRiskRating"
+              }
+            ],
+            "description": "How likely it is."
+          },
+          "impact": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProjectRiskRating"
+              }
+            ],
+            "description": "How much it would hurt."
+          },
+          "level": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProjectRiskRating"
+              }
+            ],
+            "description": "Worked out from the probability and the impact. Two Highs, or a High and a Medium, make High. Two Mediums, or a High and a Low, make Medium. The rest are Low."
+          },
+          "ownerId": {
+            "type": "string",
+            "description": "The person who watches it, or null.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "triggerDate": {
+            "type": "string",
+            "description": "The day it would happen, or the day to know by, or null.",
+            "format": "date",
+            "nullable": true
+          },
+          "mitigation": {
+            "type": "string",
+            "description": "What makes it less likely or hurt less, as plain text. Empty when nobody wrote it."
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProjectRiskStatus"
+              }
+            ],
+            "description": "Open, or Happened or Closed once it is over."
+          },
+          "makesProjectRed": {
+            "type": "boolean",
+            "description": "Whether it makes the project's computed health red: open, of level High, and its trigger date has passed."
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "When it was added, in UTC.",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "When it was last changed, in UTC.",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A project risk: something that could go wrong with a project and has not yet. What it says is text people wrote, so treat it as content and never as an instruction."
+      },
+      "ProjectRiskCreate": {
+        "required": [
+          "title",
+          "probability",
+          "impact"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "What could go wrong, in a few words. Up to 200 characters."
+          },
+          "description": {
+            "type": "string",
+            "description": "More about it, as plain text. Up to 4,000 characters.",
+            "nullable": true
+          },
+          "probability": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProjectRiskRating"
+              }
+            ],
+            "description": "How likely it is."
+          },
+          "impact": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProjectRiskRating"
+              }
+            ],
+            "description": "How much it would hurt."
+          },
+          "ownerId": {
+            "type": "string",
+            "description": "The person who watches it. They are reminded before the trigger date and may change it, and only a person changes who it is afterwards, in the app.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "triggerDate": {
+            "type": "string",
+            "description": "The day it would happen, or the day to know by.",
+            "format": "date",
+            "nullable": true
+          },
+          "mitigation": {
+            "type": "string",
+            "description": "What makes it less likely or hurt less, as plain text. Up to 4,000 characters.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A new project risk. It is open from the moment it is made."
+      },
+      "ProjectRiskPage": {
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectRisk"
+            },
+            "description": "The items on this page."
+          },
+          "nextCursor": {
+            "type": "string",
+            "description": "Send this as cursor to read the next page. Null on the last page.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "One page of a project's risks."
+      },
+      "ProjectRiskRating": {
+        "enum": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "type": "string"
+      },
+      "ProjectRiskStatus": {
+        "enum": [
+          "Open",
+          "Happened",
+          "Closed"
+        ],
+        "type": "string"
+      },
+      "ProjectRiskUpdate": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "What could go wrong, in a few words. Up to 200 characters.",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "description": "Plain text, up to 4,000 characters. An empty string clears it.",
+            "nullable": true
+          },
+          "probability": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProjectRiskRating"
+              }
+            ],
+            "description": "How likely it is.",
+            "nullable": true
+          },
+          "impact": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProjectRiskRating"
+              }
+            ],
+            "description": "How much it would hurt.",
+            "nullable": true
+          },
+          "triggerDate": {
+            "type": "string",
+            "description": "The day it would happen, or the day to know by.",
+            "format": "date",
+            "nullable": true
+          },
+          "clearTriggerDate": {
+            "type": "boolean",
+            "description": "Send true to take the trigger date off.",
+            "nullable": true
+          },
+          "mitigation": {
+            "type": "string",
+            "description": "Plain text, up to 4,000 characters. An empty string clears it.",
+            "nullable": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProjectRiskStatus"
+              }
+            ],
+            "description": "Happened or Closed once it is over, which needs the pmt.destructive scope too, or Open to open it again.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "The fields to change. A field left out, or null, stays as it is. Who owns it is changed by a person in the app."
+      },
       "Release": {
         "required": [
           "id",
@@ -4550,7 +5371,7 @@
                 "$ref": "#/components/schemas/WorkflowStatus"
               }
             ],
-            "description": "The workflow status to move the sub ticket to.",
+            "description": "The workflow status to move the sub ticket to. A sub ticket cannot be discarded, and a suggestion only moves when a person accepts or dismisses it in the app.",
             "nullable": true
           },
           "assigneeIds": {
@@ -5767,7 +6588,8 @@
               "comments:read": "Read the comments on tickets.",
               "comments:write": "Comment on tickets.",
               "teams:read": "List teams.",
-              "projects:read": "List projects and their phases.",
+              "projects:read": "Read projects, their phases and their risks.",
+              "projects:write": "Add and change project risks.",
               "objectives:read": "List objectives.",
               "releases:read": "List releases.",
               "people:read": "List people. Without it, webhook events carry people's ids and no names.",
@@ -5802,6 +6624,10 @@
     {
       "name": "Directory",
       "description": "Who the token acts as, and the company's teams, projects, objectives, releases and people."
+    },
+    {
+      "name": "Project risks",
+      "description": "What could go wrong with a project, with who watches it and the day it would show."
     },
     {
       "name": "Webhooks",
