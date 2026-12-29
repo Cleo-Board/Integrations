@@ -10,6 +10,9 @@ the MCP server or a database.
 - Only an app that runs on somebody else's platform and reaches Cleo Board through the public API alone belongs here.
   The chat app (Slack and Microsoft Teams) stays in Cleoboard-App: it runs inside the API server, acts as every person
   with a linked Slack account or linked Microsoft Teams account, and needs more than the public API publishes.
+- `marketplace/` holds two sample marketplace apps for developers to copy: one that works on its own and one with an app
+  panel. They are not published anywhere, import nothing outside Node, and are what the help topic *Build a marketplace app*
+  in the Cleoboard App git repo shows. `docs/design.md` does not cover them.
 - `docs/design.md` is what every app offers and how. An app that differs from it changes the design first.
 - `contract/` holds what a Cleo Board server publishes signed out: the OpenAPI document (`openapi-v1.json`) and the
   webhook event catalog (`webhook-events.json`), plus `events.json` written from it. `node scripts/refresh-contract.mjs`

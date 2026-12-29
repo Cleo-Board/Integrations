@@ -8,6 +8,7 @@ public API.
 | `zapier/` | Zapier | Zapier Platform CLI (`zapier-platform-core`) | `cd zapier && npm test` |
 | `make/` | Make | Custom app definitions (IML JSON) | `cd make && npm test` |
 | `n8n/` | n8n | Community node package (`n8n-nodes-cleoboard`) | `cd n8n && npm test` |
+| `marketplace/` | Two sample marketplace apps to copy from | Node alone, no packages | `cd marketplace && npm test` |
 
 What each app offers, and why, is in [docs/design.md](docs/design.md). `contract/` holds the public API document and the
 webhook event catalog the apps are checked against, fetched signed out from the Cleo Board server named in

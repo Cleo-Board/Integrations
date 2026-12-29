@@ -129,6 +129,29 @@ jobs:
     - name: Build
       run: npm run build
 
+  marketplace:
+    name: Marketplace samples
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: marketplace
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      with:
+        persist-credentials: false
+
+    - name: Setup Node
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      with:
+        node-version: '22'
+
+    # The samples import nothing outside Node, so no install is needed.
+    - name: Test
+      run: npm test
+
   contract:
     name: Contract matches the public API
     runs-on: ubuntu-latest

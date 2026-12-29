@@ -6,3 +6,4 @@ dist/
 .zapierapprc
 build/
 coverage/
+*.pem
