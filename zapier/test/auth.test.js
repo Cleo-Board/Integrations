@@ -13,6 +13,7 @@ const me = {
   companyName: 'Acme',
   personId: '0199a000-0000-7000-8000-000000000002',
   agentId: null,
+  appInstallId: null,
   name: 'Ada Admin',
   via: 'Zapier',
   scopes: ['pmt.read', 'pmt.write', 'pmt.webhooks'],

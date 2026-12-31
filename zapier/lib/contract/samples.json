@@ -705,6 +705,7 @@
           "name": "Ship the checkout",
           "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
         },
+        "projectRisk": null,
         "deleted": false
       },
       "changes": {}
@@ -768,6 +769,7 @@
           "name": "Ship the checkout",
           "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
         },
+        "projectRisk": null,
         "deleted": false
       },
       "changes": {}
@@ -830,6 +832,7 @@
           "name": "Ship the checkout",
           "url": "https://app.example.com/tickets/0199a000-0000-7000-8000-000000000006"
         },
+        "projectRisk": null,
         "deleted": true
       },
       "changes": {}

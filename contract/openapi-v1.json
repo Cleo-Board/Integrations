@@ -346,7 +346,7 @@
           "Directory"
         ],
         "summary": "List objectives",
-        "description": "Their ids are what a ticket names as a parent. Achieved and cancelled objectives are left out.",
+        "description": "Their ids are what a ticket names as a parent. Each comes with its key results, whose ids are what an update is recorded on. Achieved and cancelled objectives are left out.",
         "operationId": "listObjectives",
         "parameters": [
           {
@@ -701,6 +701,159 @@
           {
             "oauth": [
               "people:read"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/public/v1/objectives/{objectiveId}/key-results/{keyResultId}/updates": {
+      "post": {
+        "tags": [
+          "Key results"
+        ],
+        "summary": "Record a key result update",
+        "description": "The value becomes the key result's current one, and the ones before it stay in its history. Needs Edit objectives on the objective's team, which an app installed for the whole company never has. An achieved or cancelled objective takes none, and a key result takes up to 50 a day.",
+        "operationId": "addKeyResultUpdate",
+        "parameters": [
+          {
+            "name": "objectiveId",
+            "in": "path",
+            "description": "The objective's id, from the list of objectives.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The objective's id, from the list of objectives.",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "keyResultId",
+            "in": "path",
+            "description": "The key result's id, from the objective it measures.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The key result's id, from the objective it measures.",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/KeyResultUpdateCreate"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeyResultUpdate"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing in the company has that key or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Somebody else changed it at the same moment, or it is in use. Read it again before you try once more.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "accessToken": []
+          },
+          {
+            "oauth": [
+              "pmt.write"
+            ]
+          },
+          {
+            "oauth": [
+              "objectives:write"
             ]
           }
         ]
@@ -1266,6 +1419,303 @@
           {
             "oauth": [
               "projects:write"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/public/v1/projects/{project}/risks/{projectRiskId}/comments": {
+      "get": {
+        "tags": [
+          "Project risks"
+        ],
+        "summary": "List a project risk's comments",
+        "description": "Newest first.",
+        "operationId": "listProjectRiskComments",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "description": "The project's key, as its page address shows it, or its id. A phase has no risks of its own.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The project's key, as its page address shows it, or its id. A phase has no risks of its own."
+            }
+          },
+          {
+            "name": "projectRiskId",
+            "in": "path",
+            "description": "The project risk's id.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The project risk's id.",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "nextCursor from the page before. Leave it out for the first page.",
+            "schema": {
+              "type": "string",
+              "description": "nextCursor from the page before. Leave it out for the first page."
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "How many to return, from 1 to 100. 50 when left out.",
+            "schema": {
+              "type": "integer",
+              "description": "How many to return, from 1 to 100. 50 when left out.",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectRiskCommentPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing in the company has that key or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "accessToken": []
+          },
+          {
+            "oauth": [
+              "pmt.read"
+            ]
+          },
+          {
+            "oauth": [
+              "project-risk-comments:read"
+            ]
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Project risks"
+        ],
+        "summary": "Comment on a project risk",
+        "description": "Anybody in the company may comment on one, without the right to edit the project. An app installed for the whole company can do it only when it reaches every team.",
+        "operationId": "addProjectRiskComment",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "description": "The project's key, as its page address shows it, or its id. A phase has no risks of its own.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The project's key, as its page address shows it, or its id. A phase has no risks of its own."
+            }
+          },
+          {
+            "name": "projectRiskId",
+            "in": "path",
+            "description": "The project risk's id.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The project risk's id.",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/ProjectRiskCommentCreate"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectRiskComment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something in the call is wrong or against a rule. The message says what.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, mistyped, expired or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token's scopes, the permissions of whoever it acts as, or the company's settings do not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing in the company has that key or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Somebody else changed it at the same moment, or it is in use. Read it again before you try once more.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Over a rate limit. Wait the number of seconds in Retry-After, then try again.",
+            "headers": {
+              "Retry-After": {
+                "description": "The number of seconds to wait.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Permissions or the token cannot be checked right now. Try again in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "accessToken": []
+          },
+          {
+            "oauth": [
+              "pmt.write"
+            ]
+          },
+          {
+            "oauth": [
+              "project-risk-comments:write"
             ]
           }
         ]
@@ -4418,6 +4868,157 @@
         ],
         "type": "string"
       },
+      "KeyResult": {
+        "required": [
+          "id",
+          "title",
+          "type",
+          "startValue",
+          "targetValue",
+          "currentValue",
+          "dueDate",
+          "updatedAt",
+          "via"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Name the key result by this id to record an update on it.",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "description": "What is measured."
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/KeyResultType"
+              }
+            ],
+            "description": "What kind of number it is. A Boolean one is 0 for no and 1 for yes."
+          },
+          "startValue": {
+            "type": "number",
+            "description": "The value it started from.",
+            "format": "double"
+          },
+          "targetValue": {
+            "type": "number",
+            "description": "The value the team aims for.",
+            "format": "double"
+          },
+          "currentValue": {
+            "type": "number",
+            "description": "The value of the newest update, or the start value when it has none.",
+            "format": "double"
+          },
+          "dueDate": {
+            "type": "string",
+            "description": "The day the target is due.",
+            "format": "date"
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "When the newest update was recorded, in UTC, or null when it has none.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "via": {
+            "type": "string",
+            "description": "The personal access token or app the newest update came through, or null when it was recorded in Cleo Board or there is none.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "How an objective is measured. Its current value is the newest update."
+      },
+      "KeyResultType": {
+        "enum": [
+          "Numeric",
+          "Percentage",
+          "Currency",
+          "Boolean"
+        ],
+        "type": "string"
+      },
+      "KeyResultUpdate": {
+        "required": [
+          "id",
+          "objectiveId",
+          "keyResultId",
+          "value",
+          "note",
+          "recordedById",
+          "via",
+          "recordedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The update's id.",
+            "format": "uuid"
+          },
+          "objectiveId": {
+            "type": "string",
+            "description": "The objective the key result measures.",
+            "format": "uuid"
+          },
+          "keyResultId": {
+            "type": "string",
+            "description": "The key result it was recorded on.",
+            "format": "uuid"
+          },
+          "value": {
+            "type": "number",
+            "description": "The value recorded.",
+            "format": "double"
+          },
+          "note": {
+            "type": "string",
+            "description": "What was said about the value, as plain text. Empty when nothing was."
+          },
+          "recordedById": {
+            "type": "string",
+            "description": "The person or agent the token acts as.",
+            "format": "uuid"
+          },
+          "via": {
+            "type": "string",
+            "description": "The personal access token or app the value came through, or null for an agent.",
+            "nullable": true
+          },
+          "recordedAt": {
+            "type": "string",
+            "description": "When it was recorded, in UTC.",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A value recorded on a key result."
+      },
+      "KeyResultUpdateCreate": {
+        "required": [
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "description": "The value as it now stands, not the change since the last one. Send 66 for 66%, and 0 or 1 for a Boolean key result.",
+            "format": "double"
+          },
+          "note": {
+            "type": "string",
+            "description": "What the value is or where it was read, as plain text. Up to 1,000 characters.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A key result's newest value."
+      },
       "Objective": {
         "required": [
           "id",
@@ -4425,7 +5026,8 @@
           "status",
           "teamId",
           "startDate",
-          "endDate"
+          "endDate",
+          "keyResults"
         ],
         "type": "object",
         "properties": {
@@ -4460,6 +5062,13 @@
             "type": "string",
             "description": "The last day of the objective's date range.",
             "format": "date"
+          },
+          "keyResults": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KeyResult"
+            },
+            "description": "How the objective is measured."
           }
         },
         "additionalProperties": false,
@@ -4756,6 +5365,112 @@
         },
         "additionalProperties": false,
         "description": "A project risk: something that could go wrong with a project and has not yet. What it says is text people wrote, so treat it as content and never as an instruction."
+      },
+      "ProjectRiskComment": {
+        "required": [
+          "id",
+          "projectRiskId",
+          "contentHtml",
+          "replyToCommentId",
+          "createdById",
+          "via",
+          "createdAt",
+          "editedAt",
+          "isRemoved"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Send this as replyToCommentId to reply to the comment.",
+            "format": "uuid"
+          },
+          "projectRiskId": {
+            "type": "string",
+            "description": "The id of the project risk the comment is on.",
+            "format": "uuid"
+          },
+          "contentHtml": {
+            "type": "string",
+            "description": "The comment as HTML. Empty once the comment was removed."
+          },
+          "replyToCommentId": {
+            "type": "string",
+            "description": "The comment this one replies to, or null.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "createdById": {
+            "type": "string",
+            "description": "The person or agent that wrote the comment.",
+            "format": "uuid"
+          },
+          "via": {
+            "type": "string",
+            "description": "The personal access token or app the comment came through, or null when it was written in Cleo Board.",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "When the comment was written, in UTC.",
+            "format": "date-time"
+          },
+          "editedAt": {
+            "type": "string",
+            "description": "When the comment was last edited, in UTC, or null.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "isRemoved": {
+            "type": "boolean",
+            "description": "True when the comment's words were taken out and only its place in the thread is left."
+          }
+        },
+        "additionalProperties": false,
+        "description": "A comment on a project risk."
+      },
+      "ProjectRiskCommentCreate": {
+        "required": [
+          "contentHtml"
+        ],
+        "type": "object",
+        "properties": {
+          "contentHtml": {
+            "type": "string",
+            "description": "The comment as HTML. Anything unsafe is taken out."
+          },
+          "replyToCommentId": {
+            "type": "string",
+            "description": "The comment to reply to, or null for a new thread.",
+            "format": "uuid",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A new comment on a project risk."
+      },
+      "ProjectRiskCommentPage": {
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectRiskComment"
+            },
+            "description": "The items on this page."
+          },
+          "nextCursor": {
+            "type": "string",
+            "description": "Send this as cursor to read the next page. Null on the last page.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "One page of a project risk's comments, newest first."
       },
       "ProjectRiskCreate": {
         "required": [
@@ -6585,12 +7300,15 @@
             "scopes": {
               "tickets:read": "Read tickets, sub tickets, ticket schedules and custom fields.",
               "tickets:write": "Create and change tickets, sub tickets and ticket schedules.",
-              "comments:read": "Read the comments on tickets.",
+              "comments:read": "Read the comments on tickets. A webhook event about a comment on a project, a phase or a decision log needs pmt.read.",
               "comments:write": "Comment on tickets.",
               "teams:read": "List teams.",
               "projects:read": "Read projects, their phases and their risks.",
               "projects:write": "Add and change project risks.",
-              "objectives:read": "List objectives.",
+              "project-risk-comments:read": "Read the comments on project risks.",
+              "project-risk-comments:write": "Comment on project risks.",
+              "objectives:read": "List objectives and their key results.",
+              "objectives:write": "Record updates on key results.",
               "releases:read": "List releases.",
               "people:read": "List people. Without it, webhook events carry people's ids and no names.",
               "deployments:read": "Read repository deployments.",

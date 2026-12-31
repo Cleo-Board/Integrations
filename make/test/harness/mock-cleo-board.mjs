@@ -173,7 +173,7 @@ export async function startMock() {
   const handlers = {
     'GET /me': () => ({
       status: 200,
-      body: { companyId: ids.company, companyName: 'Acme', personId: ids.person, agentId: null, name: 'Ada Admin', via: 'Make', scopes: state.scopes },
+      body: { companyId: ids.company, companyName: 'Acme', personId: ids.person, agentId: null, appInstallId: null, name: 'Ada Admin', via: 'Make', scopes: state.scopes },
     }),
     'GET /teams': ({ url }) => page(teams.filter(t => holds(url, t.name, t.key)), url),
     'GET /projects': ({ url }) => page(projects, url),
