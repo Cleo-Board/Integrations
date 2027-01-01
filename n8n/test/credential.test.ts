@@ -149,11 +149,13 @@ describe('the OAuth2 credential (sign in with Cleo Board)', () => {
 		}
 	});
 
-	it('asks for the Read, Write and Webhooks scopes, all the contract offers', () => {
+	it('asks for the Read, Write and Webhooks scopes, every tier the contract offers', () => {
 		const scope = String(property(oauthCredential, 'scope').default);
 		expect(scope).toBe('pmt.read pmt.write pmt.webhooks');
 		expect(scope.split(' ')).toEqual(OAUTH_SCOPES);
-		expect(OAUTH_SCOPES.slice().sort()).toEqual(Object.keys(oauthFlow.scopes).sort());
+		// The narrow scopes, such as tickets:read, are for marketplace apps.
+		const tiers = Object.keys(oauthFlow.scopes).filter((name) => name.startsWith('pmt.'));
+		expect(OAUTH_SCOPES.slice().sort()).toEqual(tiers.sort());
 	});
 
 	it('says why a 401 or a 403 failed the credential test', () => {

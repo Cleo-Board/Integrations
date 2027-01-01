@@ -17,7 +17,8 @@ export const OAUTH = {
   clientId: 'cleoboard-make',
   authorizePath: new URL(oauthFlow.authorizationUrl).pathname,
   tokenPath: new URL(oauthFlow.tokenUrl).pathname,
-  scopes: Object.keys(oauthFlow.scopes),
+  // The app asks for the tiers. The narrow scopes, such as tickets:read, are for marketplace apps.
+  scopes: Object.keys(oauthFlow.scopes).filter(scope => scope.startsWith('pmt.')),
   redirectUris: ['https://www.make.com/oauth/cb/app', 'https://www.integromat.com/oauth/cb/app'],
   accessTokenSeconds: 3600,
 };
@@ -173,7 +174,7 @@ export async function startMock() {
   const handlers = {
     'GET /me': () => ({
       status: 200,
-      body: { companyId: ids.company, companyName: 'Acme', personId: ids.person, agentId: null, name: 'Ada Admin', via: 'Make', scopes: state.scopes },
+      body: { companyId: ids.company, companyName: 'Acme', personId: ids.person, agentId: null, appInstallId: null, name: 'Ada Admin', via: 'Make', scopes: state.scopes },
     }),
     'GET /teams': ({ url }) => page(teams.filter(t => holds(url, t.name, t.key)), url),
     'GET /projects': ({ url }) => page(projects, url),

@@ -274,6 +274,23 @@
 						]
 					},
 					{
+						"name": "projectRisk",
+						"label": "Project risk",
+						"type": "collection",
+						"spec": [
+							{
+								"name": "id",
+								"label": "ID",
+								"type": "text"
+							},
+							{
+								"name": "name",
+								"label": "Name",
+								"type": "text"
+							}
+						]
+					},
+					{
 						"name": "deleted",
 						"label": "Deleted",
 						"type": "boolean"

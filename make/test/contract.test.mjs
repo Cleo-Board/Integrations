@@ -359,9 +359,9 @@ test("Sign in with Cleo Board calls the OAuth addresses the contract's oauth sch
   assert.equal(pathOf(refresh.url), new URL(flow.tokenUrl).pathname);
   assert.equal(token.method, 'POST');
   assert.equal(refresh.method, 'POST');
-  // It asks for every scope the contract offers, by default.
+  // It asks for every tier the contract offers, by default. The narrow scopes are for marketplace apps.
   const defaultScope = readCode(manifest.components.connection[CONNECTION].codeFiles.defaultScope);
-  assert.deepEqual(defaultScope, Object.keys(flow.scopes));
+  assert.deepEqual(defaultScope, Object.keys(flow.scopes).filter(scope => scope.startsWith('pmt.')));
   assert.deepEqual(readCode(manifest.components.connection[CONNECTION].codeFiles.common), { clientId: 'cleoboard-make' });
 });
 
