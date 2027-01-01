@@ -1,0 +1,18 @@
+# Opens one pull request a week with every newer version of the actions in .github/workflows, and assigns it so that
+# somebody is told. The actions are pinned to a commit, and GitHub raises no security alert for an action pinned that
+# way, so this is the only notice of a fix. A release waits 3 days before it is offered, which is Dependabot's own
+# default.
+#
+# Read what each release changed before you merge. The pull request runs the Checks workflow with the new version, and
+# nothing runs publish-n8n.yml with it before the next release of the n8n package.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
+    assignees:
+      - BrandonPearman
